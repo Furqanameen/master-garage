@@ -20,7 +20,6 @@ export default function DynamicPage() {
     canonicalPath: page?.path,
     image: page?.hero_image || page?.card_image,
     noindex: !!error || page?.noindex,
-    keywords: page?.content?.keywords,
   });
 
   if (loading) return <div className="container loading" aria-busy="true">Loading…</div>;

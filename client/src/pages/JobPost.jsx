@@ -15,7 +15,6 @@ export default function JobPost() {
     description: job?.meta_description || job?.excerpt,
     canonicalPath: job?.path,
     noindex: !!error,
-    keywords: job ? `${job.title} DIP, garage jobs Dubai` : undefined,
   });
 
   if (loading) return <div className="container loading" aria-busy="true">Loading…</div>;

@@ -18,7 +18,6 @@ export default function BlogPost() {
     canonicalPath: post?.path,
     image: post?.image,
     noindex: !!error,
-    keywords: post?.content?.keywords,
   });
 
   if (loading) return <div className="container loading" aria-busy="true">Loading…</div>;

@@ -187,7 +187,7 @@ pages.push({
 });
 
 pages.push({
-  path: '/gallery/', type: 'gallery', nav_label: 'Gallery', sort_order: 5,
+  path: '/gallery/', type: 'gallery', nav_label: 'Gallery', sort_order: 5, noindex: true,
   title: 'Gallery - Mastermechanics', meta_description: 'Photo gallery of our workshop and work at Master Mechanics Garage, Dubai Investment Park.',
   h1: 'Photo Gallery', content: {},
 });
@@ -208,6 +208,7 @@ const AUTO = 'аuto-service';
   { slug: AUTO, name: 'Auto Service', title: 'Auto Service Archives - Mastermechanics' },
 ].forEach((c, i) => pages.push({
   path: `/blog/category/${c.slug}/`, type: 'blog_category', nav_label: null, sort_order: 40 + i,
+  noindex: true,
   title: c.title,
   meta_description: `${c.name} articles from Master Mechanics Garage in Dubai Investment Park.`,
   h1: c.name,

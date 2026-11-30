@@ -283,21 +283,21 @@ function postLd(post) {
 
 /* ---------- <head> injection ---------- */
 
-function headHtml({ title, description, canonicalPath, image, type = 'website', noindex = false, jsonLd = [], keywords, omitCanonical = false }) {
+function headHtml({ title, description, canonicalPath, image, type = 'website', noindex = false, jsonLd = [], omitCanonical = false }) {
   const url = canonicalPath ? absPath(canonicalPath) : '';
   const img = abs(image || site.defaultOgImage);
   const imgType = /\.png(\?|$)/i.test(img) ? 'image/png' : 'image/jpeg';
+  const desc = description ? trunc(description, 155) : '';
   const lines = [
-    `<title>${escapeHtml(title)}</title>`,
-    description ? `<meta name="description" content="${escapeHtml(description)}">` : '',
-    keywords ? `<meta name="keywords" content="${escapeHtml(keywords)}">` : '',
+    `<title>${escapeHtml(trunc(title, 60))}</title>`,
+    desc ? `<meta name="description" content="${escapeHtml(desc)}">` : '',
     !omitCanonical && url ? `<link rel="canonical" href="${escapeHtml(url)}">` : '',
     `<meta name="robots" content="${noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1'}">`,
     `<meta property="og:locale" content="en_US">`,
     `<meta property="og:type" content="${type}">`,
     `<meta property="og:site_name" content="${escapeHtml(site.name)}">`,
-    `<meta property="og:title" content="${escapeHtml(title)}">`,
-    description ? `<meta property="og:description" content="${escapeHtml(description)}">` : '',
+    `<meta property="og:title" content="${escapeHtml(trunc(title, 60))}">`,
+    desc ? `<meta property="og:description" content="${escapeHtml(desc)}">` : '',
     url ? `<meta property="og:url" content="${escapeHtml(url)}">` : '',
     canonicalPath === '/' ? `<link rel="preload" as="image" href="${escapeHtml(img)}" fetchpriority="high">` : '',
     `<meta property="og:image" content="${escapeHtml(img)}">`,
@@ -306,9 +306,9 @@ function headHtml({ title, description, canonicalPath, image, type = 'website', 
     `<meta property="og:image:height" content="${site.defaultOgImageHeight}">`,
     `<meta property="og:image:type" content="${imgType}">`,
     `<meta name="twitter:card" content="summary_large_image">`,
-    `<meta name="twitter:title" content="${escapeHtml(title)}">`,
+    `<meta name="twitter:title" content="${escapeHtml(trunc(title, 60))}">`,
     `<meta name="twitter:image" content="${escapeHtml(img)}">`,
-    description ? `<meta name="twitter:description" content="${escapeHtml(description)}">` : '',
+    desc ? `<meta name="twitter:description" content="${escapeHtml(desc)}">` : '',
     `<link rel="icon" href="${escapeHtml(site.favicon)}">`,
     `<meta name="geo.region" content="AE-DU">`,
     `<meta name="geo.placename" content="${escapeHtml(site.addressLocality)}">`,
@@ -466,7 +466,6 @@ export async function resolveRoute(path) {
           canonicalPath: canonical,
           type: 'article',
           jsonLd: [jobLd(job)],
-          keywords: `${job.title} DIP, garage jobs Dubai`,
         }),
         fallback: `<main><article><h1>${escapeHtml(job.title)}</h1><p>${escapeHtml(job.employment_type || '')} · ${escapeHtml(job.location || '')}</p>${job.body_html || ''}</article></main>${await navLinksHtml()}`,
       };
@@ -489,7 +488,6 @@ export async function resolveRoute(path) {
         image: post.image,
         type: 'article',
         jsonLd: postLd(post),
-        keywords: post.content?.keywords,
       }),
       fallback: `<main><article><h1>${escapeHtml(post.title)}</h1>${post.body_html || sectionsHtml(post.content)}${relatedHtml(post.content)}${faqHtml(post.faq)}</article></main>${await navLinksHtml()}`,
     };
@@ -515,7 +513,6 @@ async function resolvePage(path) {
       image: page.hero_image || page.card_image,
       noindex: page.noindex,
       jsonLd: pageLd({ ...page, faq }),
-      keywords: page.content?.keywords,
     }),
     fallback: await pageFallback(page),
   };

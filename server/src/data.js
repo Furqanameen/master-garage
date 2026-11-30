@@ -110,13 +110,25 @@ export async function getJob(slug, { includeInactive = false } = {}) {
 
 function withPageExtras(page) {
   if (!page) return page;
-  if (page.type === 'location') return enrichLocationPage(page);
-  return page;
+  let out = page.type === 'location' ? enrichLocationPage(page) : page;
+  if (
+    out.type === 'blog_category'
+    || out.type === 'gallery'
+    || out.path === '/thank-you/'
+    || out.path === '/car-service-centre-in-dubai-investment-park-dip-auto-workshop/'
+  ) {
+    out = { ...out, noindex: true };
+  }
+  return out;
 }
 
 export async function sitemapEntries() {
   const [pages, posts, jobs] = await Promise.all([
-    query(`SELECT path, type, updated_at FROM pages WHERE published AND NOT noindex AND path <> '/car-service-centre-in-dubai-investment-park-dip-auto-workshop/' ORDER BY sort_order, id`),
+    query(`SELECT path, type, updated_at FROM pages
+            WHERE published AND NOT noindex
+              AND type NOT IN ('blog_category', 'gallery')
+              AND path NOT IN ('/thank-you/', '/car-service-centre-in-dubai-investment-park-dip-auto-workshop/')
+            ORDER BY sort_order, id`),
     query(`SELECT category_slug, slug, COALESCE(published_at, updated_at) AS lastmod FROM posts WHERE published ORDER BY published_at DESC`),
     query(`SELECT slug, updated_at FROM jobs WHERE published ORDER BY sort_order, id`),
   ]);

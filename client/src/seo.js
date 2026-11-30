@@ -12,7 +12,7 @@ function setMeta(selector, create, value) {
  * Keeps <title>/description/canonical/og tags in sync on client-side navigation.
  * (On first load the server has already injected them, so crawlers see them without running JS.)
  */
-export function useSeo({ title, description, canonicalPath, image, noindex, keywords }) {
+export function useSeo({ title, description, canonicalPath, image, noindex }) {
   const { site } = useSite();
   useEffect(() => {
     if (title) document.title = title;
@@ -20,7 +20,7 @@ export function useSeo({ title, description, canonicalPath, image, noindex, keyw
     const rawImg = image || site?.defaultOgImage;
     const absImg = rawImg ? (rawImg.startsWith('http') ? rawImg : origin + rawImg) : null;
     setMeta('meta[name="description"]', { tag: 'meta', attrs: { name: 'description' }, valueAttr: 'content' }, description);
-    setMeta('meta[name="keywords"]', { tag: 'meta', attrs: { name: 'keywords' }, valueAttr: 'content' }, keywords);
+    document.head.querySelector('meta[name="keywords"]')?.remove();
     setMeta('meta[property="og:site_name"]', { tag: 'meta', attrs: { property: 'og:site_name' }, valueAttr: 'content' }, site?.name);
     setMeta('meta[property="og:title"]', { tag: 'meta', attrs: { property: 'og:title' }, valueAttr: 'content' }, title);
     setMeta('meta[property="og:description"]', { tag: 'meta', attrs: { property: 'og:description' }, valueAttr: 'content' }, description);
@@ -33,5 +33,5 @@ export function useSeo({ title, description, canonicalPath, image, noindex, keyw
     setMeta('meta[name="twitter:image"]', { tag: 'meta', attrs: { name: 'twitter:image' }, valueAttr: 'content' }, absImg);
     setMeta('meta[name="robots"]', { tag: 'meta', attrs: { name: 'robots' }, valueAttr: 'content' },
       noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1');
-  }, [title, description, canonicalPath, image, noindex, keywords, site]);
+  }, [title, description, canonicalPath, image, noindex, site]);
 }
