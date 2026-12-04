@@ -9,7 +9,7 @@ module.exports = {
       NODE_ENV: 'production',
       PORT: 4000,
       SITE_URL: 'https://mastermechanics.ae',
-      MEDIA_FALLBACK_BASE: 'https://mastermechanics.ae',
+      MEDIA_FALLBACK_BASE: '',
       GEO_LAT: '24.9685316',
       GEO_LNG: '55.1922678',
     },

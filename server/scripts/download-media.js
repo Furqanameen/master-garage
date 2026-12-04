@@ -8,6 +8,10 @@ import { config } from '../src/config.js';
 import { site } from '../src/site.js';
 
 const ORIGIN = config.mediaFallbackBase;
+if (!ORIGIN) {
+  console.error('Set MEDIA_FALLBACK_BASE to the old host that still has /wp-content files, then re-run.');
+  process.exit(1);
+}
 const found = new Set();
 const re = /\/wp-content\/uploads\/[A-Za-z0-9_\-./%()+]+\.(?:png|jpe?g|webp|avif|gif|svg|ico)/gi;
 const scan = (v) => { for (const m of JSON.stringify(v ?? '').matchAll(re)) found.add(m[0].replace(/\\/g, '')); };

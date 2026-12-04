@@ -69,7 +69,7 @@ const up = path.join(config.publicDir, 'images');
 let files = 0;
 const walk = (d) => { for (const e of fs.existsSync(d) ? fs.readdirSync(d, { withFileTypes: true }) : []) e.isDirectory() ? walk(path.join(d, e.name)) : e.name !== '.gitkeep' && files++; };
 walk(up);
-files ? ok(`${files} images stored locally`) : warn(`no local images yet – served from ${config.mediaFallbackBase} until  npm run media:download`);
+files ? ok(`${files} images stored locally`) : warn('no local images yet under server/public/images');
 
 console.log(blocking ? `\n\x1b[31m${blocking} blocking problem(s).\x1b[0m\n` : '\n\x1b[32mReady.\x1b[0m\n');
 await pool.end().catch(() => {});

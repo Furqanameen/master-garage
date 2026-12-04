@@ -74,24 +74,19 @@ app.get(['/feed', '/feed/', '/comments/feed', '/comments/feed/'], (_req, res) =>
   res.redirect(301, '/blog/');
 });
 
+/* Legacy WordPress media URLs → local /images/*. Unmapped paths 404 (never proxy to old WP). */
 app.use((req, res, next) => {
   if (!req.path.startsWith('/wp-content/')) return next();
   const to = mediaRedirects[req.path] || mediaRedirects[decodeURIComponent(req.path)];
   if (to) return res.redirect(301, to);
-  next();
+  return res.status(404).type('text/plain').send('Not found');
 });
 
-/* ---- local images under /images (legacy /wp-content URLs 301 above) ---- */
+/* ---- local images under /images ---- */
 app.use(express.static(config.publicDir, {
   index: false, maxAge: '30d', fallthrough: true,
-  setHeaders: (res, file) => { if (!/[\\/]wp-content[\\/]/.test(file)) res.setHeader('Cache-Control', 'public, max-age=3600'); },
+  setHeaders: (res) => { res.setHeader('Cache-Control', 'public, max-age=3600'); },
 }));
-const fallbackHost = new URL(config.mediaFallbackBase).host.replace(/^www\./, '');
-const ownHost = new URL(config.siteUrl).host.replace(/^www\./, '');
-app.use('/wp-content', (req, res) => {
-  if (fallbackHost === ownHost) return res.status(404).type('text/plain').send('Not found');
-  res.redirect(302, config.mediaFallbackBase + '/wp-content' + req.url);
-});
 
 /* Bare SPA shell must not compete with the injected homepage. */
 app.get(['/index.html', '/index.htm'], (_req, res) => res.redirect(301, '/'));

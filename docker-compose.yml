@@ -27,7 +27,7 @@ services:
       DATABASE_URL: postgres://furqan:furqan@db:5432/mastermechanics
       DATABASE_SSL: "false"
       SITE_URL: http://localhost:4000
-      MEDIA_FALLBACK_BASE: https://mastermechanics.ae
+      MEDIA_FALLBACK_BASE: ""
       LEAD_WEBHOOK_URL: ""
       LEAD_EMAIL_TO: carcare@mastermechanics.ae, furqanbinameen@gmail.com
       SMTP_HOST: mail.mastermechanics.ae

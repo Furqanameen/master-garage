@@ -66,10 +66,12 @@ for (const post of posts) {
 }
 
 // cleanHtml smoke test
-const dirty = '<div class="elementor"><h2 style="x">Hi</h2><script>alert(1)</script><p><a href="https://mastermechanics.ae/faq/" onclick="x()">FAQ</a></p><img src="https://mastermechanics.ae/wp-content/uploads/a.jpg"></div>';
+const dirty = '<div class="elementor"><h2 style="x">Hi</h2><script>alert(1)</script><p><a href="https://mastermechanics.ae/faq/" onclick="x()">FAQ</a></p><img src="https://mastermechanics.ae/wp-content/uploads/2025/05/mm-logo.png"></div>';
 const cleaned = cleanHtml(dirty);
 if (cleaned.includes('script') || cleaned.includes('onclick') || cleaned.includes('div')) errs.push('cleanHtml leaked markup: ' + cleaned);
-if (!cleaned.includes('href="/faq/"') || !cleaned.includes('src="/wp-content/uploads/a.jpg"')) errs.push('cleanHtml did not relativise URLs: ' + cleaned);
+if (!cleaned.includes('href="/faq/"') || !cleaned.includes('src="/images/master-mechanics-garage-logo.png"')) {
+  errs.push('cleanHtml did not rewrite URLs onto this site: ' + cleaned);
+}
 
 const byType = pages.reduce((a, p) => ((a[p.type] = (a[p.type] || 0) + 1), a), {});
 console.log('pages by type:', byType, '| posts:', posts.length);

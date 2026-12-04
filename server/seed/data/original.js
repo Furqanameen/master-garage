@@ -1,47 +1,57 @@
 // Existing mastermechanics.ae pages, keyed by their original paths and image URLs.
 
-import mediaRedirects from '../../src/mediaRedirects.json' with { type: 'json' };
+import { brandLogos } from './seoOverlay.js';
 
 export const LOGO = '/images/master-mechanics-garage-logo.png';
 export const OG_DEFAULT = '/images/master-mechanics-garage-car-service-dubai-dip.jpg';
-const img = (ym, file) => mediaRedirects[`/wp-content/uploads/${ym}/${file}`];
+const logo = (slug, alt) => ({ alt: `${alt} logo`, src: brandLogos[slug] });
 
 /* ------------------------------------------------------------------ brands (spare parts page + home) */
 export const brandGroups = [
   { name: 'Japanese', logos: [
-    ['Toyota', 'toyota-removebg-preview.png', '2024/08'], ['Suzuki', 'suzuki-removebg-preview.png', '2024/08'],
-    ['Nissan', 'nissan-removebg-preview.png', '2024/08'], ['Mitsubishi', 'mitsu-removebg-preview.png', '2024/08'],
-    ['Lexus', 'lexus-removebg-preview.png', '2024/08'], ['Honda', 'honda.png', '2025/05'],
-    ['Infiniti', 'infiniti-removebg-preview-300x162.png', '2024/08'], ['Mazda', 'mazda-removebg-preview.png', '2024/08'] ] },
+    logo('toyota-service-dubai', 'Toyota'),
+    logo('suzuki-service-dubai', 'Suzuki'),
+    logo('nissan-service-dubai', 'Nissan'),
+    logo('mitsubishi-service-dubai', 'Mitsubishi'),
+    logo('lexus-service-dubai', 'Lexus'),
+    logo('honda-service-dubai', 'Honda'),
+    logo('infiniti-service-dubai', 'Infiniti'),
+    logo('mazda-service-dubai', 'Mazda'),
+  ] },
   { name: 'American', logos: [
-    ['American car brand', '5.png', '2024/08'], ['GMC', 'GMC-Logo.avif', '2025/05'], ['American car brand', 'z-1.jpeg', '2024/09'],
-    ['American car brand', 'x.png', '2024/09'], ['American car brand', 'z-300x144.jpeg', '2024/09'], ['American car brand', '1.png', '2024/08'] ] },
+    logo('ford-service-dubai', 'Ford'),
+    logo('gmc-service-dubai', 'GMC'),
+    logo('chevrolet-service-dubai', 'Chevrolet'),
+  ] },
   { name: 'German', logos: [
-    ['German car brand', '6.jpeg', '2024/08'], ['German car brand', '5-1.png', '2024/08'], ['German car brand', '4.jpeg', '2024/08'],
-    ['Mercedes-Benz', 'merc.jpg', '2025/05'], ['German car brand', '1.jpeg', '2024/08'], ['Audi', 'audi-removebg-preview.png', '2025/05'] ] },
+    logo('bmw-service-dubai', 'BMW'),
+    logo('mercedes-service-dubai', 'Mercedes-Benz'),
+    logo('audi-service-dubai', 'Audi'),
+    logo('mini-service-dubai', 'MINI'),
+  ] },
   { name: 'European', logos: [
-    ['European car brand', 'HS982_003ARkddtlvgsrpv1koogosqjbavf96__mid.jpg', '2025/05'], ['European car brand', '2-1.png', '2024/08'],
-    ['European car brand', '3.png', '2024/08'], ['European car brand', '5-2.png', '2024/08'], ['European car brand', '6-1.jpeg', '2024/08'],
-    ['European car brand', '7.jpeg', '2024/08'], ['European car brand', '8.jpeg', '2024/08'], ['European car brand', 'download-removebg-preview.png', '2024/09'] ] },
+    logo('mini-service-dubai', 'MINI'),
+    logo('bmw-service-dubai', 'BMW'),
+    logo('mercedes-service-dubai', 'Mercedes-Benz'),
+    logo('audi-service-dubai', 'Audi'),
+    { alt: 'Vauxhall logo', src: '/images/master-mechanics-garage-vauxhall-service-dubai.jpg' },
+  ] },
   { name: 'Chinese', logos: [
-    { alt: 'MG logo', src: '/images/master-mechanics-garage-mg-service-dubai.jpg' },
-    { alt: 'Chery logo', src: '/images/master-mechanics-garage-chery-service-dubai.jpg' },
-    { alt: 'Jetour logo', src: '/images/master-mechanics-garage-jetour-service-dubai.jpg' },
-    { alt: 'JAC logo', src: '/images/master-mechanics-garage-jac-service-dubai.jpg' },
-    { alt: 'Geely logo', src: '/images/master-mechanics-garage-geely-service-dubai.jpg' },
-    { alt: 'BYD logo', src: '/images/master-mechanics-garage-byd-service-dubai.jpg' },
+    logo('mg-service-dubai', 'MG'),
+    logo('chery-service-dubai', 'Chery'),
+    logo('jetour-service-dubai', 'Jetour'),
+    logo('jac-service-dubai', 'JAC'),
+    logo('geely-service-dubai', 'Geely'),
+    logo('byd-service-dubai', 'BYD'),
   ] },
   { name: 'Others', logos: [
-    ['Vauxhall', 'vaux.jpeg', '2024/10'], ['TVR', 'tvr.png', '2024/10'], ['Triumph', 'tri.png', '2024/10'], ['Morgan', 'morgan.png', '2024/10'],
-    ['MINI', 'minni.jpeg', '2024/10'], ['Car brand', 'mac.png', '2024/10'], ['Car brand', 'grin.png', '2024/10'], ['Car brand', 'ac.png', '2024/10'] ] },
-].map((g) => ({
-  name: g.name,
-  logos: g.logos.map((item) => {
-    if (item && typeof item === 'object' && !Array.isArray(item)) return item;
-    const [alt, file, ym] = item;
-    return { alt: `${alt} logo`, src: img(ym, file) };
-  }),
-}));
+    { alt: 'Vauxhall logo', src: '/images/master-mechanics-garage-vauxhall-service-dubai.jpg' },
+    { alt: 'TVR logo', src: '/images/master-mechanics-garage-tvr-service-dubai.png' },
+    { alt: 'Triumph logo', src: '/images/master-mechanics-garage-triumph-service-dubai.png' },
+    { alt: 'Morgan logo', src: '/images/master-mechanics-garage-morgan-service-dubai.png' },
+    logo('mini-service-dubai', 'MINI'),
+  ] },
+];
 
 const homeBrandStrip = [
   '/images/master-mechanics-garage-audi-service-dubai.jpg', '/images/master-mechanics-garage-bmw-service-dubai.jpg', '/images/master-mechanics-garage-mini-cooper-service-dubai.jpg', '/images/master-mechanics-garage-toyota-service-dubai.jpg',
@@ -543,14 +553,18 @@ export const faqs = [
 export const gallery = [
   { image: OG_DEFAULT, alt: 'Master Mechanics Garage LLC car service workshop in Dubai Investment Park', sort_order: 0 },
   ...[
-    '2024/09/WhatsApp-Image-2024-09-15-at-19.41.05.jpeg',
-    '2024/09/WhatsApp-Image-2024-09-15-at-19.41.02-1-1.jpeg', '2024/09/WhatsApp-Image-2024-09-15-at-19.41.01-2.jpeg',
-    '2024/09/WhatsApp-Image-2024-09-15-at-19.41.04-1-1.jpeg', '2024/09/WhatsApp-Image-2024-09-15-at-19.41.00.jpeg',
-    '2024/09/WhatsApp-Image-2024-09-15-at-19.41.04.jpeg', '2024/09/WhatsApp-Image-2024-09-15-at-19.41.03.jpeg',
-    '2024/09/WhatsApp-Image-2024-09-15-at-19.40.59-2.jpeg', '2024/09/WhatsApp-Image-2024-09-15-at-19.40.59-1.jpeg',
-    '2024/09/WhatsApp-Image-2024-09-15-at-19.41.00-1.jpeg',
-  ].map((p, i) => ({
-    image: mediaRedirects[`/wp-content/uploads/${p}`],
+    '/images/master-mechanics-garage-workshop-dubai-dip-2.jpg',
+    '/images/master-mechanics-garage-workshop-dubai-dip-3.jpg',
+    '/images/master-mechanics-garage-workshop-dubai-dip-4.jpg',
+    '/images/master-mechanics-garage-workshop-dubai-dip-5.jpg',
+    '/images/master-mechanics-garage-workshop-dubai-dip-6.jpg',
+    '/images/master-mechanics-garage-workshop-dubai-dip-7.jpg',
+    '/images/master-mechanics-garage-workshop-dubai-dip-8.jpg',
+    '/images/master-mechanics-garage-workshop-dubai-dip-9.jpg',
+    '/images/master-mechanics-garage-workshop-dubai-dip-10.jpg',
+    '/images/master-mechanics-garage-workshop-dubai-dip-11.jpg',
+  ].map((image, i) => ({
+    image,
     alt: `Master Mechanics Garage LLC workshop photo ${i + 2}`,
     sort_order: i + 1,
   })),

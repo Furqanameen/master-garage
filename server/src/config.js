@@ -46,7 +46,9 @@ export const config = {
     process.env.DATABASE_URL || 'postgres://postgres:postgres@localhost:5432/mastermechanics',
   databaseSsl: process.env.DATABASE_SSL === 'true',
   siteUrl: (process.env.SITE_URL || 'https://mastermechanics.ae').replace(/\/+$/, ''),
-  mediaFallbackBase: (process.env.MEDIA_FALLBACK_BASE || 'https://mastermechanics.ae').replace(/\/+$/, ''),
+  // Optional origin used only by `npm run media:download` to pull legacy files once.
+  // Runtime serving never proxies to an external WordPress host.
+  mediaFallbackBase: (process.env.MEDIA_FALLBACK_BASE || '').replace(/\/+$/, ''),
   geoLat: Number(process.env.GEO_LAT || '24.9685316'),
   geoLng: Number(process.env.GEO_LNG || '55.1922678'),
   leadWebhookUrl: process.env.LEAD_WEBHOOK_URL || '',

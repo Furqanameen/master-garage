@@ -9,7 +9,7 @@ Copy env files — every key is already listed. You only replace passwords.
 | `docker-compose.yml` `environment:` | Docker. Change admin/session secrets before public use |
 | `ecosystem.config.cjs` `env:` | pm2. `SITE_URL` / geo already set; DB + admin still come from `server/.env` |
 
-Live origin used in canonicals and media fallback: `SITE_URL` / `MEDIA_FALLBACK_BASE` = `https://mastermechanics.ae`.
+Live origin used in canonicals: `SITE_URL` = `https://mastermechanics.ae`. Media is local `/images` only.
 
 Workshop pin (Google Maps place for Master Mechanics Garage LLC, DIP 2): `GEO_LAT=24.9685316` `GEO_LNG=55.1922678` from [maps.app.goo.gl/Rscweto6HRnh3fKL6](https://maps.app.goo.gl/Rscweto6HRnh3fKL6).
 
@@ -30,7 +30,7 @@ All of these are in the env files above. Do not add them one by one.
 | `DATABASE_URL` | `postgres://furqan:STRONG_PASSWORD@localhost:5432/mastermechanics` |
 | `DATABASE_SSL` | `false` on a local VPS Postgres; `true` on Render/Neon/RDS |
 | `SITE_URL` | `https://mastermechanics.ae` |
-| `MEDIA_FALLBACK_BASE` | `https://mastermechanics.ae` |
+| `MEDIA_FALLBACK_BASE` | leave blank (optional; only for one-off `media:download`) |
 | `LEAD_WEBHOOK_URL` | blank, or your Slack/Make URL |
 | `GEO_LAT` | `24.9685316` |
 | `GEO_LNG` | `55.1922678` |
@@ -73,7 +73,7 @@ nano server/.env   # only DATABASE_URL password, ADMIN_PASSWORD, SESSION_SECRET
 npm run install:all
 npm run db:init          # tables + columns (safe to re-run)
 npm run db:seed          # pages, posts, FAQs, gallery, SEO, related links, HTML from seed/data/wp-dump.json
-npm run media:download   # only if images are missing from server/public/wp-content
+npm run media:download   # optional legacy pull; images live under server/public/images
 npm run build
 NODE_ENV=production npm run preflight   # must print "Ready."
 ```
@@ -117,7 +117,7 @@ View-source a page: one `<title>`, one `rel="canonical"` on `https://mastermecha
 ## 7. Go live without losing rankings
 
 1. Lower DNS TTL a day before.
-2. Point `mastermechanics.ae` and `www` at this server (images are already in `server/public/wp-content`).
+2. Point `mastermechanics.ae` and `www` at this server (images are already in `server/public/images`).
 3. Search Console: submit `https://mastermechanics.ae/sitemap.xml`, inspect `/`.
 
 URLs keep the old trailing slashes. Legacy Cyrillic `аuto-service` blog URLs 301 to latin `/blog/auto-service/...` (seeded).
@@ -174,7 +174,7 @@ Create Postgres. Set the full variable table above (`DATABASE_SSL=true`, `SITE_U
 npm run db:init && npm run db:seed
 ```
 
-Ephemeral disks: attach a volume at `server/public/wp-content` so images survive restarts.
+Ephemeral disks: attach a volume at `server/public/images` so images survive restarts.
 
 ---
 

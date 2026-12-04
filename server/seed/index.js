@@ -2,7 +2,17 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pool } from '../src/db.js';
+import { rewriteMediaUrl } from '../src/lib/html.js';
 import { buildAll } from './build.js';
+
+/** Rewrite any leftover absolute/relative WordPress media URLs onto local /images paths. */
+function localiseMedia(html = '') {
+  if (!html) return html;
+  return String(html).replace(
+    /(?:https?:\/\/(?:www\.)?mastermechanics\.ae)?(\/wp-content\/uploads\/[^"'>\s]+)/gi,
+    (_m, pathOnly) => rewriteMediaUrl(pathOnly),
+  );
+}
 
 const { pages, posts, faqs, gallery, jobs } = buildAll();
 const dumpFile = path.join(path.dirname(fileURLToPath(import.meta.url)), 'data', 'wp-dump.json');
@@ -66,10 +76,11 @@ try {
   const skipWpBody = new Set(['/', '/workshop/', '/appointment/', '/booking/', '/spare-parts/', '/services/', '/blog/', '/faq/', '/gallery/', '/contact/', '/about/']);
   for (const p of dump.pages || []) {
     if (!p.body_html || skipWpBody.has(p.path)) continue;
+    const body = localiseMedia(p.body_html);
     const { rowCount } = await client.query(
       `UPDATE pages SET body_html = $2, updated_at = now()
         WHERE path = $1 AND type IN ('static','service')`,
-      [p.path, p.body_html],
+      [p.path, body],
     );
     if (rowCount) { wpPages++; continue; }
     const { rows } = await client.query('SELECT 1 FROM pages WHERE path = $1', [p.path]);
@@ -78,23 +89,25 @@ try {
       `INSERT INTO pages (path, type, title, meta_description, h1, body_html, content)
        VALUES ($1,'static',$2,$3,$4,$5,'{}'::jsonb)
        ON CONFLICT (path) DO NOTHING`,
-      [p.path, p.title || p.wpTitle || 'Master Mechanics', p.description, p.wpTitle, p.body_html],
+      [p.path, p.title || p.wpTitle || 'Master Mechanics', p.description, p.wpTitle, body],
     );
     wpPages++;
   }
   for (const p of dump.posts || []) {
+    const body = localiseMedia(p.body_html);
+    const image = p.image ? rewriteMediaUrl(p.image) : p.image;
     const { rowCount } = await client.query(
       `UPDATE posts SET body_html=$3, published_at=COALESCE($4, published_at),
               image=COALESCE($5, image), updated_at=now()
         WHERE slug=$2 AND translate(category_slug, U&'\\0430', 'a') = translate($1, U&'\\0430', 'a')`,
-      [p.category_slug, p.slug, p.body_html, p.published_at, p.image],
+      [p.category_slug, p.slug, body, p.published_at, image],
     );
     if (rowCount) { wpPosts++; continue; }
     await client.query(
       `INSERT INTO posts (category_slug, category_name, slug, title, seo_title, meta_description, excerpt, image, body_html, published_at)
        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)
        ON CONFLICT (category_slug, slug) DO NOTHING`,
-      [p.category_slug, p.category_name, p.slug, p.title, p.seo_title, p.meta_description, p.excerpt, p.image, p.body_html, p.published_at],
+      [p.category_slug, p.category_name, p.slug, p.title, p.seo_title, p.meta_description, p.excerpt, image, body, p.published_at],
     );
     wpPosts++;
   }

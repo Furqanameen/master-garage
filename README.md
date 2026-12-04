@@ -76,7 +76,7 @@ cp server/.env.example server/.env                      # local
 cp server/.env.production.example server/.env           # VPS; then only change CHANGE_ME passwords
 ```
 
-`SITE_URL` and `MEDIA_FALLBACK_BASE` are `https://mastermechanics.ae`. Geo is the DIP 2 Maps pin.
+`SITE_URL` is `https://mastermechanics.ae`. Media is served from local `/images` only (no WordPress fallback). Geo is the DIP 2 Maps pin.
 
 ## Things I changed or want you to check
 

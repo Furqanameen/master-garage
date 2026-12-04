@@ -1,5 +1,20 @@
+import mediaRedirects from '../mediaRedirects.json' with { type: 'json' };
+
 const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 export const escapeHtml = (s = '') => String(s).replace(/[&<>"']/g, (c) => ESC[c]);
+
+/** Map legacy WordPress media URLs onto local /images paths. Absolute same-host URLs become relative first. */
+export function rewriteMediaUrl(raw = '') {
+  let v = String(raw || '');
+  v = v.replace(/^https?:\/\/(www\.)?mastermechanics\.ae/i, '');
+  if (!v.startsWith('/wp-content/')) return v;
+  try {
+    const pathOnly = decodeURIComponent(v.split('?')[0]);
+    return mediaRedirects[pathOnly] || mediaRedirects[v.split('?')[0]] || v;
+  } catch {
+    return mediaRedirects[v.split('?')[0]] || v;
+  }
+}
 
 /** Drop leading WP hero headings so SSR does not emit a second H1. */
 export function stripDuplicateHero(html = '') {
@@ -39,10 +54,8 @@ const ALLOWED = new Set([
 ]);
 
 /**
- * Dependency-free HTML cleaner for imported WordPress/Elementor markup.
- * Drops script/style/iframe/form blocks, unwraps unknown tags (div/span/section...),
- * and keeps only href/src/alt/title attributes. Content comes from your own WordPress
- * site, so this is a tidy-up step rather than a security boundary.
+ * HTML cleaner for imported markup. Drops script/style/iframe/form blocks, unwraps
+ * unknown tags, keeps href/src/alt/title, and rewrites legacy /wp-content media to /images.
  */
 export function cleanHtml(html = '') {
   let out = html
@@ -59,7 +72,7 @@ export function cleanHtml(html = '') {
       if (!m) continue;
       let v = m[2] ?? m[3] ?? '';
       if (/^\s*(javascript|vbscript|data|file):/i.test(v)) continue;
-      v = v.replace(/^https?:\/\/(www\.)?mastermechanics\.ae/i, '');
+      if (name === 'src' || name === 'href') v = rewriteMediaUrl(v);
       const okHref = name === 'href' && (/^(mailto:|tel:)/i.test(v) || v.startsWith('#') || v.startsWith('/') || /^https?:\/\//i.test(v));
       const okSrc = name === 'src' && (v.startsWith('/') || /^https?:\/\//i.test(v));
       if (name === 'href' && !okHref) continue;

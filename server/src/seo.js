@@ -2,23 +2,24 @@ import { config } from './config.js';
 import { site } from './site.js';
 import { escapeHtml, encodePath, stripDuplicateHero } from './lib/html.js';
 import { getPageByPath, getPost, listPagesByType, getNav, postPath, listPosts, listFaqs, listGallery, listJobs, getJob, jobPath } from './data.js';
-import { foldLookalikes } from './lib/html.js';
-import mediaRedirects from './mediaRedirects.json' with { type: 'json' };
+import { foldLookalikes, rewriteMediaUrl } from './lib/html.js';
 
 function publicUrl(p = '') {
   if (!p) return p;
-  let path = p;
   if (/^https?:\/\//.test(p)) {
     try {
       const u = new URL(p);
-      if (u.pathname.startsWith('/wp-content/')) path = u.pathname;
-      else return p;
+      const host = u.hostname.replace(/^www\./, '').toLowerCase();
+      const own = new URL(config.siteUrl).hostname.replace(/^www\./, '').toLowerCase();
+      if (host !== own && host !== 'mastermechanics.ae') return p;
+      const mapped = rewriteMediaUrl(u.pathname);
+      return /^https?:\/\//.test(mapped) ? mapped : config.siteUrl + mapped;
     } catch {
       return p;
     }
   }
-  if (mediaRedirects[path]) return config.siteUrl + mediaRedirects[path];
-  return /^https?:\/\//.test(p) ? p : config.siteUrl + path;
+  const mapped = rewriteMediaUrl(p);
+  return /^https?:\/\//.test(mapped) ? mapped : config.siteUrl + mapped;
 }
 
 const abs = (p) => publicUrl(p);
