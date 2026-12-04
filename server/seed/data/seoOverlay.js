@@ -40,10 +40,10 @@ export const overlay = {
     ['/about/', '/contact/', '/specializations/'],
   ),
   '/spare-parts/': seo(
-    'Genuine Spare Parts DIP | OEM Parts',
-    'OEM and genuine car parts in DIP 2: filters, brakes, AC and engine. Fitted at our workshop.',
-    'car spare parts DIP, genuine OEM parts Dubai',
-    ['/oil-change-service/', '/car-brake-pad-replacement/', '/engine-repair-service/', '/specializations/'],
+    'Car Services DIP | Master Mechanics',
+    'Old spare-parts URL. Master Mechanics is a repair workshop in DIP 2, not a parts shop.',
+    'retired spare parts page DIP workshop',
+    ['/services/', '/specializations/', '/booking/'],
   ),
   '/faq/': seo(
     'Car Service FAQ | DIP Workshop',
@@ -97,8 +97,8 @@ export const overlay = {
   '/ac-repair-service/': seo(
     'Car AC Repair DIP | Gas Refill',
     'Car AC not cooling? Leak test, gas refill and compressor repair in Dubai Investment Park.',
-    'car AC repair DIP, AC gas refill Dubai',
-    ['/car-ac-gas-refill-and-repair/', '/car-radiator-repair/', '/car-overheating-repair/'],
+    'car AC repair DIP, AC gas refill Dubai, MG BYD AC repair',
+    ['/car-ac-gas-refill-and-repair/', '/chinese-car-service-dip/', '/car-overheating-repair/', CHECK_B],
   ),
   '/car-denting-painting-service/': seo(
     'Car Denting Painting DIP | Body Shop',
@@ -116,7 +116,7 @@ export const overlay = {
     'Car Brake Repair DIP | Pads & Discs',
     'Brake inspection, pad and disc replacement in Dubai Investment Park. Safety first.',
     'car brake repair DIP, brake pads Dubai',
-    ['/car-brake-pad-replacement/', '/brake-fluid-change/', '/wheel-alignment-and-tire-balancing/'],
+    ['/car-brake-pad-replacement/', '/brake-fluid-change/', '/specializations/', CHECK_B],
   ),
   '/car-electrical-repair/': seo(
     'Car Electrical Repair DIP | Battery',
@@ -140,7 +140,7 @@ export const overlay = {
     'Car Maintenance DIP | Periodic Care',
     'Scheduled maintenance in Dubai Investment Park. Oil, filters, inspection, clear notes.',
     'car maintenance DIP, periodic car service Dubai',
-    ['/minor-car-service/', '/major-car-service/', '/oil-change-service/'],
+    ['/minor-car-service/', '/major-car-service/', '/specializations/', CHECK_B],
   ),
   '/repair-service/': seo(
     'Car Repair DIP | Independent Garage',
@@ -363,9 +363,9 @@ export const overlay = {
 
   '/specializations/': seo(
     'Car Specialists DIP | Makes We Service',
-    'BMW, Mercedes, Audi, Toyota, Nissan and more. Independent specialists in DIP 2.',
-    'car specialist DIP, German car specialist Dubai',
-    ['/german-car-specialist-dip/', '/japanese-car-service-dip/', '/american-car-repair-dip/', '/services/'],
+    'BMW, Mercedes, Toyota, MG, BYD and more. Independent specialists in DIP 2.',
+    'car specialist DIP, Chinese car service Dubai',
+    ['/german-car-specialist-dip/', '/japanese-car-service-dip/', '/american-car-repair-dip/', '/chinese-car-service-dip/', '/services/'],
   ),
   '/german-car-specialist-dip/': seo(
     'German Car Specialist DIP | BMW Audi',
@@ -384,6 +384,12 @@ export const overlay = {
     'Ford, Chevrolet and GMC service in Dubai Investment Park. AC, brakes, gearbox and electrics.',
     'American car repair DIP, Ford GMC garage Dubai',
     ['/ford-service-dubai/', '/chevrolet-service-dubai/', '/gmc-service-dubai/'],
+  ),
+  '/chinese-car-service-dip/': seo(
+    'Chinese Car Service DIP | MG BYD',
+    'MG, Chery, Jetour, JAC, Geely and BYD repair in Dubai Investment Park. AC, brakes, service.',
+    'Chinese car service Dubai, MG BYD garage DIP',
+    ['/mg-service-dubai/', '/byd-service-dubai/', '/chery-service-dubai/', '/ac-repair-service/', '/services/', CHECK_B],
   ),
 
   '/blog/category/care-tips/': seo(
@@ -417,25 +423,25 @@ export const brandSeo = {
     'BMW Specialist DIP | Independent Service',
     'BMW service in DIP. Cooling, oil leaks, AC and coding. ISTA-style diagnostics on site.',
     'BMW specialist DIP, BMW service Dubai',
-    ['/german-car-specialist-dip/', '/mercedes-service-dubai/', '/audi-service-dubai/', '/mini-service-dubai/'],
+    ['/german-car-specialist-dip/', '/mercedes-service-dubai/', '/ac-repair-service/', BMW_B, '/booking/'],
   ),
   'mercedes-service-dubai': seo(
     'Mercedes Specialist DIP | Independent',
     'Mercedes-Benz service in DIP. Air suspension, AC, gearbox and electrics.',
     'Mercedes specialist DIP, Mercedes service Dubai',
-    ['/german-car-specialist-dip/', '/bmw-service-dubai/', '/audi-service-dubai/', '/mini-service-dubai/'],
+    ['/german-car-specialist-dip/', '/bmw-service-dubai/', '/car-gearbox-transmission-service/', MERC_B, '/booking/'],
   ),
   'audi-service-dubai': seo(
     'Audi Specialist DIP | VAG Service',
     'Independent Audi service in DIP. DSG, oil use, cooling and direct-injection care on site.',
     'Audi specialist DIP, Audi service Dubai',
-    ['/german-car-specialist-dip/', '/bmw-service-dubai/', '/mercedes-service-dubai/', '/mini-service-dubai/'],
+    ['/german-car-specialist-dip/', '/bmw-service-dubai/', '/oil-change-service/', AUDI_B, '/booking/'],
   ),
   'toyota-service-dubai': seo(
     'Toyota Service DIP | Prado & Camry',
     'Toyota service in DIP. Land Cruiser, Prado, Camry, Hilux. AC, brakes, service.',
     'Toyota service DIP, Land Cruiser service Dubai',
-    ['/japanese-car-service-dip/', '/nissan-service-dubai/', '/lexus-service-dubai/', '/honda-service-dubai/'],
+    ['/japanese-car-service-dip/', '/nissan-service-dubai/', '/maintenance-service/', CHECK_B, '/booking/'],
   ),
   'nissan-service-dubai': seo(
     'Nissan Patrol Service | DIP Dubai',
@@ -503,24 +509,66 @@ export const brandSeo = {
     'Mazda service DIP, Mazda garage Dubai',
     ['/japanese-car-service-dip/', '/toyota-service-dubai/', '/honda-service-dubai/', '/suzuki-service-dubai/'],
   ),
+  'mg-service-dubai': seo(
+    'MG Service Dubai | DIP Workshop',
+    'MG ZS, HS and MG5 repair in Dubai Investment Park. AC, brakes, battery and full service.',
+    'MG service Dubai, MG repair DIP, MG garage Dubai',
+    ['/chinese-car-service-dip/', '/chery-service-dubai/', '/ac-repair-service/', CHECK_B, '/booking/'],
+  ),
+  'chery-service-dubai': seo(
+    'Chery Service Dubai | Tiggo DIP',
+    'Chery Tiggo repair in Dubai Investment Park. AC, suspension, oil service and brakes.',
+    'Chery service Dubai, Tiggo repair DIP, Chery garage',
+    ['/chinese-car-service-dip/', '/mg-service-dubai/', '/maintenance-service/', CHECK_B, '/booking/'],
+  ),
+  'jetour-service-dubai': seo(
+    'Jetour Service Dubai | SUV DIP',
+    'Jetour X70 and X90 repair in Dubai Investment Park. AC, brakes, suspension, diagnostics.',
+    'Jetour service Dubai, Jetour repair DIP, Jetour garage',
+    ['/chinese-car-service-dip/', '/chery-service-dubai/', '/jac-service-dubai/', '/suspension-and-steering-repair/', '/booking/'],
+  ),
+  'jac-service-dubai': seo(
+    'JAC Service Dubai | DIP Garage',
+    'JAC SUV and pick-up repair in DIP. Cooling, brakes, clutch and electrics.',
+    'JAC service Dubai, JAC repair DIP, JAC garage Dubai',
+    ['/chinese-car-service-dip/', '/jetour-service-dubai/', '/geely-service-dubai/', '/car-brake-service/', '/booking/'],
+  ),
+  'geely-service-dubai': seo(
+    'Geely Service Dubai | Coolray DIP',
+    'Geely Coolray and Emgrand repair in DIP. AC, oil, brakes and electrics.',
+    'Geely service Dubai, Coolray repair DIP, Geely garage',
+    ['/chinese-car-service-dip/', '/mg-service-dubai/', '/byd-service-dubai/', '/oil-change-service/', '/booking/'],
+  ),
+  'byd-service-dubai': seo(
+    'BYD Service Dubai | Atto 3 DIP',
+    'BYD Atto 3 and Seal care in DIP. Cabin AC, brakes, tyres and 12V battery checks.',
+    'BYD service Dubai, Atto 3 repair DIP, BYD garage Dubai',
+    ['/chinese-car-service-dip/', '/geely-service-dubai/', '/mg-service-dubai/', '/ac-repair-service/', '/booking/'],
+  ),
 };
 
 export const brandLogos = {
   'bmw-service-dubai': '/images/master-mechanics-garage-bmw-service-dubai.jpg',
   'mercedes-service-dubai': '/images/master-mechanics-garage-mercedes-benz-service-dubai.jpg',
-  'audi-service-dubai': '/images/master-mechanics-garage-audi-service-dubai.png',
-  'toyota-service-dubai': '/images/master-mechanics-garage-toyota-service-dubai.png',
-  'nissan-service-dubai': '/images/master-mechanics-garage-nissan-service-dubai.png',
-  'lexus-service-dubai': '/images/master-mechanics-garage-lexus-service-dubai.png',
-  'honda-service-dubai': '/images/master-mechanics-garage-honda-service-dubai.png',
-  'ford-service-dubai': '/images/master-mechanics-garage-ford-service-dubai.png',
+  'audi-service-dubai': '/images/master-mechanics-garage-audi-service-dubai.jpg',
+  'toyota-service-dubai': '/images/master-mechanics-garage-toyota-service-dubai.jpg',
+  'nissan-service-dubai': '/images/master-mechanics-garage-nissan-service-dubai.jpg',
+  'lexus-service-dubai': '/images/master-mechanics-garage-lexus-service-dubai.jpg',
+  'honda-service-dubai': '/images/master-mechanics-garage-honda-service-dubai.jpg',
+  'ford-service-dubai': '/images/master-mechanics-garage-ford-service-dubai.jpg',
   'chevrolet-service-dubai': '/images/master-mechanics-garage-chevrolet-service-dubai.jpg',
-  'gmc-service-dubai': '/images/master-mechanics-garage-gmc-service-dubai.avif',
-  'mitsubishi-service-dubai': '/images/master-mechanics-garage-mitsubishi-service-dubai.png',
-  'infiniti-service-dubai': '/images/master-mechanics-garage-infiniti-service-dubai.png',
-  'suzuki-service-dubai': '/images/master-mechanics-garage-suzuki-service-dubai.png',
+  'gmc-service-dubai': '/images/master-mechanics-garage-gmc-service-dubai.jpg',
+  'mitsubishi-service-dubai': '/images/master-mechanics-garage-mitsubishi-service-dubai.jpg',
+  'infiniti-service-dubai': '/images/master-mechanics-garage-infiniti-service-dubai.jpg',
+  'suzuki-service-dubai': '/images/master-mechanics-garage-suzuki-service-dubai.jpg',
   'mini-service-dubai': '/images/master-mechanics-garage-mini-cooper-service-dubai.jpg',
-  'mazda-service-dubai': '/images/master-mechanics-garage-mazda-service-dubai.png',
+  'mazda-service-dubai': '/images/master-mechanics-garage-mazda-service-dubai.jpg',
+  'mg-service-dubai': '/images/master-mechanics-garage-mg-service-dubai.jpg',
+  'chery-service-dubai': '/images/master-mechanics-garage-chery-service-dubai.jpg',
+  'jetour-service-dubai': '/images/master-mechanics-garage-jetour-service-dubai.jpg',
+  'jac-service-dubai': '/images/master-mechanics-garage-jac-service-dubai.jpg',
+  'geely-service-dubai': '/images/master-mechanics-garage-geely-service-dubai.jpg',
+  'byd-service-dubai': '/images/master-mechanics-garage-byd-service-dubai.jpg',
 };
 
 const areaSeo = (area, slugHint) => seo(
@@ -822,34 +870,85 @@ export function searchAnchor(path) {
   return ANCHORS[path] || ANCHORS[d] || ANCHORS[`${d.endsWith('/') ? d : `${d}/`}`] || fallbackAnchor(path);
 }
 
-function labeled(related = []) {
-  return related.slice(0, 4).map((href) => ({ href, text: searchAnchor(href) }));
+const TOPIC_EXTRAS = [
+  [/ac|cool|radiator|overheat|thermostat|water-pump/, ['/ac-repair-service/', '/chinese-car-service-dip/', CHECK_B]],
+  [/brake/, ['/car-brake-service/', '/german-car-specialist-dip/', CHECK_B]],
+  [/tyre|tire|wheel|balanc|alignment/, ['/wheel-alignment-and-tire-balancing/', WHEEL_B, '/japanese-car-service-dip/']],
+  [/oil|maintenance|minor-car|major-car/, ['/maintenance-service/', CHECK_B, '/specializations/']],
+  [/engine|inject|spark|timing/, ['/engine-repair-service/', CHECK_B, '/german-car-specialist-dip/']],
+  [/electric|battery|alternator|starter|ecu|key/, ['/car-electrical-repair/', '/specializations/', CHECK_B]],
+  [/dent|paint|hail|detail|ceramic/, ['/car-denting-painting-service/', '/specializations/', '/blog/']],
+  [/gearbox|clutch|transmission/, ['/car-gearbox-transmission-service/', '/german-car-specialist-dip/', '/repair-service/']],
+  [/suspension|shock|steering/, ['/suspension-and-steering-repair/', WHEEL_B, '/american-car-repair-dip/']],
+  [/bmw/, [BMW_B, '/bmw-service-dubai/', '/german-car-specialist-dip/']],
+  [/mercedes/, [MERC_B, '/mercedes-service-dubai/', '/german-car-specialist-dip/']],
+  [/audi/, [AUDI_B, '/audi-service-dubai/', '/german-car-specialist-dip/']],
+  [/mg|chery|jetour|jac|geely|byd|chinese/, ['/chinese-car-service-dip/', '/ac-repair-service/', '/services/']],
+  [/toyota|nissan|lexus|honda|japanese/, ['/japanese-car-service-dip/', '/maintenance-service/', CHECK_B]],
+  [/ford|chevrolet|gmc|american/, ['/american-car-repair-dip/', '/ac-repair-service/', '/services/']],
+];
+
+/** Mix services, specialist makes and blog guides so every page multi-links. */
+export function expandRelated(path = '', related = []) {
+  const out = [];
+  const seen = new Set();
+  const push = (href) => {
+    if (!href || typeof href !== 'string') return;
+    const h = href.startsWith('/') ? href : `/${href}`;
+    if (seen.has(h) || h === path) return;
+    seen.add(h);
+    out.push(h);
+  };
+  for (const href of related) push(typeof href === 'object' ? href.href : href);
+
+  const p = String(path).toLowerCase();
+  for (const [re, links] of TOPIC_EXTRAS) {
+    if (re.test(p)) links.forEach(push);
+  }
+
+  const hasBlog = out.some((h) => h.includes('/blog/'));
+  const hasSpec = out.some((h) =>
+    /specializations|specialist|-service-dubai|car-service-dip|car-repair-dip/.test(h));
+  const hasService = out.some((h) =>
+    !h.includes('/blog/') && !/specializations|specialist|-service-dubai|car-service-dip|car-repair-dip|\/booking\/|\/contact\//.test(h));
+
+  if (!hasBlog) push(CHECK_B);
+  if (!hasSpec) push('/specializations/');
+  if (!hasService) push('/services/');
+  if (!out.includes('/booking/')) push('/booking/');
+
+  return out.slice(0, 7);
 }
 
-function mergeRelated(content = {}, related = []) {
-  if (!related.length) return { ...content, related: content.related || [], related_links: content.related_links || [] };
-  const related_links = labeled(related);
+function labeled(related = []) {
+  return related.slice(0, 7).map((href) => ({ href, text: searchAnchor(href) }));
+}
+
+function mergeRelated(content = {}, related = [], path = '') {
+  const expanded = expandRelated(path, related);
+  if (!expanded.length) return { ...content, related: content.related || [], related_links: content.related_links || [] };
+  const related_links = labeled(expanded);
   const sections = [...(content.sections || [])];
   const idx = sections.findIndex((s) => /related/i.test(s.heading || ''));
-  if (idx >= 0) sections[idx] = { ...sections[idx], heading: 'Related in Dubai', links: related, related_links };
-  else sections.push({ heading: 'Related in Dubai', links: related, related_links });
-  return { ...content, keywords: content.keywords, related, related_links, sections };
+  if (idx >= 0) sections[idx] = { ...sections[idx], heading: 'Related services & guides', links: expanded, related_links };
+  else sections.push({ heading: 'Related services & guides', links: expanded, related_links });
+  return { ...content, keywords: content.keywords, related: expanded, related_links, sections };
 }
 
 const POST_RELATED = [
-  [/bmw/, ['/bmw-service-dubai/', '/german-car-specialist-dip/', '/ac-repair-service/']],
-  [/mercedes/, ['/mercedes-service-dubai/', '/german-car-specialist-dip/', '/car-gearbox-transmission-service/']],
-  [/audi/, ['/audi-service-dubai/', '/german-car-specialist-dip/', '/oil-change-service/']],
-  [/brake/, ['/car-brake-service/', '/car-brake-pad-replacement/', '/brake-fluid-change/']],
-  [/tire|tyre|wheel|balanc/, ['/wheel-alignment-and-tire-balancing/', '/car-tyre-replacement/', '/suspension-and-steering-repair/']],
-  [/inject/, ['/injector-cleaning-service/', '/throttle-body-cleaning/', '/engine-repair-service/']],
-  [/dent|paint|scratch/, ['/car-denting-painting-service/', '/hail-damage-and-rust-repair/', '/car-detailing-ceramic-coating/']],
-  [/cool/, ['/ac-repair-service/', '/car-overheating-repair/', '/car-radiator-repair/']],
-  [/electric/, ['/car-electrical-repair/', '/alternator-repair/', '/car-battery-replacement/']],
-  [/oil/, ['/oil-change-service/', '/minor-car-service/', '/engine-repair-service/']],
-  [/engine/, ['/engine-repair-service/', '/engine-overhaul-service/', '/oil-change-service/']],
-  [/detail|ceramic/, ['/car-detailing-ceramic-coating/', '/car-denting-painting-service/']],
-  [/sensor|diagnostic/, ['/car-computer-diagnostics/', '/check-engine-light-diagnostics/', '/engine-repair-service/']],
+  [/bmw/, ['/bmw-service-dubai/', '/german-car-specialist-dip/', '/ac-repair-service/', BMW_B]],
+  [/mercedes/, ['/mercedes-service-dubai/', '/german-car-specialist-dip/', '/car-gearbox-transmission-service/', MERC_B]],
+  [/audi/, ['/audi-service-dubai/', '/german-car-specialist-dip/', '/oil-change-service/', AUDI_B]],
+  [/brake/, ['/car-brake-service/', '/car-brake-pad-replacement/', '/brake-fluid-change/', '/specializations/']],
+  [/tire|tyre|wheel|balanc/, ['/wheel-alignment-and-tire-balancing/', '/car-tyre-replacement/', '/suspension-and-steering-repair/', WHEEL_B]],
+  [/inject/, ['/injector-cleaning-service/', '/throttle-body-cleaning/', '/engine-repair-service/', CHECK_B]],
+  [/dent|paint|scratch/, ['/car-denting-painting-service/', '/hail-damage-and-rust-repair/', '/car-detailing-ceramic-coating/', '/specializations/']],
+  [/cool/, ['/ac-repair-service/', '/car-overheating-repair/', '/car-radiator-repair/', '/chinese-car-service-dip/']],
+  [/electric/, ['/car-electrical-repair/', '/alternator-repair/', '/car-battery-replacement/', '/specializations/']],
+  [/oil/, ['/oil-change-service/', '/minor-car-service/', '/engine-repair-service/', CHECK_B]],
+  [/engine/, ['/engine-repair-service/', '/engine-overhaul-service/', '/oil-change-service/', '/german-car-specialist-dip/']],
+  [/detail|ceramic/, ['/car-detailing-ceramic-coating/', '/car-denting-painting-service/', '/specializations/']],
+  [/sensor|diagnostic/, ['/car-computer-diagnostics/', '/check-engine-light-diagnostics/', '/engine-repair-service/', CHECK_B]],
 ];
 
 function relatedForPost(slug = '') {
@@ -857,20 +956,27 @@ function relatedForPost(slug = '') {
   for (const [re, links] of POST_RELATED) {
     if (re.test(s)) return links;
   }
-  return ['/maintenance-service/', '/minor-car-service/', '/specializations/'];
+  return ['/maintenance-service/', '/minor-car-service/', '/specializations/', CHECK_B];
 }
 
 export function applyPageSeo(page) {
   const slug = (page.path || '').replace(/^\/|\/$/g, '');
   const o = overlay[page.path] || brandSeo[slug] || areaTitles[slug];
-  if (!o) return page;
+  const related = o?.related?.length ? o.related : (page.content?.related || []);
+  if (!o) {
+    if (!related.length && page.path === '/') return page;
+    return {
+      ...page,
+      content: mergeRelated(page.content || {}, related, page.path),
+    };
+  }
   return {
     ...page,
     title: o.title,
     meta_description: o.desc,
-    noindex: page.path === '/thank-you/' ? true : page.noindex,
+    noindex: (page.path === '/thank-you/' || page.path === '/spare-parts/') ? true : page.noindex,
     card_image: brandLogos[slug] || page.card_image,
-    content: mergeRelated({ ...page.content, keywords: o.kw }, o.related),
+    content: mergeRelated({ ...page.content, keywords: o.kw }, related, page.path),
   };
 }
 
@@ -889,7 +995,7 @@ export function applyPostSeo(post) {
   return {
     ...post,
     ...(o ? { seo_title: o.title, meta_description: desc } : { ...(desc ? { meta_description: desc } : {}) }),
-    content: mergeRelated({ ...(post.content || {}), keywords: kw }, related),
+    content: mergeRelated({ ...(post.content || {}), keywords: kw }, related, path),
   };
 }
 

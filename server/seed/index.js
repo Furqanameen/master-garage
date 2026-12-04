@@ -33,16 +33,17 @@ try {
   for (const p of pages) {
     await client.query(
       `INSERT INTO pages (path, type, nav_label, in_menu, title, meta_description, h1, subtitle,
-                          hero_image, card_image, excerpt, content, faq, noindex, sort_order)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15)
+                          hero_image, card_image, excerpt, content, faq, noindex, published, sort_order)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16)
        ON CONFLICT (path) DO UPDATE SET
          type=EXCLUDED.type, nav_label=EXCLUDED.nav_label, in_menu=EXCLUDED.in_menu, title=EXCLUDED.title,
          meta_description=EXCLUDED.meta_description, h1=EXCLUDED.h1, subtitle=EXCLUDED.subtitle,
          hero_image=EXCLUDED.hero_image, card_image=EXCLUDED.card_image, excerpt=EXCLUDED.excerpt,
-         content=EXCLUDED.content, faq=EXCLUDED.faq, noindex=EXCLUDED.noindex, sort_order=EXCLUDED.sort_order,
-         updated_at=now()`,
-      [p.path, p.type, p.nav_label, p.in_menu, p.title, p.meta_description, p.h1, p.subtitle,
-        p.hero_image, p.card_image, p.excerpt, JSON.stringify(p.content), JSON.stringify(p.faq), p.noindex, p.sort_order],
+         content=EXCLUDED.content, faq=EXCLUDED.faq, noindex=EXCLUDED.noindex, published=EXCLUDED.published,
+         sort_order=EXCLUDED.sort_order, updated_at=now()`,
+      [p.path, p.type, p.nav_label, !!p.in_menu, p.title, p.meta_description, p.h1, p.subtitle,
+        p.hero_image, p.card_image, p.excerpt, JSON.stringify(p.content), JSON.stringify(p.faq), !!p.noindex,
+        p.published !== false, p.sort_order],
     );
   }
 
@@ -150,6 +151,24 @@ try {
     `INSERT INTO redirects (from_path, to_path, status) VALUES ($1,$2,301)
      ON CONFLICT (from_path) DO UPDATE SET to_path=EXCLUDED.to_path, status=EXCLUDED.status`,
     ['/appointment/', '/booking/'],
+  );
+  await client.query(
+    `INSERT INTO redirects (from_path, to_path, status) VALUES ($1,$2,301)
+     ON CONFLICT (from_path) DO UPDATE SET to_path=EXCLUDED.to_path, status=EXCLUDED.status`,
+    ['/spare-parts/', '/services/'],
+  );
+  await client.query(
+    `UPDATE pages SET published = false, noindex = true, in_menu = false, nav_label = NULL, updated_at = now()
+      WHERE path = '/spare-parts/'`,
+  );
+  // Force indexable types after older Yoast-style seeds that left noindex=true.
+  await client.query(
+    `UPDATE pages SET noindex = false, published = true, updated_at = now()
+      WHERE type IN ('gallery', 'blog_category')`,
+  );
+  await client.query(
+    `UPDATE pages SET noindex = true, updated_at = now()
+      WHERE path IN ('/thank-you/', '/car-service-centre-in-dubai-investment-park-dip-auto-workshop/')`,
   );
   await client.query(
     `INSERT INTO redirects (from_path, to_path, status) VALUES ($1,$2,301)

@@ -58,12 +58,18 @@ export default function DynamicPage() {
             subtitle={page.subtitle}
             image={page.type === 'static' ? page.hero_image : null}
             kicker={kicker}
+            page={page}
           />
           <div className="container narrow">
             <Article content={aboutContent} bodyHtml={about ? null : page.body_html} faq={page.faq} h1={page.h1 || page.title} />
             {about ? <><h2>Contact us</h2><ContactDetails /></> : null}
           </div>
-          {page.body_html && page.path !== '/about/' ? <RelatedStrip links={related} /> : null}
+          {page.path !== '/about/' && page.path !== '/thank-you/' ? (
+            <RelatedStrip
+              links={related}
+              title={page.type === 'service' ? 'Related services & specialist makes' : page.type === 'location' ? 'Services & specialist makes nearby' : 'Explore related pages'}
+            />
+          ) : null}
           {page.path !== '/thank-you/' && (
             <LeadForm />
           )}

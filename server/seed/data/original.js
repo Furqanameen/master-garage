@@ -23,14 +23,29 @@ export const brandGroups = [
     ['European car brand', 'HS982_003ARkddtlvgsrpv1koogosqjbavf96__mid.jpg', '2025/05'], ['European car brand', '2-1.png', '2024/08'],
     ['European car brand', '3.png', '2024/08'], ['European car brand', '5-2.png', '2024/08'], ['European car brand', '6-1.jpeg', '2024/08'],
     ['European car brand', '7.jpeg', '2024/08'], ['European car brand', '8.jpeg', '2024/08'], ['European car brand', 'download-removebg-preview.png', '2024/09'] ] },
+  { name: 'Chinese', logos: [
+    { alt: 'MG logo', src: '/images/master-mechanics-garage-mg-service-dubai.jpg' },
+    { alt: 'Chery logo', src: '/images/master-mechanics-garage-chery-service-dubai.jpg' },
+    { alt: 'Jetour logo', src: '/images/master-mechanics-garage-jetour-service-dubai.jpg' },
+    { alt: 'JAC logo', src: '/images/master-mechanics-garage-jac-service-dubai.jpg' },
+    { alt: 'Geely logo', src: '/images/master-mechanics-garage-geely-service-dubai.jpg' },
+    { alt: 'BYD logo', src: '/images/master-mechanics-garage-byd-service-dubai.jpg' },
+  ] },
   { name: 'Others', logos: [
     ['Vauxhall', 'vaux.jpeg', '2024/10'], ['TVR', 'tvr.png', '2024/10'], ['Triumph', 'tri.png', '2024/10'], ['Morgan', 'morgan.png', '2024/10'],
     ['MINI', 'minni.jpeg', '2024/10'], ['Car brand', 'mac.png', '2024/10'], ['Car brand', 'grin.png', '2024/10'], ['Car brand', 'ac.png', '2024/10'] ] },
-].map((g) => ({ name: g.name, logos: g.logos.map(([alt, file, ym]) => ({ alt: `${alt} logo`, src: img(ym, file) })) }));
+].map((g) => ({
+  name: g.name,
+  logos: g.logos.map((item) => {
+    if (item && typeof item === 'object' && !Array.isArray(item)) return item;
+    const [alt, file, ym] = item;
+    return { alt: `${alt} logo`, src: img(ym, file) };
+  }),
+}));
 
 const homeBrandStrip = [
-  '/images/master-mechanics-garage-audi-service-dubai.png', '/images/master-mechanics-garage-vauxhall-service-dubai.jpg', '/images/master-mechanics-garage-mini-cooper-service-dubai.jpg', '/images/master-mechanics-garage-morgan-service-dubai.png',
-  '/images/master-mechanics-garage-mercedes-benz-service-dubai.jpg', '/images/master-mechanics-garage-triumph-service-dubai.png', '/images/master-mechanics-garage-tvr-service-dubai.png', '/images/master-mechanics-garage-chevrolet-service-dubai.jpg', '/images/master-mechanics-garage-gmc-service-dubai.avif',
+  '/images/master-mechanics-garage-audi-service-dubai.jpg', '/images/master-mechanics-garage-bmw-service-dubai.jpg', '/images/master-mechanics-garage-mini-cooper-service-dubai.jpg', '/images/master-mechanics-garage-toyota-service-dubai.jpg',
+  '/images/master-mechanics-garage-mercedes-benz-service-dubai.jpg', '/images/master-mechanics-garage-mg-service-dubai.jpg', '/images/master-mechanics-garage-byd-service-dubai.jpg', '/images/master-mechanics-garage-chevrolet-service-dubai.jpg', '/images/master-mechanics-garage-gmc-service-dubai.jpg',
 ];
 
 /* ------------------------------------------------------------------ pages */
@@ -44,10 +59,10 @@ pages.push({
   hero_image: OG_DEFAULT,
   content: {
     hero: {
-      sub: "Certified technicians, genuine parts, and top-tier service tailored to Dubai's roads and climate.",
+      sub: 'Independent workshop in DIP 2. Diagnostics first, clear estimates, genuine or OEM-quality parts.',
       cta: 'Explore Services', image: OG_DEFAULT,
     },
-    badge: '#1 Car Service Center for Expert Care and Performance',
+    badge: 'Book a service in Dubai Investment Park',
     chips: ['AC Repair Service', 'Electric Repair Service', 'Engine Repair', 'Car Maintenance', 'Car Dent Paint', 'Wheel Alignment'],
     brandsTitle: 'Car Brands We Serve',
     brandStrip: homeBrandStrip,
@@ -55,33 +70,33 @@ pages.push({
     workshopImage: '/images/master-mechanics-garage-workshop-dubai-dip.jpg',
     why: {
       title: 'Why Choose Us',
-      intro: 'We believe in building long-lasting relationships with our customers based on trust and reliability. Let Master Mechanics Garage LLC be your one-stop shop for all your automotive needs.',
+      intro: 'Honest workshop work in DIP 2: we diagnose, quote in writing, then repair with the right parts for your car.',
       items: [
-        { icon: '/images/master-mechanics-garage-expert-technicians.png', title: 'Expert Technicians', text: 'Our highly skilled mechanics have years of experience working on a wide range of vehicles.' },
-        { icon: '/images/master-mechanics-garage-advanced-equipment.png', title: 'Advanced Equipment', text: 'We utilize the latest diagnostic tools and technology to ensure accurate and efficient repairs.' },
-        { icon: '/images/master-mechanics-garage-genuine-spare-parts.png', title: 'Genuine Spare Parts', text: 'We use only high-quality, original equipment manufacturer (OEM) parts.' },
-        { icon: '/images/master-mechanics-garage-transparent-pricing.png', title: 'Transparent Pricing', text: 'We provide honest and upfront estimates, with no hidden fees.' },
-        { icon: '/images/master-mechanics-garage-customer-satisfaction.png', title: 'Customer Satisfaction', text: 'Your satisfaction is our top priority. We strive to exceed your expectations with every visit.' },
+        { icon: '/images/master-mechanics-garage-expert-technicians.png', title: 'Expert Technicians', text: 'Mechanics who work daily on German, Japanese, American and Chinese cars.' },
+        { icon: '/images/master-mechanics-garage-advanced-equipment.png', title: 'Advanced Equipment', text: 'Scan tools and workshop equipment for diagnostics before any repair.' },
+        { icon: '/images/master-mechanics-garage-genuine-spare-parts.png', title: 'OEM-Quality Parts', text: 'Genuine or OEM-quality parts chosen for your make and model.' },
+        { icon: '/images/master-mechanics-garage-transparent-pricing.png', title: 'Transparent Pricing', text: 'Written estimates before work starts. No surprise add-ons.' },
+        { icon: '/images/master-mechanics-garage-customer-satisfaction.png', title: 'Customer Satisfaction', text: 'Clear updates on WhatsApp or phone until the job is done.' },
       ],
     },
     servicesTitle: 'Our Services',
     services: [
       { title: 'AC Repair Service', path: '/ac-repair-service/', image: '/images/master-mechanics-garage-car-ac-repair-dubai-dip.jpg',
-        text: "Can you imagine driving a car without an AC in the scorching heat of Dubai? A properly operating car air conditioning system is necessary in Dubai’s harsh climate. In order to keep your car cool even on the hottest summer days, Master Mechanics specializes in thorough automotive AC repairs and maintenance. Our qualified professionals provide dependable, effective car cooling system repair services at affordable costs by combining their knowledge with cutting-edge technology." },
+        text: 'Weak cooling, leaks and compressor faults fixed in DIP 2. Leak test, gas refill and repairs so the cabin stays cold in Dubai heat.' },
       { title: 'Electric Repair Service', path: '/car-electrical-repair/', image: '/images/master-mechanics-garage-car-electrical-repair-dubai-dip.png',
-        text: 'Electrical systems in modern automobiles have advanced well beyond simple wiring and basic components. Modern vehicles rely on sophisticated electrical systems as they control everything from safety features to engine performance. At Master Mechanics, we are aware that diagnosing and fixing these intricate systems requires knowledge of vehicle electronics, advanced diagnostic equipment, and experience. From straightforward battery replacements to intricate computer system diagnostics, our cutting-edge facility in Dubai is prepared to handle all of your car’s electrical requirements.' },
+        text: 'Battery, alternator, starter, wiring and module faults. We scan first, then repair the real cause.' },
       { title: 'Engine Repair', path: '/engine-repair-service/', image: '/images/master-mechanics-garage-car-engine-repair-dubai-dip.jpg',
-        text: 'At Master Mechanics, we know that the engine of your car is its heart and it has to be carefully maintained and cared for to operate at its best. Our team of qualified technicians has been providing comprehensive engine diagnosis, repair, and maintenance services to Dubai’s diverse automotive community for many years. Our cutting-edge facility in Dubai is prepared to address all of your engine-related needs, whether you’re having sensor issues, an overheating engine, or just need a regular oil change.' },
+        text: 'Overheating, oil leaks, sensors and mechanical faults. Diagnosis, clear estimate, then the repair.' },
       { title: 'Fuel Injector Service', path: '/injector-cleaning-service/', image: '/images/master-mechanics-garage-fuel-injector-service-dubai-dip.jpg',
-        text: 'We at Master Mechanics know how crucial fuel injectors are for your vehicle’s performance system. So, as the top automobile professionals in Dubai Investment Park, we offer complete fuel injector servicing, guaranteeing peak engine performance, increased fuel economy, and lower emissions. Our skilled specialists use cutting-edge cleaning technologies and diagnostic tools to provide exceptional results for all car makes and models.' },
+        text: 'Rough idle, poor economy or misfires from dirty injectors. Clean and test so the engine runs evenly again.' },
       { title: 'Car Maintenance', path: '/maintenance-service/', image: '/images/master-mechanics-garage-car-maintenance-dubai-dip.jpg',
-        text: 'Regular car maintenance is non-negotiable for your vehicle’s longevity and performance. As a leading provider of car routine maintenance in DIP, Dubai, we combine technical expertise with superior customer service to provide you peace of mind when you hit the road with your vehicle.' },
+        text: 'Oil, filters, plugs and inspection on schedule. Minor and major service for cars that drive Dubai every day.' },
       { title: 'Car Repair Work', path: '/repair-service/', image: '/images/master-mechanics-garage-engine-sensor-repair-dubai.jpg',
-        text: 'With our state-of-the-art facilities and certified technicians, we deliver premium car repair services in Dubai Investment Park. Our commitment to excellence and customer satisfaction makes us stand out from the crowd. We are the preferred choice of many car owners for all automotive repair needs in Dubai.' },
+        text: 'Mechanical repair for everyday and specialist makes. Brakes, gearbox, cooling, electrics and more from one workshop.' },
       { title: 'Car Denting Painting', path: '/car-denting-painting-service/', image: '/images/master-mechanics-garage-car-denting-painting-dubai-dip.jpg',
-        text: 'At Master Mechanics, we understand how important the appearance of your car is for you. At our state-of-the-art facility in Dubai, we offer comprehensive auto car dent repair, paint services, and professional detailing to restore and enhance your vehicle’s aesthetic appeal.' },
+        text: 'Dent repair, colour-matched paint and tidy finish work in our DIP body bay.' },
       { title: 'Wheel Alignment & Balancing', path: '/wheel-alignment-and-tire-balancing/', image: '/images/master-mechanics-garage-wheel-alignment-balancing-dubai-dip.jpg',
-        text: 'Properly balanced tires are essential for vehicle safety, comfort, and performance. Using cutting-edge computerized equipment, our state-of-the-art facility in Dubai Investment Park provides accurate tire balancing services. With our skilled specialists and state-of-the-art technology, we guarantee that the tires on your car are precisely balanced for optimum performance.' },
+        text: 'Pulling, vibration or uneven tyre wear. Computer alignment and balancing so the car tracks straight.' },
     ],
     testimonialsTitle: 'Happy Clients & Feedbacks',
     testimonials: [
@@ -101,7 +116,7 @@ pages.push({
   subtitle: 'Everything your car needs under one roof in Dubai Investment Park.',
   content: {
     intro: [
-      'Master Mechanics is an automotive repair and maintenance workshop focused on luxury and everyday vehicles in South Dubai. From engine overhauls and ECU programming to AC, electrical, brake, tyre and body work, our certified technicians handle it all.',
+      'Repair and maintenance workshop in Dubai Investment Park for everyday and specialist cars. Engine, AC, electrics, brakes, tyres, body work and diagnostics under one roof.',
     ],
     highlights: [
       'Engine overhauls, diagnostics, timing belts and overheating repair', 'ECU and key programming', 'Fuel injector and throttle-body service',
@@ -117,20 +132,19 @@ pages.push({
   path: '/about/', type: 'static', nav_label: 'About', sort_order: 2,
   title: 'About Master Mechanics Garage | Car Service Center in Dubai Investment Park',
   // The live page has placeholder text ("jjggjgkgkgk") as its meta description – replaced here.
-  meta_description: 'Master Mechanics Garage is a car service center in Dubai Investment Park 2 for German, European, Japanese and American cars. Genuine parts, transparent pricing.',
+  meta_description: 'Master Mechanics Garage is a car service center in Dubai Investment Park 2 for German, European, Japanese, American and Chinese cars. Genuine parts, transparent pricing.',
   h1: 'Know Us Better',
   hero_image: '/images/master-mechanics-garage-workshop-dubai-dip.jpg',
   content: {
     intro: [
-      'Welcome to Master Mechanics!',
-      'At Master Mechanics Garage LLC, we are your trusted experts in servicing German, European, Japanese, and American cars. Our highly skilled team specializes in maintaining and repairing a wide range of vehicles, from BMWs and Mercedes-Benz to Toyota, Honda, Ford, and Chevrolet. We pride ourselves on providing top-quality service using state-of-the-art equipment and genuine parts, ensuring your car receives the best care possible.',
-      'In addition to our expertise, we offer exclusive services designed to make your experience as convenient as possible. Our complimentary pick-up and drop-off service saves you time, while our transparent and reasonable pricing ensures you get the best value for your money. At Master Mechanics Care, we go the extra mile to provide full care for your vehicle, delivering unmatched quality and customer satisfaction. Trust us to keep your car running smoothly and safely on the road.',
-      'Thank you for choosing Master Mechanics!',
+      'Master Mechanics Garage LLC is an independent workshop in Dubai Investment Park 2.',
+      'We service German, European, Japanese, American and Chinese cars: BMW, Mercedes-Benz, Toyota, Honda, Ford, Chevrolet, MG, Chery, Jetour, JAC, Geely, BYD and more. Diagnostics first, genuine or OEM-quality parts, and a written estimate before work starts.',
+      'Ask about pick-up and drop-off for nearby areas. Call, WhatsApp or use the booking form and we will confirm a time that suits you.',
     ],
     sections: [
       { heading: 'Our team', paragraphs: [
-        'Our team is the heart of our car service centre. We have assembled a team of the finest automotive experts in the region. With a blend of seasoned professionals and fresh talent, our team is constantly evolving, staying ahead of the latest automotive technologies and repair techniques. Our technicians are passionate about cars and committed to excellence, providing top-tier service that keeps your vehicle in peak condition. With ample staff on hand, we have ensured the quickest delivery of your vehicle, minimizing wait times and getting you back on the road as soon as possible.',
-        'Our customers trust us for our transparency, integrity, and the exceptional care we provide for every vehicle that enters our workshop at DIP.',
+        'Technicians in DIP 2 who work on German, Japanese, American and Chinese cars every day. Enough hands on the bay so jobs move without long wait times.',
+        'You get a clear estimate, honest updates, and the right-spec parts for the repair.',
       ] },
       { heading: 'Contact us', bullets: [
         '+971 455 491 81',
@@ -143,21 +157,18 @@ pages.push({
 });
 
 pages.push({
-  path: '/spare-parts/', type: 'spare_parts', nav_label: 'Spare Parts', sort_order: 3,
-  title: 'Spare Parts in Dubai Investment Park – Genuine & OEM | Master Mechanics',
-  meta_description: 'Genuine and OEM spare parts for Japanese, American, German and European cars in Dubai Investment Park. WhatsApp or call Master Mechanics for availability and pricing.',
-  h1: 'Genuine OEM spare parts in Dubai Investment Park',
-  subtitle: 'Filters, brakes, AC and engine parts for German, Japanese and American cars — ordered for your VIN and fitted in DIP 2.',
+  // Retired sales page: 301 → /services/ (see HARD_REDIRECTS). Kept unpublished so it leaves the sitemap.
+  path: '/spare-parts/', type: 'spare_parts', nav_label: null, in_menu: false, sort_order: 3,
+  published: false, noindex: true,
+  title: 'Car Services DIP | Master Mechanics',
+  meta_description: 'Car service and repair in Dubai Investment Park. This old spare-parts URL now points to our services.',
+  h1: 'Car services in Dubai Investment Park',
+  subtitle: 'Workshop repairs only. We fit parts as part of the job, we do not run a separate parts shop.',
   hero_image: LOGO,
-  faq: [
-    { q: 'Do you sell genuine OEM spare parts in DIP?', a: 'Yes. We order genuine or OEM-quality parts for your make and model and can fit them in the same visit at our Dubai Investment Park 2 workshop.' },
-    { q: 'How fast can you get a part for my car?', a: 'Common filters, pads and batteries are often same-day. We confirm availability on WhatsApp before you drive in.' },
-    { q: 'Can I buy the part without a repair?', a: 'Yes. WhatsApp the part name or photo. Fitting at the workshop is optional.' },
-  ],
+  faq: [],
   content: {
     intro: [
-      'Need a genuine car part in Dubai Investment Park? Master Mechanics sources OEM and OEM-quality spares for Japanese, German, American and European cars, then fits them in our DIP 2 workshop.',
-      'WhatsApp a photo or the part name and we will confirm price and stock. We also carry the jobs that usually need those parts: oil service, brakes, AC and engine work.',
+      'Master Mechanics is a repair workshop. Parts are fitted during service and repair jobs, not sold as a standalone counter.',
     ],
     groups: brandGroups,
     categories: [
@@ -220,7 +231,7 @@ pages.push({
   meta_description: 'Visit Master Mechanics Garage LLC, Warehouse No. 49, Building No. 3, Span Precast Compound 71 Street, DIP 2, Dubai.',
   h1: 'Contact Us',
   content: {
-    intro: ['Get in touch with Master Mechanics Garage LLC. Every number, email and the workshop map below is clickable.'],
+    intro: ['Visit us in DIP 2, or call and WhatsApp the same day. Address, phone and map are listed below.'],
     sections: [
       { heading: 'Hours of operation', bullets: ['Monday – Saturday: 9:00 AM – 7:00 PM', 'Sunday: closed'] },
     ],
@@ -234,7 +245,7 @@ pages.push({
   h1: 'Book an appointment',
   subtitle: 'Tell us about your car and we will confirm a time that suits you.',
   content: {
-    intro: ['Use the form below, call, or WhatsApp. The slot you request may not be available — we will confirm your actual appointment.'],
+    intro: ['Send the form, call or WhatsApp. Tell us the car and the job; we confirm a time that works.'],
   },
 });
 
@@ -252,24 +263,24 @@ pages.push({
 pages.push({
   path: '/workshop/', type: 'static', nav_label: null, sort_order: 10,
   title: 'Workshop | Master Mechanics Garage DIP, Dubai',
-  meta_description: "Master Mechanics Garage is Dubai Investment Park's car service centre – quality care, a customer lounge, and service for Japanese, American, German and European cars.",
+  meta_description: "Master Mechanics Garage is Dubai Investment Park's car service centre with a customer lounge and service for Japanese, American, German, European and Chinese cars.",
   h1: 'Quality Care You Can Count On',
   hero_image: '/images/master-mechanics-garage-car-maintenance-dubai-dip.jpg',
   content: {
     intro: [
-      'We believe in building long-lasting relationships with our customers based on trust and reliability. Let Master Mechanics Garage LLC be your one-stop shop for all your automotive needs.',
+      'Full workshop in Dubai Investment Park 2 for service, repairs, AC, electrics and body work. Customer lounge with WiFi while you wait.',
     ],
     sections: [
-      { heading: 'You relax while we work', paragraphs: [
-        'At Master Mechanics, care is in our DNA. We take pride in not only servicing your cars but also in providing a comfortable customer experience. Enjoy our customer lounge with complimentary WiFi, clean washrooms, and refreshments while you wait.',
+      { heading: 'While you wait', paragraphs: [
+        'Use the lounge, WiFi and washrooms. Prefer to leave the car? Ask about pick-up and drop-off for nearby areas.',
       ] },
       { heading: 'Our popular services', bullets: [
-        { title: 'Brakes', text: 'If you have any doubts regarding the current condition of your brakes, call us or visit the workshop.' },
-        { title: 'Transmission', text: 'Keep your car in top shape by taking good care of its transmission system.' },
-        { title: 'Car programming', text: 'Diagnostics and programming with the latest equipment.' },
-        { title: 'Oil changes', text: 'The easiest thing a vehicle owner can do is get the oil changed on time.' },
-        { title: 'Fuel injector', text: 'Certified technicians use the latest diagnostic equipment to service and repair your vehicles.' },
-        { title: 'Engines', text: 'State-of-the-art scan tools for engine diagnostics and repair.' },
+        { title: 'Brakes', text: 'Pads, discs and fluid when the pedal feels soft or the car pulls.' },
+        { title: 'Transmission', text: 'Fluid service and diagnostics for auto and manual gearboxes.' },
+        { title: 'Car programming', text: 'ECU and key work after repairs or battery changes.' },
+        { title: 'Oil changes', text: 'Spec oil and filter, with a quick multi-point check.' },
+        { title: 'Fuel injector', text: 'Clean and test when idle is rough or economy drops.' },
+        { title: 'Engines', text: 'Scan, cooling checks and mechanical repair when needed.' },
       ] },
     ],
   },
@@ -284,7 +295,7 @@ pages.push({
   content: {
     intro: ['Master Mechanics Garage LLC – spare parts & lubricants, or book the workshop.'],
     sections: [
-      { heading: 'Choose a destination', links: ['/spare-parts/', '/workshop/'] },
+      { heading: 'Choose a destination', links: ['/services/', '/workshop/'] },
     ],
   },
 });
@@ -299,7 +310,7 @@ svc({
   meta_description: 'Affordable, expert car AC and cooling system repair in Dubai Investment Park so you stay comfortable on the road – Master Mechanics.',
   h1: "DIP's Premier Auto AC Repair Specialists", subtitle: "Stay Cool with Dubai Investment Park's Most Trusted AC Repair Experts.",
   content: {
-    intro: ["Can you imagine driving a car without an AC in the scorching heat of Dubai? A properly operating car air conditioning system is necessary in Dubai’s harsh climate. Master Mechanics specializes in thorough automotive AC repairs and maintenance, combining skilled professionals with cutting-edge technology to deliver dependable, effective car cooling system repair at affordable cost."],
+    intro: ['Car AC not cooling in Dubai heat? We leak-test the system, refill gas and repair compressors and condensers in DIP 2, with a clear estimate before work starts.'],
     sections: [
       { heading: 'Get your car’s cooling fixed', bullets: ['Ensure optimum efficiency', 'Fix strange sounds from the compressor', 'Guarantee optimum cabin temperature at all times'] },
       { heading: 'Why choose us', bullets: [
@@ -321,7 +332,7 @@ svc({
   meta_description: 'Top-quality car paint, dent repair and detailing at affordable rates in Dubai Investment Park. Visit Master Mechanics Garage for expert service.',
   h1: 'Premium Car Paint Services in DIP, Dubai', subtitle: 'Restore the beauty of your car with experts.',
   content: {
-    intro: ['At Master Mechanics we understand how important the appearance of your car is. At our facility in Dubai we offer comprehensive dent repair, paint services and professional detailing to restore and enhance your vehicle’s look.'],
+    intro: ['Dent repair, colour-matched paint and detailing from our DIP body bay. We quote before panels or paint go on.'],
     sections: [
       { heading: 'Our range of dent and scratch repair services', bullets: [
         { title: 'Minor collision repair', text: 'from dent removal to scratch repair after minor accidents.' },
@@ -348,7 +359,7 @@ svc({
   meta_description: 'Affordable, expert wheel alignment and tire balancing at Master Mechanics Garage, Dubai Investment Park – smoother, safer drives.',
   h1: 'Professional Tire & Wheel Balancing Services in DIP, Dubai', subtitle: 'Experience smoother rides with expert wheel balancing.',
   content: {
-    intro: ['Properly balanced tires are essential for safety, comfort and performance. Using computerised equipment and skilled specialists, our workshop in Dubai Investment Park balances your tires precisely. Call us or book an appointment.'],
+    intro: ['Steering pull or vibration at speed usually means alignment or balance. We set both in DIP 2 so tyres wear evenly.'],
     sections: [
       { heading: 'Why choose our wheel service', bullets: [
         { title: 'Advanced wheel balancing technology', text: 'detects small imbalances that affect tire wear and performance, using static and dynamic balancing.' },
@@ -369,7 +380,7 @@ svc({
   meta_description: 'Expert brake repair, brake pad replacement and brake service at our Dubai Investment Park garage – top-quality care for your safety.',
   h1: 'Car Brake Repair Services in DIP, Dubai', subtitle: 'Your safety is our priority.',
   content: {
-    intro: ['Brakes are the most critical safety component of your car, and even a minor fault creates risk. We offer brake repair and maintenance in Dubai with certified technicians, diagnostic equipment and premium parts for all makes and models.'],
+    intro: ['Soft pedal, noise or vibration under braking? We inspect pads, discs, calipers and fluid in DIP 2, then replace what is worn.'],
     sections: [
       { heading: 'Signs your car requires professional brake repair', bullets: [
         'You have to press the pedal harder than usual', 'The pedal feels soft or spongy', 'The car pulls to one side when braking',
@@ -382,7 +393,7 @@ svc({
         { title: 'Emergency brake repairs', text: 'urgent brake issues handled as they arise.' },
         { title: 'Quality parts and materials', text: 'only parts from reliable suppliers.' } ] },
       { heading: 'Our brake service checklist', bullets: ['Full system inspection', 'Brake fluid analysis', 'Wear measurement', 'Hydraulic testing', 'Performance verification', 'Safety certification'] },
-      { heading: 'Count on us for every brake service', paragraphs: ['Master Mechanics is a go-to choice for brake maintenance and repair in Dubai Investment Park, with a focus on quality, safety and customer satisfaction.'] },
+      { heading: 'Book brake work', paragraphs: ['Call or WhatsApp the plate and the fault. We inspect pads, discs and fluid, then quote before any parts go on.'] },
     ],
   },
 });
@@ -393,7 +404,7 @@ svc({
   meta_description: 'For reliable and affordable car electrical repair in Dubai Investment Park, trust Master Mechanics – get back on the road fast.',
   h1: 'Car Electrical Repair in DIP, Dubai', subtitle: 'Trust us to deal with the growing complexity of modern vehicle electronics.',
   content: {
-    intro: ['Modern cars rely on complex electrical systems that control everything from safety features to engine performance. Master Mechanics has the knowledge, diagnostic equipment and experience to handle everything from simple battery replacements to computer system diagnostics.'],
+    intro: ['Battery, charging, wiring and module faults diagnosed in DIP 2. We scan, test and repair the cause, not just clear the light.'],
     sections: [
       { heading: 'Battery and charging systems', bullets: ['Battery performance and lifespan', 'Alternator efficiency', 'Voltage regulator function', 'Starter motor problems', 'Charging system cables'] },
       { heading: 'Lighting and accessory systems', bullets: ['Headlight and taillight faults', 'Interior lighting', 'Power windows', 'Central locking', 'Entertainment system problems'] },
@@ -418,7 +429,7 @@ svc({
   meta_description: 'We specialize in affordable car engine repair, oil changes, sensor and overheating repairs in Dubai Investment Park.',
   h1: 'Affordable Car Engine Repair Service Dubai Investment Park', subtitle: 'We are your trusted engine repair experts in DIP, Dubai.',
   content: {
-    intro: ['Master Mechanics provides engine repair in Dubai with qualified technicians and a facility that handles sensor problems, overheating and routine oil changes.'],
+    intro: ['Engine faults, overheating and oil leaks diagnosed in DIP 2. We confirm the cause, quote in writing, then repair.'],
     sections: [
       { heading: 'Comprehensive engine diagnostic services', bullets: ['Full computer scanning', 'Real-time performance monitoring', 'Sensor testing', 'Emissions analysis', 'Engine efficiency evaluation'] },
       { heading: 'Expert engine repair solutions', bullets: ['Engine mount repair', 'Sensor replacement', 'Overheating fixes', 'Complete overhauls', 'Timing belt replacement', 'Head gasket repair', 'Engine tuning'] },
@@ -440,7 +451,7 @@ svc({
   meta_description: 'Get expert fuel injector cleaning services in DIP, Dubai. Improve engine performance, fuel economy & emissions with Master Mechanics.',
   h1: 'Best Car Fuel Injector Cleaning Service in DIP, Dubai', subtitle: "Optimize your engine's performance with affordable fuel injector services.",
   content: {
-    intro: ['Master Mechanics offers complete fuel injector servicing in Dubai Investment Park to improve engine performance, fuel economy and emissions, using modern cleaning technology and diagnostic tools for all makes and models.'],
+    intro: ['Dirty injectors cause rough idle and poor economy. We clean and test injectors in DIP 2 for petrol cars of all common makes.'],
     sections: [
       { heading: 'Fuel injection system', paragraphs: ['An electronic fuel injection system uses sensors and control modules to time each injector’s opening and closing, delivering precise amounts of fuel to the cylinders. Injectors act as valves that meter fuel periodically rather than continuously, supporting combustion, power and efficiency.'] },
       { heading: 'Signs you need car fuel injector service in Dubai Investment Park', bullets: ['Rough idling', 'Poor acceleration', 'Lower fuel efficiency', 'Engine misfires', 'Failed emissions tests', 'Unusual engine noise', 'Hard starting', 'Visible black smoke'] },
@@ -457,7 +468,7 @@ svc({
   meta_description: 'Affordable, expert car maintenance in DIP, Dubai by Master Mechanics – quality service, longer vehicle life and peace of mind.',
   h1: 'Car Maintenance Services in DIP, Dubai', subtitle: 'Trust Master Mechanics for premium vehicle maintenance at affordable cost.',
   content: {
-    intro: ['Master Mechanics is a leading provider of routine car maintenance in DIP, Dubai. Regular maintenance is essential for your vehicle’s longevity and performance, and we pair technical expertise with superior customer service.'],
+    intro: ['Scheduled maintenance in DIP 2: oil, filters, plugs and inspection so the car stays reliable in Dubai heat and traffic.'],
     sections: [
       { heading: 'What is car maintenance?', paragraphs: ['Maintenance is the set of tasks that keep your vehicle running safely and lasting longer – addressing wear, preventing breakdowns and preserving performance.'],
         bullets: ['Engine diagnostics and tuning', 'Oil and filter changes', 'Brake inspection', 'Transmission care', 'Coolant checks', 'Air conditioning service', 'Tire rotation and alignment', 'Battery checks', 'Electrical diagnostics'] },
@@ -489,7 +500,7 @@ svc({
   meta_description: 'Premium car repair in Dubai Investment Park (DIP) with certified technicians, genuine parts and fast service – Master Mechanics.',
   h1: 'Expert Auto Repair Services in DIP, Dubai', subtitle: 'One-stop shop for professional car repairs at competitive prices.',
   content: {
-    intro: ['Master Mechanics is a one-stop shop for car repairs in Dubai Investment Park, using modern facilities and certified technicians. We are the preferred choice of many local car owners.'],
+    intro: ['Mechanical repairs in Dubai Investment Park for everyday and specialist makes. Diagnostics first, then a written estimate.'],
     sections: [
       { heading: 'What we offer', paragraphs: ['Everything from routine adjustments to complex technical repairs, across all vehicle makes and models.'] },
       { heading: 'Our core auto repair services', bullets: ['Engine diagnostics and repair', 'Transmission service', 'Brake overhauls', 'Electrical repairs', 'AC service', 'Suspension and steering work', 'Computer diagnostics', 'Emergency repairs'] },
@@ -503,7 +514,7 @@ svc({
         { title: 'Quick turnaround', text: 'on-time delivery.' },
         { title: 'Customer convenience', text: 'pick-up and drop-off service.' },
         { title: '24/7 support', text: 'round-the-clock emergency support.' } ] },
-      { heading: 'Why we’re the best car repair in Dubai', paragraphs: ['A satisfaction guarantee, transparent pricing, an experienced team, a modern facility, fast service and after-service support.'] },
+      { heading: 'What you can expect', paragraphs: ['Written estimate before work, quality parts for the job, and a clear update when the car is ready.'] },
       { heading: 'Our expert car repair process', bullets: [
         { title: 'Initial vehicle assessment', text: 'we listen to the problem and do a walk-around inspection.' },
         { title: 'Detailed diagnostic report', text: 'scanners read error codes and test affected systems to find the root cause.' },

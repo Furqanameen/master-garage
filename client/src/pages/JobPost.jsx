@@ -3,6 +3,7 @@ import { Link } from '../components/Link.jsx';
 import { useApi } from '../api.js';
 import { useSeo } from '../seo.js';
 import { PageHero } from '../components/Content.jsx';
+import { crumbsForJob } from '../breadcrumbs.js';
 import LeadForm from '../components/LeadForm.jsx';
 import NotFound from './NotFound.jsx';
 
@@ -22,7 +23,11 @@ export default function JobPost() {
 
   return (
     <>
-      <PageHero h1={job.title} kicker="Careers" subtitle={`${job.employment_type}${job.department ? ` · ${job.department}` : ''} · ${job.location}`} />
+      <PageHero
+        h1={job.title}
+        subtitle={`${job.employment_type}${job.department ? ` · ${job.department}` : ''} · ${job.location}`}
+        breadcrumbs={crumbsForJob(job)}
+      />
       <div className="container narrow">
         <p className="meta"><Link to="/careers/">All open roles</Link></p>
         <article className="prose" dangerouslySetInnerHTML={{ __html: job.body_html || `<p>${job.excerpt || ''}</p>` }} />

@@ -14,25 +14,26 @@ export function specializationPages() {
       in_menu: false,
       sort_order: 2,
       title: 'Car Specialists DIP | Makes We Service',
-      meta_description: 'BMW, Mercedes, Audi, Toyota, Nissan and more. Independent specialists in DIP 2.',
+      meta_description: 'BMW, Mercedes, Toyota, MG, BYD and more. Independent specialists in DIP 2.',
       h1: 'Car specializations in Dubai Investment Park',
-      subtitle: 'Independent service for German, Japanese, American and European cars.',
+      subtitle: 'Independent service for German, Japanese, American, European and Chinese cars.',
       content: {
-        keywords: 'car specialist DIP, German car specialist Dubai',
+        keywords: 'car specialist DIP, Chinese car service Dubai, German car specialist Dubai',
         intro: [
-          'Master Mechanics is an independent workshop in Dubai Investment Park 2. Competitors around DIP rank on brand-specialist searches — BMW, Mercedes, Audi, Toyota, Nissan and American SUVs. These pages match that intent with one make (or family) per URL, then link to the service and blog that belong with it.',
+          'We service German, Japanese, American and Chinese cars from our workshop in Dubai Investment Park 2. Choose a make for the jobs we see most in Dubai heat: AC, brakes, oil service and diagnostics.',
         ],
         groups: [
           { heading: 'German', paths: ['/bmw-service-dubai/', '/mercedes-service-dubai/', '/audi-service-dubai/', '/mini-service-dubai/', '/german-car-specialist-dip/'] },
           { heading: 'Japanese', paths: ['/toyota-service-dubai/', '/nissan-service-dubai/', '/lexus-service-dubai/', '/honda-service-dubai/', '/mitsubishi-service-dubai/', '/infiniti-service-dubai/', '/suzuki-service-dubai/', '/mazda-service-dubai/', '/japanese-car-service-dip/'] },
           { heading: 'American', paths: ['/ford-service-dubai/', '/chevrolet-service-dubai/', '/gmc-service-dubai/', '/american-car-repair-dip/'] },
+          { heading: 'Chinese', paths: ['/mg-service-dubai/', '/chery-service-dubai/', '/jetour-service-dubai/', '/jac-service-dubai/', '/geely-service-dubai/', '/byd-service-dubai/', '/chinese-car-service-dip/'] },
         ],
-        related: ['/services/', '/german-car-specialist-dip/', '/japanese-car-service-dip/', '/american-car-repair-dip/'],
+        related: ['/services/', '/german-car-specialist-dip/', '/japanese-car-service-dip/', '/american-car-repair-dip/', '/chinese-car-service-dip/', '/booking/'],
         sections: [
           { heading: 'How we work on specialist cars', paragraphs: [
-            'Each make gets a dedicated page with the faults we see in Dubai heat: cooling, AC, oil, batteries and electronics. We use genuine or OEM-quality parts and give a written estimate before work starts.',
+            'Cooling, AC, oil, batteries and electrics fail first in this climate. We diagnose before we quote, fit genuine or OEM-quality parts, and confirm the estimate with you before work starts.',
           ] },
-          { heading: 'Related', links: ['/services/', '/maintenance-service/', '/ac-repair-service/', '/blog/'] },
+          { heading: 'Related', links: ['/services/', '/maintenance-service/', '/ac-repair-service/', '/booking/', '/blog/'] },
         ],
       },
     },
@@ -48,7 +49,7 @@ export function specializationPages() {
       content: {
         keywords: 'German car specialist DIP, BMW Mercedes Audi garage',
         intro: [
-          'Independent German-car work is what nearby DIP garages advertise most. We service BMW, Mercedes-Benz, Audi and MINI with computer diagnostics, cooling and AC repairs, and the fluids those engines need in Dubai.',
+          'We service BMW, Mercedes-Benz, Audi and MINI in DIP 2: computer diagnostics, cooling and AC repairs, and the oils and fluids those engines need in Dubai heat.',
         ],
         sections: [
           { heading: 'Makes in this group', links: ['/bmw-service-dubai/', '/mercedes-service-dubai/', '/audi-service-dubai/', '/mini-service-dubai/'] },
@@ -129,6 +130,41 @@ export function specializationPages() {
       },
       faq: [
         { q: 'Can you work on F-150, Tahoe and Yukon?', a: 'Yes. Those models are listed on the Ford, Chevrolet and GMC pages.' },
+      ],
+    },
+    {
+      path: '/chinese-car-service-dip/',
+      type: 'specialization',
+      nav_label: 'Chinese specialists',
+      sort_order: 93,
+      title: 'Chinese Car Service DIP | MG BYD',
+      meta_description: 'MG, Chery, Jetour, JAC, Geely and BYD service in Dubai Investment Park.',
+      h1: 'Chinese car service in Dubai Investment Park',
+      subtitle: 'MG, Chery, Jetour, JAC, Geely and BYD',
+      content: {
+        keywords: 'Chinese car service Dubai, MG service DIP, BYD garage Dubai',
+        intro: [
+          'Chinese brands are everywhere on Dubai roads now. We repair MG, Chery, Jetour, JAC, Geely and BYD from our DIP 2 workshop: AC, brakes, suspension, scheduled maintenance and diagnostics. Parts are fitted as part of the job, with a written estimate before work starts.',
+        ],
+        sections: [
+          { heading: 'Makes in this group', links: ['/mg-service-dubai/', '/chery-service-dubai/', '/jetour-service-dubai/', '/jac-service-dubai/', '/geely-service-dubai/', '/byd-service-dubai/'] },
+          { heading: 'Typical Chinese-car jobs in Dubai', bullets: [
+            'AC that loses cooling after sitting in the sun',
+            'Brake pads, discs and fluid on city and highway cars',
+            'Oil, filters and scheduled service on petrol and hybrid models',
+            'Suspension knocks and tyre wear on SUVs',
+            '12V battery and charging issues in the heat',
+            'Scan diagnostics when a warning light stays on',
+          ] },
+          { heading: 'Why this workshop', bullets: WHY },
+          { heading: 'Related', links: ['/specializations/', '/services/', '/ac-repair-service/', '/maintenance-service/', '/car-brake-service/', '/booking/'] },
+        ],
+        related: ['/mg-service-dubai/', '/byd-service-dubai/', '/chery-service-dubai/', '/specializations/', '/services/'],
+      },
+      faq: [
+        { q: 'Do you service MG, Chery and BYD?', a: 'Yes. Those makes have their own pages under Specialize. Book in DIP 2 or WhatsApp the plate and the fault.' },
+        { q: 'Can you work on BYD electric models?', a: 'We handle cabin AC, brakes, tyres, 12V battery checks and inspections. For high-voltage battery pack work we will tell you honestly if the job needs a specialist dealer tool set.' },
+        { q: 'Do you sell spare parts separately?', a: 'No. We are a repair workshop. Genuine or OEM-quality parts are fitted during the service or repair, not sold as a standalone counter.' },
       ],
     },
   ];

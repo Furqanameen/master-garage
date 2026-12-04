@@ -1,6 +1,7 @@
 import { Link } from './Link.jsx';
 import { useSite } from '../SiteContext.jsx';
 import ContactActions from './SocialLinks.jsx';
+import { crumbsForPage } from '../breadcrumbs.js';
 
 /** Clickable NAP used in the footer, Contact page and About. */
 export function ContactDetails({ hours = true, mapEmbed = false }) {
@@ -47,15 +48,41 @@ export function ContactDetails({ hours = true, mapEmbed = false }) {
   );
 }
 
-export const PageHero = ({ h1, subtitle, image, kicker, compact = false }) => (
-  <section className={compact ? 'pagehero pagehero--compact' : 'pagehero'} style={image ? { '--hero': `url(${encodeURI(image)})` } : undefined}>
-    <div className="container">
-      {kicker && <p className="kicker">{kicker}</p>}
-      <h1>{h1}</h1>
-      {subtitle && <p className="pagehero__sub">{subtitle}</p>}
-    </div>
-  </section>
-);
+export function Breadcrumbs({ items = [] }) {
+  if (!items.length) return null;
+  return (
+    <nav className="breadcrumbs" aria-label="Breadcrumb">
+      <ol className="breadcrumbs__list">
+        {items.map((c, i) => {
+          const last = i === items.length - 1;
+          return (
+            <li key={`${c.path || c.name}-${i}`} className="breadcrumbs__item">
+              {last || !c.path ? (
+                <span className="breadcrumbs__current" aria-current={last ? 'page' : undefined}>{c.name}</span>
+              ) : (
+                <Link className="breadcrumbs__link" to={c.path}>{c.name}</Link>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
+  );
+}
+
+export const PageHero = ({ h1, subtitle, image, kicker, compact = false, breadcrumbs, page }) => {
+  const crumbs = breadcrumbs || (page ? crumbsForPage(page) : []);
+  return (
+    <section className={compact ? 'pagehero pagehero--compact' : 'pagehero'} style={image ? { '--hero': `url(${encodeURI(image)})` } : undefined}>
+      <div className="container">
+        <Breadcrumbs items={crumbs} />
+        {!crumbs.length && kicker ? <p className="kicker">{kicker}</p> : null}
+        <h1>{h1}</h1>
+        {subtitle && <p className="pagehero__sub">{subtitle}</p>}
+      </div>
+    </section>
+  );
+};
 
 function Bullets({ items }) {
   return (
@@ -93,11 +120,12 @@ function RelatedLinks({ links }) {
   );
 }
 
-export function RelatedStrip({ links, title = 'Related in Dubai' }) {
+export function RelatedStrip({ links, title = 'Explore related pages' }) {
   if (!links?.length) return null;
   return (
     <section className="container narrow related-block">
       <h2>{title}</h2>
+      <p className="related-block__hint">Services, specialist makes and guides that match this page.</p>
       <RelatedLinks links={links} />
     </section>
   );

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import LeadForm from '../components/LeadForm.jsx';
+import { brandHref } from '../brandLinks.js';
 
 const Stars = ({ n }) => <span className="stars" aria-label={`${n} out of 5`}>{'★'.repeat(n)}{'☆'.repeat(5 - n)}</span>;
 
@@ -25,9 +26,14 @@ function BrandTabs({ groups }) {
         ))}
       </div>
       <div className="logos" role="tabpanel">
-        {current.logos.map((l, i) => (
-          <img key={`${l.src}-${i}`} src={l.src} alt={l.alt} loading="lazy" height="56" />
-        ))}
+        {current.logos.map((l, i) => {
+          const href = brandHref(l.alt, current.name);
+          return (
+            <Link key={`${l.src}-${i}`} className="logo-link" to={href} title={l.alt.replace(/ logo$/i, ' service')}>
+              <img src={l.src} alt={l.alt} loading="lazy" height="56" />
+            </Link>
+          );
+        })}
       </div>
     </>
   );

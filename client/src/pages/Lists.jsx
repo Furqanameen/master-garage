@@ -4,6 +4,7 @@ import { useApi } from '../api.js';
 import { useSite } from '../SiteContext.jsx';
 import { PageHero, Faq, Article, RelatedStrip, ContactDetails } from '../components/Content.jsx';
 import LeadForm from '../components/LeadForm.jsx';
+import { brandHref, GROUP_HREF } from '../brandLinks.js';
 
 const enc = (p) => encodeURI(p);
 const LOGO = '/images/master-mechanics-garage-logo.png';
@@ -15,7 +16,7 @@ export function ServicesIndex({ page }) {
   const c = page.content;
   return (
     <>
-      <PageHero h1={page.h1} subtitle={page.subtitle} />
+      <PageHero h1={page.h1} subtitle={page.subtitle} page={page} />
       <div className="container">
         <p className="lead-p narrow">{c.intro?.[0]}</p>
         <div className="grid grid--3 mt">
@@ -36,7 +37,14 @@ export function ServicesIndex({ page }) {
         <p className="mt"><Link to="/specializations/">car specialist DIP</Link></p>
         <h2 className="mt">Areas we serve</h2>
         <ul className="chips chips--left">{(areas || []).map((a) => <li key={a.path}><Link to={enc(a.path)}>{(a.keywords || '').split(',')[0].trim() || a.nav_label}</Link></li>)}</ul>
+        <p className="mt">
+          <Link to="/blog/">Car care blog</Link>
+          {' · '}<Link to="/chinese-car-service-dip/">Chinese car service</Link>
+          {' · '}<Link to="/german-car-specialist-dip/">German specialists</Link>
+          {' · '}<Link to="/booking/">Book a service</Link>
+        </p>
       </div>
+      <RelatedStrip links={c.related_links || c.related} title="Popular services & specialist makes" />
       <LeadForm />
     </>
   );
@@ -51,16 +59,21 @@ export function BrandPage({ page }) {
         h1={page.h1 || page.title}
         subtitle={page.subtitle}
         kicker="Specialize"
+        page={page}
       />
       <div className="container narrow">
-        <p className="kicker" style={{ color: 'inherit' }}>
-          <Link to="/specializations/">All specialist makes</Link>
-        </p>
         {page.card_image && (
-          <img src={page.card_image} alt="" className="tile__logo" width="120" height="48" style={{ margin: '0 0 16px' }} />
+          <img
+            src={page.card_image}
+            alt={`${page.nav_label || page.h1 || 'Brand'} service Dubai – Master Mechanics Garage`}
+            className="tile__logo"
+            width="160"
+            height="88"
+            style={{ margin: '0 0 16px' }}
+          />
         )}
         <Article content={{ ...c, sections: (c.sections || []).filter((s) => !/related/i.test(s.heading || '')) }} faq={page.faq} h1={page.h1 || page.title} bodyHtml={page.body_html} />
-        <RelatedStrip links={related} title="More specialist makes" />
+        <RelatedStrip links={related} title="Related services, makes & guides" />
       </div>
       <LeadForm />
     </>
@@ -72,50 +85,41 @@ export function SpecializationsIndex({ page }) {
   const c = page.content || {};
   return (
     <>
-      <PageHero h1={page.h1} subtitle={page.subtitle} kicker="Specialize" />
+      <PageHero h1={page.h1} subtitle={page.subtitle} kicker="Specialize" page={page} />
       <div className="container">
         <p className="lead-p narrow">{c.intro?.[0]}</p>
         <div className="grid grid--3 mt spec-grid">
-          {(brands || []).map((b) => (
-            <Link className="tile tile--brand" key={b.path} to={enc(b.path)}>
-              <img src={b.card_image || LOGO} alt="" loading="lazy" className="tile__logo" />
-              <span>{(b.keywords || '').split(',')[0].trim() || b.nav_label || b.h1}</span>
-            </Link>
-          ))}
+          {(brands || []).map((b) => {
+            const label = (b.keywords || '').split(',')[0].trim() || b.nav_label || b.h1;
+            return (
+              <Link className="tile tile--brand" key={b.path} to={enc(b.path)}>
+                <img
+                  src={b.card_image || LOGO}
+                  alt={`${label} – Master Mechanics Garage DIP`}
+                  width="160"
+                  height="88"
+                  loading="lazy"
+                  className="tile__logo"
+                />
+                <span>{label}</span>
+              </Link>
+            );
+          })}
         </div>
-        <RelatedStrip links={c.related_links || c.related} title="Related in Dubai" />
-        <p className="mt"><Link to="/blog/">BMW Mercedes Audi servicing Dubai</Link></p>
+        <RelatedStrip links={c.related_links || c.related} title="Services & booking" />
+        <p className="mt">
+          <Link to="/chinese-car-service-dip/">Chinese car service DIP</Link>
+          {' · '}<Link to="/german-car-specialist-dip/">German specialists</Link>
+          {' · '}<Link to="/japanese-car-service-dip/">Japanese specialists</Link>
+          {' · '}<Link to="/services/">All services</Link>
+          {' · '}<Link to="/blog/">Car care blog</Link>
+        </p>
       </div>
       <LeadForm />
     </>
   );
 }
 
-const BRAND_HREF = {
-  toyota: '/toyota-service-dubai/',
-  suzuki: '/suzuki-service-dubai/',
-  nissan: '/nissan-service-dubai/',
-  mitsubishi: '/mitsubishi-service-dubai/',
-  lexus: '/lexus-service-dubai/',
-  honda: '/honda-service-dubai/',
-  infiniti: '/infiniti-service-dubai/',
-  mazda: '/mazda-service-dubai/',
-  gmc: '/gmc-service-dubai/',
-  chevrolet: '/chevrolet-service-dubai/',
-  ford: '/ford-service-dubai/',
-  'mercedes-benz': '/mercedes-service-dubai/',
-  mercedes: '/mercedes-service-dubai/',
-  audi: '/audi-service-dubai/',
-  bmw: '/bmw-service-dubai/',
-  mini: '/mini-service-dubai/',
-};
-const GROUP_HREF = {
-  Japanese: '/japanese-car-service-dip/',
-  American: '/american-car-repair-dip/',
-  German: '/german-car-specialist-dip/',
-  European: '/specializations/',
-  Others: '/specializations/',
-};
 const PART_HREF = {
   Filters: '/oil-change-service/',
   'Brake shoes': '/car-brake-service/',
@@ -135,11 +139,6 @@ const PART_HREF = {
   'Manual transmission components': '/car-gearbox-transmission-service/',
 };
 
-function brandHref(alt = '', group = '') {
-  const key = alt.replace(/ logo$/i, '').trim().toLowerCase();
-  return BRAND_HREF[key] || GROUP_HREF[group] || '/specializations/';
-}
-
 export function SpareParts({ page }) {
   const { site } = useSite();
   const c = page.content || {};
@@ -150,6 +149,7 @@ export function SpareParts({ page }) {
         h1={page.h1}
         subtitle={page.subtitle || 'Genuine and OEM parts, ordered for your car and fitted in DIP 2.'}
         kicker="Spare parts"
+        page={page}
       />
       <div className="container">
         {(c.intro || []).map((p, i) => <p key={i} className="lead-p narrow">{p}</p>)}
@@ -194,7 +194,7 @@ export function SpareParts({ page }) {
         </div>
         <ContactDetails />
       </div>
-      <RelatedStrip links={related} title="Related in Dubai" />
+      <RelatedStrip links={related} title="Related services & specialist makes" />
       <div className="container narrow">
         <Faq items={page.faq} />
       </div>
@@ -207,7 +207,7 @@ export function FaqPage({ page }) {
   const { data: faqs = [] } = useApi('/faqs');
   return (
     <>
-      <PageHero h1={page.h1} subtitle="You’ve got questions? We’ve got answers." />
+      <PageHero h1={page.h1} subtitle="You’ve got questions? We’ve got answers." page={page} />
       <div className="container narrow"><Faq items={faqs || []} title="" /></div>
       <LeadForm title="Still have a question?" />
     </>
@@ -219,7 +219,7 @@ export function GalleryPage({ page }) {
   const [open, setOpen] = useState(null);
   return (
     <>
-      <PageHero h1={page.h1} />
+      <PageHero h1={page.h1} page={page} />
       <div className="container">
         <div className="gallery">
           {(images || []).map((g, i) => (
@@ -247,9 +247,10 @@ export function BookingPage({ page }) {
         subtitle={page.subtitle || 'Tell us about your car and we will confirm a time.'}
         kicker="Booking"
         compact
+        page={page}
       />
       <LeadForm centered title="Send your booking request" />
-      <RelatedStrip links={related} />
+      <RelatedStrip links={related} title="Related services & specialist makes" />
     </>
   );
 }
@@ -262,6 +263,7 @@ export function ContactPage({ page }) {
         h1={page.h1 || 'Contact Us'}
         subtitle={page.subtitle || 'Call, WhatsApp or visit our workshop in Dubai Investment Park 2.'}
         kicker="Contact"
+        page={page}
       />
       <div className="container contact-page">
         <p className="lead-p">{page.content?.intro?.[0]}</p>
@@ -272,7 +274,7 @@ export function ContactPage({ page }) {
           </div>
         </div>
       </div>
-      <RelatedStrip links={related} />
+      <RelatedStrip links={related} title="Related services & booking" />
       <LeadForm title="Send us a message" />
     </>
   );
@@ -283,7 +285,7 @@ export function CareersIndex({ page }) {
   const c = page.content || {};
   return (
     <>
-      <PageHero h1={page.h1} subtitle={page.subtitle} kicker="Careers" />
+      <PageHero h1={page.h1} subtitle={page.subtitle} kicker="Careers" page={page} />
       <div className="container">
         <p className="lead-p narrow">{c.intro?.[0]}</p>
         <div className="grid grid--3 mt">
@@ -303,12 +305,14 @@ export function CareersIndex({ page }) {
 
 export function BlogIndex({ page }) {
   const cat = page.content?.category_slug;
+  const related = page.content?.related_links || page.content?.related;
   const { data: posts = [] } = useApi(cat ? `/posts?category=${encodeURIComponent(cat)}` : '/posts');
   return (
     <>
       <PageHero
         h1={page.h1}
         subtitle={cat ? `${page.content?.category_name || page.h1} articles from Master Mechanics.` : 'Car care tips, servicing guides and brand advice for Dubai drivers.'}
+        page={page}
       />
       <div className="container">
         <div className="grid grid--3">
@@ -325,6 +329,7 @@ export function BlogIndex({ page }) {
           ))}
         </div>
       </div>
+      <RelatedStrip links={related} title="Related services & specialist makes" />
     </>
   );
 }

@@ -204,6 +204,54 @@ const brands = [
     issues: ['Cooling system and thermostat checks', 'Oil leaks from gaskets and seals', 'Electrical faults and coding', 'AC performance'] },
   { slug: 'mazda-service-dubai', name: 'Mazda', group: 'Japanese', models: 'Mazda3, Mazda6, CX-5 and CX-9',
     issues: ['AC performance in the heat', 'Brake and suspension wear', 'Scheduled oil and filter service', 'Battery health in hot weather'] },
+  { slug: 'mg-service-dubai', name: 'MG', group: 'Chinese', models: 'MG5, MG ZS, HS and RX5',
+    intro: 'Looking for MG service in Dubai? Master Mechanics in DIP 2 looks after MG5, ZS, HS and RX5 with diagnostics first, then a clear estimate. We fix AC that fades in the heat, weak 12V batteries, noisy brakes and the sensor faults that show up after a battery change.',
+    work: ['Full service: oil, filters, plugs and fluids', 'AC leak test, gas refill and compressor work', 'Brake pads, discs and fluid flush', '12V battery test and replacement', 'Suspension and steering checks', 'Wheel alignment and tyre balancing', 'Computer scan and warning-light diagnosis'],
+    issues: ['AC that struggles after parking in the sun', '12V battery and charging checks', 'Brake pad and disc wear in city traffic', 'Software and sensor faults after battery changes'],
+    faqs: [
+      { q: 'Do you service MG ZS and HS in Dubai?', a: 'Yes. Both are common in the UAE. Bring the car to DIP 2 or WhatsApp the plate and fault for a rough idea before you drive in.' },
+      { q: 'Is MG dealer service required?', a: 'Not for everyday repairs. Keep records and use the correct-spec oils and parts. If the car is under warranty, check those terms first.' },
+    ] },
+  { slug: 'chery-service-dubai', name: 'Chery', group: 'Chinese', models: 'Tiggo 4, Tiggo 7, Tiggo 8 and Arrizo',
+    intro: 'Chery Tiggo and Arrizo owners in Dubai use Master Mechanics for honest workshop repairs in DIP 2. We see AC that stops cooling, suspension knocks on rough roads, overdue oil services and soft brakes. You get a written estimate before parts go on the car.',
+    work: ['Scheduled oil and filter service', 'AC diagnosis, gas and condenser work', 'Brake pads, discs and fluid', 'Shock absorbers, bushes and ball joints', 'Cooling system and thermostat checks', 'Battery and charging system tests', 'Scan tool diagnostics for dash lights'],
+    issues: ['Cabin cooling and condenser condition', 'Suspension knocks on Dubai roads', 'Scheduled oil and filter service', 'Brake fluid and pad condition'],
+    faqs: [
+      { q: 'Can you service Chery Tiggo 7 and Tiggo 8?', a: 'Yes. Those SUVs are in the workshop often for AC, brakes and service intervals suited to Dubai heat.' },
+      { q: 'Do you repair Chery gearboxes?', a: 'We diagnose gearbox and clutch issues first. If the job needs a specialist rebuild we tell you before any work starts.' },
+    ] },
+  { slug: 'jetour-service-dubai', name: 'Jetour', group: 'Chinese', models: 'X70, X90 and popular SUV trims sold in the UAE',
+    intro: 'Jetour SUVs take heat, school runs and highway miles hard. At Master Mechanics in Dubai Investment Park we service X70 and X90 models for AC, brakes, suspension and dashboard warnings, with OEM-quality parts fitted as part of the repair.',
+    work: ['Major and minor service packages', 'AC performance repairs for large cabins', 'Brake and tyre wear inspections', 'Suspension bushes, arms and shocks', 'Cooling system pressure tests', 'Electrical and sensor diagnosis', 'Pre-purchase inspection if you are buying used'],
+    issues: ['AC performance on larger SUVs', 'Brake and tyre wear after highway use', 'Suspension bushings and ball joints', 'Dashboard warning lights and basic diagnostics'],
+    faqs: [
+      { q: 'Do you work on Jetour X70 in Dubai?', a: 'Yes. Book in DIP 2 or message WhatsApp with the fault code or a short video of the noise.' },
+      { q: 'Can you align Jetour wheels after suspension work?', a: 'Yes. Alignment and balancing are done in the same workshop after the repair.' },
+    ] },
+  { slug: 'jac-service-dubai', name: 'JAC', group: 'Chinese', models: 'JAC SUVs, pick-ups and light commercial models',
+    intro: 'JAC pick-ups and SUVs often work harder than a family saloon. Our DIP garage services cooling systems, clutches, brakes and batteries so company and private JAC vehicles stay reliable in Dubai summer.',
+    work: ['Service intervals for petrol JAC models', 'Cooling system and overheating diagnosis', 'Clutch and gearbox inspection', 'Heavy-duty brake jobs for loaded pick-ups', 'Starter and battery replacement', 'AC repair for cabin comfort', 'Fleet-friendly estimates and invoices'],
+    issues: ['Cooling system checks in summer', 'Clutch and gearbox wear on work vehicles', 'Brake service for loaded pick-ups', 'Battery and starter reliability'],
+    faqs: [
+      { q: 'Do you service JAC pick-ups used for work?', a: 'Yes. Tell us how the vehicle is loaded and we plan brake, cooling and clutch checks around that use.' },
+      { q: 'Can companies invoice JAC repairs here?', a: 'Yes. We issue clear invoices from Master Mechanics Garage LLC in DIP 2.' },
+    ] },
+  { slug: 'geely-service-dubai', name: 'Geely', group: 'Chinese', models: 'Coolray, Emgrand, Okavango and Geometry models',
+    intro: 'Geely Coolray and Emgrand drivers come to Master Mechanics for AC that will not keep up in July, overdue oil changes and random electrical faults. We diagnose in DIP 2, quote in writing, then repair with the correct-spec parts.',
+    work: ['Oil, filter and spark plug service', 'AC gas, compressor and condenser repair', 'Brake and suspension repairs', 'Battery and alternator tests', 'Throttle body and injector cleaning where needed', 'Cooling system service', 'Scan diagnostics for warning lights'],
+    issues: ['AC gas and compressor checks', 'Oil service and filter changes', 'Brake and suspension wear', 'Electrical gremlins in hot weather'],
+    faqs: [
+      { q: 'Do you service Geely Coolray in Dubai?', a: 'Yes. Coolray is one of the Geely models we see most for AC and routine service.' },
+      { q: 'Are Geely parts hard to get?', a: 'Common service items are straightforward. We confirm lead time on the estimate before you approve the job.' },
+    ] },
+  { slug: 'byd-service-dubai', name: 'BYD', group: 'Chinese', models: 'Atto 3, Seal, Song and Han (where we can support the job)',
+    intro: 'BYD Atto 3 and Seal owners still need a local garage for cabin AC, brakes, tyres and 12V battery faults. Master Mechanics in DIP 2 handles that everyday BYD care. For high-voltage pack work we say so up front if a dealer tool set is the safer route.',
+    work: ['Cabin AC diagnosis and repair', 'Brake pads, discs and fluid', 'Tyre replacement, balancing and alignment', '12V auxiliary battery testing', 'Cabin filters and consumables', 'Multi-point inspection before long trips', 'Honest advice when a job needs EV specialist equipment'],
+    issues: ['Cabin AC performance in Dubai heat', 'Brake pads and tyre wear on heavier EVs', '12V auxiliary battery health', 'Inspection and consumables for everyday BYD care'],
+    faqs: [
+      { q: 'Do you service BYD Atto 3 in Dubai?', a: 'Yes for cabin AC, brakes, tyres, 12V battery and inspections. Message us the fault and we confirm what we can do on site.' },
+      { q: 'Can you replace a BYD high-voltage battery?', a: 'That usually needs dealer-level HV equipment. We will not guess. If that is the job, we tell you clearly.' },
+    ] },
 ];
 
 /* ---------------------------------------------------------------- areas */
@@ -219,7 +267,7 @@ const areas = [
   { slug: 'car-service-arabian-ranches', area: 'Arabian Ranches',
     intro: 'Family SUVs and saloons in Arabian Ranches see a lot of school runs and heat. Master Mechanics keeps them reliable with servicing, AC repair, brake work and tyre care, and can discuss pick-up and drop-off for your villa.' },
   { slug: 'car-service-dubai-marina', area: 'Dubai Marina',
-    intro: 'Dubai Marina drivers who want a trusted independent garage can book Master Mechanics for servicing, diagnostics and repairs on German, European, Japanese and American cars. Ask about collection and delivery.' },
+    intro: 'Dubai Marina drivers who want a trusted independent garage can book Master Mechanics for servicing, diagnostics and repairs on German, European, Japanese, American and Chinese cars. Ask about collection and delivery.' },
   { slug: 'car-service-jumeirah-village-circle', area: 'Jumeirah Village Circle (JVC)',
     intro: 'JVC residents can reach Master Mechanics for transparent-price servicing, AC repair, brake service and more. Message us on WhatsApp with your car details for a quick estimate and to ask about pick-up and drop-off.' },
   { slug: 'car-service-mudon', area: 'Mudon',
@@ -264,33 +312,45 @@ export function buildSeoPages() {
     });
   }
 
+  const defaultWork = [
+    'Scheduled service: oil, filters, fluids and inspection',
+    'Engine and computer diagnostics',
+    'AC and cooling system repair',
+    'Brake, suspension and steering work',
+    'Electrical repair and 12V battery replacement',
+    'Wheel alignment and tyre balancing',
+  ];
   for (const b of brands) {
     const meta = brandSeo[b.slug];
     const related = meta?.related || ['/maintenance-service/', '/car-computer-diagnostics/', '/ac-repair-service/', '/specializations/', ...(b.post ? [b.post] : [])];
+    const intro = b.intro
+      || `Independent ${b.name} service and repair in Dubai Investment Park, including ${b.models}. We diagnose first, use genuine or OEM-quality parts during the repair, and give a clear estimate before work starts.`;
+    const work = b.work || defaultWork;
+    const faq = b.faqs || [
+      { q: `How often should I service my ${b.name} in Dubai?`, a: `Follow your ${b.name} service indicator and owner’s manual. Dubai heat and dust often mean more frequent checks of fluids, filters, the 12V battery and cooling. Bring the car in and we will advise from mileage and condition.` },
+      { q: `Do you use genuine parts for ${b.name} repairs?`, a: 'We use genuine or OEM-quality parts as part of the repair and explain your options in the estimate before work starts. We are a workshop, not a separate parts shop.' },
+      { q: `Do I have to use the ${b.name} dealer to keep my car in good condition?`, a: 'Not for everyday service and most repairs. Keep your records and use the correct-spec parts and fluids. If the car is under warranty, check those terms with the dealer or warranty provider first.' },
+    ];
     out.push({
       path: `/${b.slug}/`, type: 'brand', nav_label: b.name, sort_order: order++,
       title: meta?.title || `${b.name} Service DIP`,
       meta_description: meta?.desc || `${b.name} service in Dubai Investment Park.`,
-      h1: `${b.name} specialist service in Dubai Investment Park`,
+      h1: `${b.name} service and repair in Dubai Investment Park`,
       subtitle: `${b.group} car specialists in DIP 2`,
       card_image: brandLogos[b.slug] || null,
       content: {
         keywords: meta?.kw,
         related,
-        intro: [`Independent ${b.name} service and repair in Dubai Investment Park — including ${b.models}. We diagnose first, use genuine or OEM-quality parts, and give a clear estimate before work starts.`],
+        intro: [intro],
         sections: [
-          { heading: `${b.name} work we do`, bullets: ['Scheduled service — oil, filters, fluids and inspection', 'Engine and computer diagnostics', 'AC and cooling system repair', 'Brake, suspension and steering work', 'Electrical repair and battery replacement', 'Wheel alignment and tyre balancing'] },
+          { heading: `${b.name} work we do`, bullets: ul(work) },
           { heading: `What we check on ${b.name} cars in Dubai heat`, bullets: ul(b.issues) },
           { heading: 'Why choose Master Mechanics', bullets: WHY },
           { heading: 'Related', links: related },
           cta(`${b.name} service`),
         ],
       },
-      faq: [
-        { q: `How often should I service my ${b.name} in Dubai?`, a: `Follow your ${b.name} service indicator and owner’s manual. Dubai’s heat and dust can justify more frequent checks of fluids, filters, battery and cooling – we can advise based on your car and mileage.` },
-        { q: `Do you use genuine parts for ${b.name} repairs?`, a: 'We use genuine or OEM-quality parts and explain your options in the estimate before work starts.' },
-        { q: `Do I have to use the ${b.name} dealer to keep my car in good condition?`, a: 'Not necessarily. Keep your service records and use correct-specification parts and fluids. If your car is under warranty, check the terms with your dealer or warranty provider.' },
-      ],
+      faq,
     });
   }
 
@@ -305,7 +365,7 @@ export function buildSeoPages() {
         intro: [a.intro],
         sections: [
           { heading: 'Services', bullets: ['Car servicing and maintenance', 'Engine, gearbox and computer diagnostics', 'AC repair and cooling system service', 'Brake, suspension and tyre work', 'Electrical repair and battery replacement', 'Dent, scratch and paint repair'] },
-          { heading: 'Brands we work on', paragraphs: ['German, European, Japanese and American cars – including BMW, Mercedes-Benz, Audi, Toyota, Nissan, Lexus, Honda, Ford, Chevrolet and GMC.'] },
+          { heading: 'Brands we work on', paragraphs: ['German, European, Japanese, American and Chinese cars, including BMW, Mercedes-Benz, Audi, Toyota, Nissan, Lexus, Honda, Ford, Chevrolet, GMC, MG, Chery, Jetour, JAC, Geely and BYD.'] },
           { heading: 'Why choose Master Mechanics', bullets: WHY },
           { heading: 'Find us', paragraphs: ['Dubai Investment Park – 2, Dubai, United Arab Emirates. Open Monday to Saturday, 9 AM to 7 PM.'] },
           cta('car service'),

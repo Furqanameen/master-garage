@@ -34,7 +34,6 @@ function Header() {
 
         <nav className={`nav ${open ? 'nav--open' : ''}`} aria-label="Main">
           <NavLink to="/" end>Home</NavLink>
-          <NavLink to="/spare-parts/">Spare Parts</NavLink>
           <div
             className={`dropdown ${drop === 'services' ? 'dropdown--open' : ''} ${shut ? 'dropdown--shut' : ''}`}
             onMouseLeave={() => { setDrop(null); setShut(false); }}
@@ -102,7 +101,7 @@ function Footer() {
         <div>
           <h4>Quick Links</h4>
           <ul>
-            <li><Link to="/">Home</Link></li><li><Link to="/spare-parts/">Spare Parts</Link></li>
+            <li><Link to="/">Home</Link></li>
             <li><Link to="/services/">Services</Link></li>
             <li><Link to="/specializations/">Specialize</Link></li>
             <li><Link to="/about/">About</Link></li>

@@ -7,7 +7,7 @@ import cors from 'cors';
 import { config } from './config.js';
 import { api } from './routes/api.js';
 import { admin } from './routes/admin.js';
-import { resolveRoute, buildSitemap, robotsTxt } from './seo.js';
+import { resolveRoute, buildSitemap, buildSitemapIndex, robotsTxt } from './seo.js';
 import { findRedirect } from './data.js';
 import { pool } from './db.js';
 import { normalisePath, encodePath } from './lib/html.js';
@@ -62,6 +62,16 @@ app.get('/sitemap.xml', async (_req, res, next) => {
   try {
     res.type('application/xml').set('Cache-Control', 'public, max-age=3600').send(await buildSitemap());
   } catch (e) { next(e); }
+});
+// Legacy WordPress sitemap names still submitted in Search Console → keep them valid.
+app.get('/sitemap_index.xml', (_req, res) => {
+  res.type('application/xml').set('Cache-Control', 'public, max-age=3600').send(buildSitemapIndex());
+});
+app.get(['/post-sitemap.xml', '/page-sitemap.xml', '/wp-sitemap.xml', '/wp-sitemap-posts-post-1.xml'], (_req, res) => {
+  res.redirect(301, '/sitemap.xml');
+});
+app.get(['/feed', '/feed/', '/comments/feed', '/comments/feed/'], (_req, res) => {
+  res.redirect(301, '/blog/');
 });
 
 app.use((req, res, next) => {

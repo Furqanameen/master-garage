@@ -129,16 +129,65 @@ const breadcrumbLd = (items) => ({
   })),
 });
 
+const SPEC_HUB = {
+  Chinese: { name: 'Chinese cars', path: '/chinese-car-service-dip/' },
+  German: { name: 'German cars', path: '/german-car-specialist-dip/' },
+  Japanese: { name: 'Japanese cars', path: '/japanese-car-service-dip/' },
+  American: { name: 'American cars', path: '/american-car-repair-dip/' },
+};
+
+function crumbsForPage(page) {
+  if (!page?.path || page.path === '/') return [];
+  const crumbs = [{ name: 'Home', path: '/' }];
+  const type = page.type;
+  if (type === 'service' || type === 'services_index') {
+    if (page.path !== '/services/') crumbs.push({ name: 'Services', path: '/services/' });
+  } else if (type === 'brand' || type === 'specialization' || type === 'specializations_index') {
+    if (page.path !== '/specializations/') {
+      crumbs.push({ name: 'Specialize', path: '/specializations/' });
+    }
+    const m = String(page.subtitle || '').match(/^(Chinese|German|Japanese|American|European)\b/i);
+    const group = m ? m[1].replace(/^\w/, (c) => c.toUpperCase()) : null;
+    const hub = group && SPEC_HUB[group];
+    if (hub && page.path !== hub.path && type === 'brand') crumbs.push(hub);
+  } else if (type === 'location') {
+    crumbs.push({ name: 'Services', path: '/services/' });
+  } else if (type === 'blog_category') {
+    crumbs.push({ name: 'Blog', path: '/blog/' });
+  }
+  crumbs.push({ name: page.nav_label || page.h1 || page.title, path: page.path });
+  return crumbs;
+}
+
+function crumbsForPost(post) {
+  const crumbs = [
+    { name: 'Home', path: '/' },
+    { name: 'Blog', path: '/blog/' },
+  ];
+  if (post.category_slug && post.category_name) {
+    crumbs.push({
+      name: post.category_name,
+      path: `/blog/category/${post.category_slug}/`,
+    });
+  }
+  crumbs.push({ name: post.title, path: postPath(post) });
+  return crumbs;
+}
+
+function breadcrumbHtml(items = []) {
+  if (!items.length) return '';
+  const parts = items.map((c, i) => {
+    const last = i === items.length - 1;
+    if (last || !c.path) return `<li><span aria-current="page">${escapeHtml(c.name)}</span></li>`;
+    return `<li><a href="${escapeHtml(encodePath(c.path))}">${escapeHtml(c.name)}</a></li>`;
+  });
+  return `<nav aria-label="Breadcrumb"><ol>${parts.join('')}</ol></nav>`;
+}
+
 function pageLd(page) {
   const out = [];
-  const crumbs = [{ name: 'Home', path: '/' }];
-  if (page.type === 'service') crumbs.push({ name: 'Services', path: '/services/' });
-  if ((page.type === 'brand' || page.type === 'specialization' || page.type === 'specializations_index') && page.path !== '/specializations/') {
-    crumbs.push({ name: 'Specialize', path: '/specializations/' });
-  }
-  if (page.type === 'location') crumbs.push({ name: 'Areas we serve', path: '/services/' });
-  if (page.path !== '/') crumbs.push({ name: page.nav_label || page.h1 || page.title, path: page.path });
-  if (page.path !== '/') out.push(breadcrumbLd(crumbs));
+  const crumbs = crumbsForPage(page);
+  if (crumbs.length) out.push(breadcrumbLd(crumbs));
 
   if (page.type === 'service' || page.type === 'brand' || page.type === 'specialization') {
     const isSpec = page.type === 'brand' || page.type === 'specialization';
@@ -251,11 +300,7 @@ function jobLd(job) {
 
 function postLd(post) {
   const out = [
-    breadcrumbLd([
-      { name: 'Home', path: '/' },
-      { name: 'Blog', path: '/blog/' },
-      { name: post.title, path: postPath(post) },
-    ]),
+    breadcrumbLd(crumbsForPost(post)),
     {
       '@context': 'https://schema.org',
       '@type': 'BlogPosting',
@@ -360,7 +405,7 @@ function napFallbackHtml() {
 function relatedHtml(content = {}) {
   const rel = content.related_links || [];
   if (!rel.length) return '';
-  return `<h2>Related in Dubai</h2>${li(rel.map((l) => {
+  return `<h2>Related services & guides</h2>${li(rel.map((l) => {
     const href = typeof l === 'object' ? l.href : l;
     const text = typeof l === 'object' ? (l.text || href) : href;
     return `<a href="${escapeHtml(encodePath(href))}">${escapeHtml(text)}</a>`;
@@ -378,7 +423,7 @@ async function navLinksHtml() {
   const nav = await getNav();
   const a = (x) => `<a href="${escapeHtml(encodePath(x.path))}">${escapeHtml(x.keyword || x.label)}</a>`;
   return `<nav aria-label="Site">${li([
-    '<a href="/">Home</a>', '<a href="/services/">Services</a>', '<a href="/specializations/">Specialize</a>', '<a href="/spare-parts/">Spare Parts</a>',
+    '<a href="/">Home</a>', '<a href="/services/">Services</a>', '<a href="/specializations/">Specialize</a>',
     '<a href="/about/">About</a>', '<a href="/contact/">Contact</a>', '<a href="/booking/">Book</a>', '<a href="/careers/">Careers</a>', '<a href="/faq/">FAQ</a>', '<a href="/gallery/">Gallery</a>', '<a href="/blog/">Blog</a>',
     ...nav.services.map(a), ...nav.brands.map(a), ...nav.locations.map(a),
   ])}</nav>`;
@@ -447,10 +492,11 @@ async function pageFallback(page) {
     body += sectionsHtml(about) + napFallbackHtml();
   } else {
     body += page.body_html ? stripDuplicateHero(page.body_html) : sectionsHtml(c);
-    if (page.body_html) body += relatedHtml(c);
+    body += relatedHtml(c);
     body += faqHtml(page.faq);
   }
-  return `<main><h1>${escapeHtml(page.h1 || page.title)}</h1>${body}</main>${await navLinksHtml()}`;
+  const crumbs = breadcrumbHtml(crumbsForPage(page));
+  return `<main>${crumbs}<h1>${escapeHtml(page.h1 || page.title)}</h1>${body}</main>${await navLinksHtml()}`;
 }
 
 /* ---------- public API: resolve a URL to head + fallback + status ---------- */
@@ -475,7 +521,11 @@ export async function resolveRoute(path) {
           type: 'article',
           jsonLd: [jobLd(job)],
         }),
-        fallback: `<main><article><h1>${escapeHtml(job.title)}</h1><p>${escapeHtml(job.employment_type || '')} · ${escapeHtml(job.location || '')}</p>${job.body_html || ''}</article></main>${await navLinksHtml()}`,
+        fallback: `<main>${breadcrumbHtml([
+          { name: 'Home', path: '/' },
+          { name: 'Careers', path: '/careers/' },
+          { name: job.title, path: canonical },
+        ])}<article><h1>${escapeHtml(job.title)}</h1><p>${escapeHtml(job.employment_type || '')} · ${escapeHtml(job.location || '')}</p>${job.body_html || ''}</article></main>${await navLinksHtml()}`,
       };
     }
   }
@@ -497,7 +547,7 @@ export async function resolveRoute(path) {
         type: 'article',
         jsonLd: postLd(post),
       }),
-      fallback: `<main><article><h1>${escapeHtml(post.title)}</h1>${post.body_html || sectionsHtml(post.content)}${relatedHtml(post.content)}${faqHtml(post.faq)}</article></main>${await navLinksHtml()}`,
+      fallback: `<main>${breadcrumbHtml(crumbsForPost(post))}<article><h1>${escapeHtml(post.title)}</h1>${post.body_html || sectionsHtml(post.content)}${relatedHtml(post.content)}${faqHtml(post.faq)}</article></main>${await navLinksHtml()}`,
     };
   }
 
@@ -564,6 +614,17 @@ export async function buildSitemap() {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`;
 }
 
+/** Replaces old WordPress sitemap_index.xml so Search Console stops chasing dead post-sitemap URLs. */
+export function buildSitemapIndex() {
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap>
+    <loc>${escapeHtml(`${config.siteUrl}/sitemap.xml`)}</loc>
+  </sitemap>
+</sitemapindex>
+`;
+}
+
 export const robotsTxt = () => `# Master Mechanics Garage LLC
 # ${site.addressLine}
 # ${site.mobileDisplay} · ${site.landlineDisplay} · ${site.email}
@@ -576,6 +637,8 @@ Disallow: /thank-you/
 
 # Public HTML pages (services, brands, locations, blog, gallery) are indexable.
 # Thank-you and admin stay out of the index on purpose.
+# Only one sitemap is active. Old WordPress sitemap names redirect here.
 
 Sitemap: ${config.siteUrl}/sitemap.xml
+Sitemap: ${config.siteUrl}/sitemap_index.xml
 `;

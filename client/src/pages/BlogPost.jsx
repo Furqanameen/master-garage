@@ -3,6 +3,7 @@ import { Link } from '../components/Link.jsx';
 import { useApi } from '../api.js';
 import { useSeo } from '../seo.js';
 import { PageHero, Article, RelatedStrip } from '../components/Content.jsx';
+import { crumbsForPost } from '../breadcrumbs.js';
 import LeadForm from '../components/LeadForm.jsx';
 import NotFound from './NotFound.jsx';
 
@@ -25,16 +26,17 @@ export default function BlogPost() {
 
   return (
     <>
-      <PageHero h1={post.title} kicker={post.category_name} />
+      <PageHero h1={post.title} breadcrumbs={crumbsForPost(post)} />
       <div className="container narrow">
         <p className="meta">
           <time dateTime={post.published_at}>{new Date(post.published_at).toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' })}</time>
           {' · '}<Link to="/blog/">All articles</Link>
+          {post.category_slug ? <>{' · '}<Link to={`/blog/category/${post.category_slug}/`}>{post.category_name || 'Category'}</Link></> : null}
         </p>
         {post.image && <img className="post__img" src={post.image} alt={post.title} width="960" height="540" />}
         <Article content={post.content} bodyHtml={post.body_html} faq={post.faq} />
       </div>
-      <RelatedStrip links={post.content?.related_links || post.content?.related} title="Related in Dubai" />
+      <RelatedStrip links={post.content?.related_links || post.content?.related} title="Related services & specialist makes" />
       <LeadForm title="Book a service" />
     </>
   );
