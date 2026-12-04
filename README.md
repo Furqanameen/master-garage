@@ -82,7 +82,7 @@ cp server/.env.production.example server/.env           # VPS; then only change 
 
 1. **Typos fixed on the home page:** "Canter" → "Center", "Transparant" → "Transparent", "Advanced equipments" → "Advanced Equipment". The duplicate "Customer Satisfaction" card is shown once.
 2. **About page meta description** on the live site is placeholder text (`jjggjgkgkgk`). I wrote a real one.
-3. **Blog category `аuto-service` uses a Cyrillic "а"** (that is how WordPress stored it). Kept as-is so existing URLs and rankings survive; `/blog/auto-service/...` (normal "a") 301-redirects to it.
+3. **Blog category `auto-service` is latin.** Legacy WordPress URLs that used a Cyrillic "а" (`/blog/аuto-service/...`) 301-redirect to the latin slug.
 4. **WhatsApp number:** I assumed the header number +971 58 621 9014 is your WhatsApp line. The footer landline is +971 4 554 9181. Change both in `server/src/site.js`.
 5. **Claims on the live pages that you should be able to prove:** "free pick-up and drop-off", "24/7 emergency response", "same-day AC service", "warranty on repairs", and the maintenance/wheel-balancing percentage claims. They are copied from your site; the new pages avoid inventing any new ones, and pick-up wording says "confirm availability".
 6. **Testimonials** are copied from your home page. I did not add star-rating structured data, because self-published review markup can get a site penalised.

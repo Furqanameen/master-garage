@@ -174,11 +174,11 @@ const services = [
 
 /* ---------------------------------------------------------------- brands */
 const brands = [
-  { slug: 'bmw-service-dubai', name: 'BMW', group: 'German', models: '1, 3, 5 and 7 Series, X models and M cars', post: '/blog/%d0%b0uto-service/bmw-car-servicing-in-dubai-keep-your-bmw-in-top-condition/',
+  { slug: 'bmw-service-dubai', name: 'BMW', group: 'German', models: '1, 3, 5 and 7 Series, X models and M cars', post: '/blog/auto-service/bmw-car-servicing-in-dubai-keep-your-bmw-in-top-condition/',
     issues: ['Cooling system and water pump checks in the heat', 'Oil leaks from gaskets and seals', 'AC compressor and condenser performance', 'Electrical faults and ECU coding after battery or module replacement'] },
-  { slug: 'mercedes-service-dubai', name: 'Mercedes-Benz', group: 'German', models: 'C-Class, E-Class, S-Class, GLC, GLE and more', post: '/blog/%d0%b0uto-service/mercedes-car-servicing-in-dubai/',
+  { slug: 'mercedes-service-dubai', name: 'Mercedes-Benz', group: 'German', models: 'C-Class, E-Class, S-Class, GLC, GLE and more', post: '/blog/auto-service/mercedes-car-servicing-in-dubai/',
     issues: ['Air suspension and shock wear', 'AC and cooling performance', 'Battery and electrical system health', 'Transmission fluid service and gearbox diagnostics'] },
-  { slug: 'audi-service-dubai', name: 'Audi', group: 'German', models: 'A3, A4, A6, Q3, Q5 and Q7', post: '/blog/%d0%b0uto-service/audi-car-servicing-in-dubai/',
+  { slug: 'audi-service-dubai', name: 'Audi', group: 'German', models: 'A3, A4, A6, Q3, Q5 and Q7', post: '/blog/auto-service/audi-car-servicing-in-dubai/',
     issues: ['Oil leaks and consumption checks', 'Dual-clutch / automatic transmission service', 'Cooling system and thermostat/water-pump condition', 'Intake and fuel-system cleaning on direct-injection engines'] },
   { slug: 'toyota-service-dubai', name: 'Toyota', group: 'Japanese', models: 'Camry, Corolla, Land Cruiser, Prado, Hilux and Fortuner',
     issues: ['AC performance in extreme heat', 'Suspension and bushing wear on heavily used SUVs and pick-ups', 'Brake pad and rotor condition', 'Throttle body and fuel injector cleaning'] },

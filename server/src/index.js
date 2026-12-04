@@ -142,6 +142,10 @@ app.get('*', async (req, res, next) => {
     if (!html) {
       return res.status(503).type('text/plain').send('Client not built. Run: npm run build');
     }
+    // Mirror meta robots in the HTTP header so crawlers that prefer X-Robots-Tag still obey it.
+    if (normal === '/thank-you/' || route.head?.includes('noindex')) {
+      res.set('X-Robots-Tag', 'noindex, follow');
+    }
     const out = inject(html, route.head, route.fallback);
     res.status(route.status).set('Cache-Control', 'public, max-age=300').type('html').send(out);
   } catch (e) { next(e); }

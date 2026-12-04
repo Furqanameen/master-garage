@@ -403,13 +403,21 @@ async function pageFallback(page) {
       return `<a href="${escapeHtml(encodePath(s.path))}">${escapeHtml(label)}</a>`;
     }));
   } else if (page.type === 'blog_index' || page.type === 'blog_category') {
+    if (page.type === 'blog_category') {
+      body += `<p>${escapeHtml(page.meta_description || `${page.h1 || 'Articles'} from Master Mechanics Garage in Dubai Investment Park.`)}</p>`;
+    }
     const posts = await listPosts(c.category_slug);
     body += posts.length
       ? li(posts.map((p) => `<a href="${escapeHtml(encodePath(p.path))}">${escapeHtml(p.title)}</a>`))
       : '<p>No articles in this category yet.</p>';
+    if (page.type === 'blog_category') {
+      body += '<p><a href="/blog/">View all blog articles</a></p>';
+    }
   } else if (page.type === 'gallery') {
+    body += `<p>${escapeHtml(page.meta_description || 'Photos from our Dubai Investment Park workshop and completed car repairs.')}</p>`;
     const imgs = await listGallery();
     body += imgs.map((g) => `<figure><img src="${escapeHtml(g.image)}" alt="${escapeHtml(g.alt || site.name)}"><figcaption>${escapeHtml(g.alt || '')}</figcaption></figure>`).join('');
+    body += '<p><a href="/services/">Explore our car services</a> · <a href="/contact/">Visit the workshop</a></p>';
   } else if (page.type === 'careers_index') {
     const jobs = await listJobs();
     body += page.body_html || sectionsHtml(c);
@@ -541,9 +549,9 @@ export async function buildSitemap() {
   const prio = {
     home: '1.0', service: '0.9', services_index: '0.9', specializations_index: '0.9', spare_parts: '0.85',
     careers_index: '0.7', brand: '0.85', specialization: '0.8', location: '0.7', post: '0.6', job: '0.6',
-    contact: '0.8', booking: '0.85',
+    contact: '0.8', booking: '0.85', gallery: '0.5', blog_index: '0.7', blog_category: '0.55',
   };
-  const freq = { home: 'weekly', post: 'monthly' };
+  const freq = { home: 'weekly', post: 'monthly', blog_index: 'weekly', blog_category: 'weekly', gallery: 'monthly' };
   const urls = entries.map((e) => {
     const priority = e.path === '/contact/' ? '0.8' : (prio[e.type] || '0.7');
     return `  <url>
@@ -565,6 +573,9 @@ Disallow: /api/
 Disallow: /admin
 Disallow: /admin/
 Disallow: /thank-you/
+
+# Public HTML pages (services, brands, locations, blog, gallery) are indexable.
+# Thank-you and admin stay out of the index on purpose.
 
 Sitemap: ${config.siteUrl}/sitemap.xml
 `;

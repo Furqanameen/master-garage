@@ -12,6 +12,24 @@ const client = await pool.connect();
 try {
   await client.query('BEGIN');
 
+  // Cyrillic "аuto-service" → latin before upserts (avoids unique conflicts).
+  await client.query(
+    `UPDATE posts
+        SET category_slug = 'auto-service', category_name = 'Auto Service', updated_at = now()
+      WHERE translate(category_slug, U&'\\0430', 'a') = 'auto-service'
+        AND category_slug <> 'auto-service'
+        AND NOT EXISTS (
+          SELECT 1 FROM posts p2
+           WHERE p2.category_slug = 'auto-service' AND p2.slug = posts.slug
+        )`,
+  );
+  await client.query(
+    `DELETE FROM posts
+      WHERE translate(category_slug, U&'\\0430', 'a') = 'auto-service'
+        AND category_slug <> 'auto-service'`,
+  );
+  await client.query(`DELETE FROM pages WHERE path = '/blog/category/аuto-service/'`);
+
   for (const p of pages) {
     await client.query(
       `INSERT INTO pages (path, type, nav_label, in_menu, title, meta_description, h1, subtitle,
@@ -107,18 +125,25 @@ try {
     );
   }
 
-  // /blog/auto-service/... (latin "a") -> the live URL that uses the Cyrillic "а"
-  for (const p of posts.filter((x) => x.category_slug.startsWith('а'))) {
+  // Legacy Cyrillic auto-service URLs → latin (301). Remove old latin→Cyrillic redirects.
+  await client.query(
+    `DELETE FROM redirects
+      WHERE from_path LIKE '/blog/auto-service/%'
+         OR from_path = '/blog/category/auto-service/'
+         OR from_path LIKE '/blog/аuto-service/%'
+         OR from_path = '/blog/category/аuto-service/'`,
+  );
+  for (const p of posts.filter((x) => x.category_slug === 'auto-service')) {
     await client.query(
       `INSERT INTO redirects (from_path, to_path, status) VALUES ($1,$2,301)
-       ON CONFLICT (from_path) DO UPDATE SET to_path=EXCLUDED.to_path`,
-      [`/blog/auto-service/${p.slug}/`, `/blog/${p.category_slug}/${p.slug}/`],
+       ON CONFLICT (from_path) DO UPDATE SET to_path=EXCLUDED.to_path, status=EXCLUDED.status`,
+      [`/blog/аuto-service/${p.slug}/`, `/blog/auto-service/${p.slug}/`],
     );
   }
   await client.query(
     `INSERT INTO redirects (from_path, to_path, status) VALUES ($1,$2,301)
-     ON CONFLICT (from_path) DO UPDATE SET to_path=EXCLUDED.to_path`,
-    ['/blog/category/auto-service/', '/blog/category/аuto-service/'],
+     ON CONFLICT (from_path) DO UPDATE SET to_path=EXCLUDED.to_path, status=EXCLUDED.status`,
+    ['/blog/category/аuto-service/', '/blog/category/auto-service/'],
   );
   await client.query(`DELETE FROM pages WHERE path = '/appointment/'`);
   await client.query(

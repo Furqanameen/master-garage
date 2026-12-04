@@ -87,7 +87,7 @@ pm2 start ecosystem.config.cjs
 pm2 save && pm2 startup
 curl -s localhost:4000/healthz          # {"ok":true}
 curl -s localhost:4000/robots.txt
-curl -s localhost:4000/sitemap.xml | grep -c '<loc>'   # 134
+curl -s localhost:4000/sitemap.xml | grep -c '<loc>'   # ~135 (pages + posts + jobs; gallery + blog categories included)
 ```
 
 ---
@@ -120,7 +120,7 @@ View-source a page: one `<title>`, one `rel="canonical"` on `https://mastermecha
 2. Point `mastermechanics.ae` and `www` at this server (images are already in `server/public/wp-content`).
 3. Search Console: submit `https://mastermechanics.ae/sitemap.xml`, inspect `/`.
 
-URLs keep the old trailing slashes. No redirect map needed except latin `auto-service` → Cyrillic `аuto-service` (seeded).
+URLs keep the old trailing slashes. Legacy Cyrillic `аuto-service` blog URLs 301 to latin `/blog/auto-service/...` (seeded).
 
 ---
 

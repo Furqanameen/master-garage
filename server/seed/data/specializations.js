@@ -60,7 +60,7 @@ export function specializationPages() {
             'DSG / automatic gearbox service',
           ] },
           { heading: 'Why this workshop', bullets: WHY },
-          { heading: 'Related', links: ['/specializations/', '/car-computer-diagnostics/', '/ac-repair-service/', '/blog/%d0%b0uto-service/bmw-car-servicing-in-dubai-keep-your-bmw-in-top-condition/'] },
+          { heading: 'Related', links: ['/specializations/', '/car-computer-diagnostics/', '/ac-repair-service/', '/blog/auto-service/bmw-car-servicing-in-dubai-keep-your-bmw-in-top-condition/'] },
         ],
         related: ['/bmw-service-dubai/', '/mercedes-service-dubai/', '/audi-service-dubai/', '/specializations/'],
       },

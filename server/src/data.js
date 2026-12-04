@@ -7,6 +7,23 @@ const HARD_REDIRECTS = {
     to_path: '/car-service-dubai-investment-park/',
     status: 301,
   },
+  // Legacy WordPress typo: Cyrillic "а" (U+0430) in auto-service → latin slug
+  '/blog/category/аuto-service/': {
+    to_path: '/blog/category/auto-service/',
+    status: 301,
+  },
+  '/blog/аuto-service/mercedes-car-servicing-in-dubai/': {
+    to_path: '/blog/auto-service/mercedes-car-servicing-in-dubai/',
+    status: 301,
+  },
+  '/blog/аuto-service/audi-car-servicing-in-dubai/': {
+    to_path: '/blog/auto-service/audi-car-servicing-in-dubai/',
+    status: 301,
+  },
+  '/blog/аuto-service/bmw-car-servicing-in-dubai-keep-your-bmw-in-top-condition/': {
+    to_path: '/blog/auto-service/bmw-car-servicing-in-dubai-keep-your-bmw-in-top-condition/',
+    status: 301,
+  },
 };
 
 const PAGE_COLS = `id, path, type, nav_label, in_menu, title, meta_description, h1, subtitle,
@@ -111,10 +128,9 @@ export async function getJob(slug, { includeInactive = false } = {}) {
 function withPageExtras(page) {
   if (!page) return page;
   let out = page.type === 'location' ? enrichLocationPage(page) : page;
+  // Only keep thank-you + legacy landing noindexed. Gallery and blog categories are indexable.
   if (
-    out.type === 'blog_category'
-    || out.type === 'gallery'
-    || out.path === '/thank-you/'
+    out.path === '/thank-you/'
     || out.path === '/car-service-centre-in-dubai-investment-park-dip-auto-workshop/'
   ) {
     out = { ...out, noindex: true };
@@ -126,7 +142,6 @@ export async function sitemapEntries() {
   const [pages, posts, jobs] = await Promise.all([
     query(`SELECT path, type, updated_at FROM pages
             WHERE published AND NOT noindex
-              AND type NOT IN ('blog_category', 'gallery')
               AND path NOT IN ('/thank-you/', '/car-service-centre-in-dubai-investment-park-dip-auto-workshop/')
             ORDER BY sort_order, id`),
     query(`SELECT category_slug, slug, COALESCE(published_at, updated_at) AS lastmod FROM posts WHERE published ORDER BY published_at DESC`),

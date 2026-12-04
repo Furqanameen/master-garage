@@ -1,7 +1,7 @@
 // Unique, short title/description/keywords per URL. Titles ≤60, descriptions ≤145.
 // One primary phrase per page — no stuffing. Related links must exist in seed.
 
-const AUTO = '/blog/%d0%b0uto-service';
+const AUTO = '/blog/auto-service';
 const BMW_B = `${AUTO}/bmw-car-servicing-in-dubai-keep-your-bmw-in-top-condition/`;
 const MERC_B = `${AUTO}/mercedes-car-servicing-in-dubai/`;
 const AUDI_B = `${AUTO}/audi-car-servicing-in-dubai/`;
@@ -404,8 +404,8 @@ export const overlay = {
     'Master Mechanics blog',
     ['/blog/', '/services/'],
   ),
-  '/blog/category/\u0430uto-service/': seo(
-    'Auto Service Guides | Brand Care',
+  '/blog/category/auto-service/': seo(
+    'Auto Service Guides | DIP Dubai Blog',
     'BMW, Mercedes and Audi servicing notes from our independent DIP workshop in Dubai.',
     'auto service blog Dubai, BMW Mercedes Audi service',
     ['/blog/', '/specializations/', BMW_B],

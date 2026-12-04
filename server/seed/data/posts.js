@@ -1,8 +1,5 @@
-// The 6 existing blog posts, same URLs: /blog/<category>/<slug>/
-// IMPORTANT: the live category slug for "Auto Service" is "%d0%b0uto-service" – its first letter is the
-// Cyrillic "а" (U+0430), not a latin "a". It is kept as-is so existing URLs/rankings are preserved;
-// /blog/auto-service/... (latin) 301-redirects to it.
-const AUTO = 'аuto-service';
+// Blog posts use latin category slugs. Legacy Cyrillic "аuto-service" URLs 301 to /blog/auto-service/...
+const AUTO = 'auto-service';
 
 export const posts = [
   {

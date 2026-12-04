@@ -187,7 +187,7 @@ pages.push({
 });
 
 pages.push({
-  path: '/gallery/', type: 'gallery', nav_label: 'Gallery', sort_order: 5, noindex: true,
+  path: '/gallery/', type: 'gallery', nav_label: 'Gallery', sort_order: 5, noindex: false,
   title: 'Gallery - Mastermechanics', meta_description: 'Photo gallery of our workshop and work at Master Mechanics Garage, Dubai Investment Park.',
   h1: 'Photo Gallery', content: {},
 });
@@ -199,18 +199,17 @@ pages.push({
   h1: 'Blog', content: {},
 });
 
-/* Live Yoast category archives: /blog/category/<slug>/ (kept so those URLs do not 404) */
-const AUTO = 'аuto-service';
+/* Blog category archives — indexable hub pages that link to posts */
 [
-  { slug: 'care-tips', name: 'Care Tips', title: 'Care Tips Archives - Mastermechanics' },
-  { slug: 'maintenance', name: 'Maintenance', title: 'Maintenance Archives - Mastermechanics' },
-  { slug: 'uncategorized', name: 'Uncategorized', title: 'Uncategorized Archives - Mastermechanics' },
-  { slug: AUTO, name: 'Auto Service', title: 'Auto Service Archives - Mastermechanics' },
+  { slug: 'care-tips', name: 'Care Tips', title: 'Car Care Tips | DIP Garage Blog' },
+  { slug: 'maintenance', name: 'Maintenance', title: 'Car Maintenance Guides | DIP Blog' },
+  { slug: 'uncategorized', name: 'Uncategorized', title: 'Garage Articles | Master Mechanics Blog' },
+  { slug: 'auto-service', name: 'Auto Service', title: 'Auto Service Guides | DIP Dubai Blog' },
 ].forEach((c, i) => pages.push({
   path: `/blog/category/${c.slug}/`, type: 'blog_category', nav_label: null, sort_order: 40 + i,
-  noindex: true,
+  noindex: false,
   title: c.title,
-  meta_description: `${c.name} articles from Master Mechanics Garage in Dubai Investment Park.`,
+  meta_description: `${c.name} articles from Master Mechanics Garage in Dubai Investment Park — practical guides for Dubai drivers.`,
   h1: c.name,
   content: { category_slug: c.slug, category_name: c.name },
 }));

@@ -375,11 +375,6 @@ admin.put('/posts/:id', wrap(async (req, res) => {
   if (!id) return res.status(400).json({ error: 'Invalid id.' });
   const f = postFields(req.body || {});
   if (Number.isNaN(f.published_at.getTime())) return res.status(400).json({ error: 'Invalid publish date.' });
-  const cur = await query('SELECT category_slug, category_name FROM posts WHERE id = $1', [id]);
-  if (cur.rows[0]?.category_slug?.startsWith('а') && f.category_slug === 'auto-service') {
-    f.category_slug = cur.rows[0].category_slug;
-    f.category_name = cur.rows[0].category_name;
-  }
   try {
     const { rows } = await query(
       `UPDATE posts SET category_slug=$2, category_name=$3, slug=$4, title=$5, seo_title=$6, meta_description=$7,
