@@ -201,9 +201,13 @@ async function transporter() {
     secure: config.smtpSecure,
     auth: config.smtpUser ? { user: config.smtpUser, pass: config.smtpPass } : undefined,
     tls: config.smtpTlsServername ? { servername: config.smtpTlsServername } : undefined,
-    connectionTimeout: 15000,
-    greetingTimeout: 15000,
-    socketTimeout: 20000,
+    // Fail fast in background; booking UI no longer waits on these.
+    connectionTimeout: 10000,
+    greetingTimeout: 10000,
+    socketTimeout: 15000,
+    pool: true,
+    maxConnections: 1,
+    maxMessages: 3,
   });
 }
 
@@ -226,7 +230,15 @@ export async function sendLeadEmail(lead) {
     console.warn(`[leads] SMTP not configured — enquiry ${lead.email || ''} saved but not emailed`);
     return false;
   }
-  await sendOne(tx, staff);
-  if (lead.email) await sendOne(tx, buildCustomerEmail(lead));
-  return true;
+  try {
+    const jobs = [sendOne(tx, staff)];
+    if (lead.email) jobs.push(sendOne(tx, buildCustomerEmail(lead)));
+    const results = await Promise.allSettled(jobs);
+    for (const r of results) {
+      if (r.status === 'rejected') console.error('[leads] email failed', r.reason?.message || r.reason);
+    }
+    return results.some((r) => r.status === 'fulfilled');
+  } finally {
+    tx.close?.();
+  }
 }

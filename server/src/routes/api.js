@@ -68,11 +68,11 @@ api.post('/leads', leadLimiter, wrap(async (req, res) => {
   if (!/^\S+@\S+\.\S+$/.test(lead.email)) return res.status(400).json({ error: 'Please enter a valid email.' });
 
   const id = await insertLead(lead);
-  try {
-    await sendLeadEmail(lead);
-  } catch (err) {
+  // Reply immediately — SMTP to GoDaddy can take tens of seconds; do not block the booker.
+  res.status(201).json({ ok: true, id });
+  sendLeadEmail(lead).catch((err) => {
     console.error('[leads] email failed', err?.message || err);
-  }
+  });
   if (config.leadWebhookUrl) {
     fetch(config.leadWebhookUrl, {
       method: 'POST',
@@ -80,7 +80,6 @@ api.post('/leads', leadLimiter, wrap(async (req, res) => {
       body: JSON.stringify({ id, ...lead }),
     }).catch(() => {});
   }
-  res.status(201).json({ ok: true, id });
 }));
 
 api.use((_req, res) => res.status(404).json({ error: 'not_found' }));
