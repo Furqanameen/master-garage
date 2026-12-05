@@ -7,6 +7,7 @@ const MAX_AGE_MS = 8 * 60 * 60 * 1000; // 8 hours
 const SCRYPT = { N: 16384, r: 8, p: 1, maxmem: 64 * 1024 * 1024 };
 const lockout = new Map(); // ip -> { fails, until }
 const WEAK = /^(admin123|admin|password|12345678|change-me|changeme|mastermechanics|master123)$/i;
+const PROD = process.env.NODE_ENV === 'production';
 
 function sha(s) {
   return crypto.createHash('sha256').update(String(s)).digest();
@@ -44,8 +45,14 @@ function decodeStored(raw) {
   }
 }
 
+function versionFrom(material) {
+  return sha(String(material)).toString('hex').slice(0, 24);
+}
+
 const userHash = sha(config.adminUser);
 let verifier = { kind: 'env', hash: scryptEnv(config.adminPassword) };
+/** Bumped when password changes — old session cookies stop working. */
+let passwordVersion = versionFrom(`env:${config.adminPassword}`);
 
 export function validateStrongPassword(password) {
   const p = String(password || '');
@@ -59,9 +66,11 @@ export function validateStrongPassword(password) {
 export async function loadAdminAuth() {
   try {
     const { rows } = await query('SELECT password_hash FROM admin_auth WHERE id = 1');
-    const decoded = decodeStored(rows[0]?.password_hash);
+    const encoded = rows[0]?.password_hash;
+    const decoded = decodeStored(encoded);
     if (decoded) {
       verifier = { kind: 'stored', salt: decoded.salt, hash: decoded.hash };
+      passwordVersion = versionFrom(encoded);
       console.log('[admin] using password saved from admin UI');
       return;
     }
@@ -69,6 +78,7 @@ export async function loadAdminAuth() {
     console.warn('[admin] could not load saved password — using ADMIN_PASSWORD from env:', err?.message || err);
   }
   verifier = { kind: 'env', hash: scryptEnv(config.adminPassword) };
+  passwordVersion = versionFrom(`env:${config.adminPassword}`);
 }
 
 function passwordMatches(password) {
@@ -94,6 +104,8 @@ function unsign(token) {
     if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return null;
     const payload = JSON.parse(Buffer.from(data, 'base64url').toString());
     if (payload?.v !== 1 || !payload?.exp || payload.exp < Date.now() || !payload.u) return null;
+    // Reject sessions issued before the last password change.
+    if (!payload.pv || payload.pv !== passwordVersion) return null;
     return payload;
   } catch {
     return null;
@@ -111,12 +123,18 @@ export function parseCookies(req) {
 }
 
 function cookieFlags() {
-  const secure = process.env.NODE_ENV === 'production' ? '; Secure' : '';
+  const secure = PROD ? '; Secure' : '';
   return `HttpOnly; SameSite=Strict; Path=/api/admin; Max-Age=${Math.floor(MAX_AGE_MS / 1000)}${secure}`;
 }
 
 export function setSession(res, user) {
-  const token = sign({ v: 1, u: user, exp: Date.now() + MAX_AGE_MS, n: crypto.randomBytes(16).toString('hex') });
+  const token = sign({
+    v: 1,
+    u: user,
+    pv: passwordVersion,
+    exp: Date.now() + MAX_AGE_MS,
+    n: crypto.randomBytes(16).toString('hex'),
+  });
   res.append('Set-Cookie', `${COOKIE}=${token}; ${cookieFlags()}`);
 }
 
@@ -137,7 +155,7 @@ export function loginAllowed(req) {
   const ip = clientIp(req);
   const row = lockout.get(ip);
   if (row?.until && row.until > Date.now()) {
-    return { ok: false, wait: Math.ceil((row.until - Date.now()) / 1000) };
+    return { ok: false, wait: Math.ceil((row.until - Date.now()) / 1000), ip };
   }
   return { ok: true, ip };
 }
@@ -190,6 +208,7 @@ export async function changeAdminPassword(currentPassword, newPassword) {
     [encoded],
   );
   verifier = { kind: 'stored', salt, hash };
+  passwordVersion = versionFrom(encoded);
 }
 
 export function requireAdmin(req, res, next) {
@@ -199,7 +218,10 @@ export function requireAdmin(req, res, next) {
   next();
 }
 
-/** Block cross-site POSTs so a planted form cannot use the admin cookie. */
+/**
+ * Block cross-site writes (CSRF). Browsers send Origin on cross-site POSTs;
+ * missing Origin+Referer is rejected so cookie-bearing tools cannot skip the check.
+ */
 export function requireSameOrigin(req, res, next) {
   if (['GET', 'HEAD', 'OPTIONS'].includes(req.method)) return next();
   const origin = req.headers.origin;
@@ -214,6 +236,8 @@ export function requireSameOrigin(req, res, next) {
   }
   if (referer) {
     if (!allowed.has(hostOf(referer))) return res.status(403).json({ error: 'Forbidden.' });
+    return next();
   }
-  next();
+  // No Origin and no Referer → treat as cross-site / non-browser; refuse writes.
+  return res.status(403).json({ error: 'Forbidden.' });
 }

@@ -17,6 +17,7 @@ import { intId, publicError, redact, safeMediaUrl, stripCaptureFields, RESERVED_
 export const admin = Router();
 const wrap = (fn) => (req, res, next) => fn(req, res, next).catch(next);
 const loginLimit = rateLimit({ windowMs: 15 * 60 * 1000, limit: 8, standardHeaders: true, legacyHeaders: false });
+const passwordLimit = rateLimit({ windowMs: 15 * 60 * 1000, limit: 5, standardHeaders: true, legacyHeaders: false });
 const writeLimit = rateLimit({ windowMs: 60 * 1000, limit: 40, standardHeaders: true, legacyHeaders: false });
 const HTML_MAX = 400_000;
 
@@ -55,7 +56,11 @@ admin.use((req, res, next) => {
   return writeLimit(req, res, next);
 });
 
-admin.post('/password', wrap(async (req, res) => {
+admin.post('/password', passwordLimit, wrap(async (req, res) => {
+  const gate = loginAllowed(req);
+  if (!gate.ok) {
+    return res.status(429).json({ error: `Too many attempts. Try again in ${gate.wait} seconds.` });
+  }
   const currentPassword = String(req.body?.currentPassword || '').slice(0, 200);
   const newPassword = String(req.body?.newPassword || '').slice(0, 200);
   const confirmPassword = String(req.body?.confirmPassword || '').slice(0, 200);
@@ -65,7 +70,16 @@ admin.post('/password', wrap(async (req, res) => {
   if (newPassword !== confirmPassword) {
     return res.status(400).json({ error: 'New password and confirmation do not match.' });
   }
-  await changeAdminPassword(currentPassword, newPassword);
+  try {
+    await changeAdminPassword(currentPassword, newPassword);
+  } catch (err) {
+    if (err?.status === 400 && /current password is wrong/i.test(err.message || '')) {
+      recordLoginFail(gate.ip);
+    }
+    throw err;
+  }
+  recordLoginOk(gate.ip);
+  // Re-issue cookie with new password version; any other open admin sessions die.
   setSession(res, config.adminUser);
   res.json({ ok: true, message: 'Password updated. Use the new password next time you sign in.' });
 }));

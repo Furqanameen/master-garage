@@ -32,8 +32,8 @@ export default function Account() {
         <h1>Account</h1>
       </div>
       <p className="adm-muted">
-        Change the admin sign-in password. Use at least 12 characters with letters and numbers.
-        The new password is stored securely in the database (not in the public site).
+        Change the admin sign-in password. You must already be signed in and know the current password —
+        this page cannot be used by outsiders who only guess the URL. Use at least 12 characters with letters and numbers.
       </p>
       <form className="adm-form" onSubmit={submit} style={{ maxWidth: 420 }}>
         <label>
