@@ -7,6 +7,7 @@ import { ServiceForm, ServiceList, ServiceShow } from './Services.jsx';
 import { SpecForm, SpecList, SpecShow } from './Specializations.jsx';
 import { PostForm, PostList, PostShow } from './Posts.jsx';
 import { JobForm, JobList, JobShow } from './Jobs.jsx';
+import { LeadList, LeadShow } from './Leads.jsx';
 import './admin.css';
 
 function Shell({ user, onLogout, children }) {
@@ -17,6 +18,7 @@ function Shell({ user, onLogout, children }) {
         <p className="adm-muted">Admin</p>
         <nav>
           <NavLink to="/admin" end>Dashboard</NavLink>
+          <NavLink to="/admin/leads">Leads</NavLink>
           <NavLink to="/admin/services">Services</NavLink>
           <NavLink to="/admin/specializations">Specializations</NavLink>
           <NavLink to="/admin/blogs">Blogs</NavLink>
@@ -64,6 +66,8 @@ export default function AdminApp() {
             <Shell user={user} onLogout={logout}>
               <Routes>
                 <Route index element={<Dashboard />} />
+                <Route path="leads" element={<LeadList />} />
+                <Route path="leads/:id" element={<LeadShow />} />
                 <Route path="services" element={<ServiceList />} />
                 <Route path="services/new" element={<ServiceForm />} />
                 <Route path="services/:id" element={<ServiceShow />} />

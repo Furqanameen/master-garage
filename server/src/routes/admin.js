@@ -11,7 +11,7 @@ import {
 } from '../auth.js';
 import { cleanHtml } from '../lib/html.js';
 import { contentToHtml, slugify, servicePath } from '../lib/contentHtml.js';
-import { postPath } from '../data.js';
+import { postPath, listLeads, getLead, deleteLead } from '../data.js';
 import { intId, publicError, redact, safeMediaUrl, stripCaptureFields, RESERVED_SLUGS } from '../lib/safe.js';
 
 export const admin = Router();
@@ -488,6 +488,25 @@ admin.delete('/posts/:id', wrap(async (req, res) => {
   if (!id) return res.status(400).json({ error: 'Invalid id.' });
   const { rowCount } = await query(`DELETE FROM posts WHERE id = $1`, [id]);
   if (!rowCount) return res.status(404).json({ error: 'Post not found.' });
+  res.json({ ok: true });
+}));
+
+admin.get('/leads', wrap(async (_req, res) => {
+  res.json(await listLeads(300));
+}));
+
+admin.get('/leads/:id', wrap(async (req, res) => {
+  const id = intId(req.params.id);
+  if (!id) return res.status(400).json({ error: 'Invalid id.' });
+  const row = await getLead(id);
+  if (!row) return res.status(404).json({ error: 'Lead not found.' });
+  res.json(row);
+}));
+
+admin.delete('/leads/:id', wrap(async (req, res) => {
+  const id = intId(req.params.id);
+  if (!id) return res.status(400).json({ error: 'Invalid id.' });
+  if (!(await deleteLead(id))) return res.status(404).json({ error: 'Lead not found.' });
   res.json({ ok: true });
 }));
 

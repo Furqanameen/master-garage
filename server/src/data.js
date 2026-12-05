@@ -177,3 +177,27 @@ export async function insertLead(l) {
   return rows[0].id;
 }
 
+export async function listLeads(limit = 200) {
+  const n = Math.max(1, Math.min(500, Number(limit) || 200));
+  const { rows } = await query(
+    `SELECT id, name, phone, email, service, vehicle, message, source_page, created_at
+       FROM leads ORDER BY created_at DESC, id DESC LIMIT $1`,
+    [n],
+  );
+  return rows;
+}
+
+export async function getLead(id) {
+  const { rows } = await query(
+    `SELECT id, name, phone, email, service, vehicle, message, source_page, created_at
+       FROM leads WHERE id = $1`,
+    [id],
+  );
+  return rows[0] || null;
+}
+
+export async function deleteLead(id) {
+  const { rowCount } = await query(`DELETE FROM leads WHERE id = $1`, [id]);
+  return rowCount > 0;
+}
+
