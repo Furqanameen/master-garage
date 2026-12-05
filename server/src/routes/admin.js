@@ -7,7 +7,7 @@ import { query } from '../db.js';
 import { config } from '../config.js';
 import {
   requireAdmin, requireSameOrigin, checkCredentials, setSession, clearSession, readSession,
-  loginAllowed, recordLoginFail, recordLoginOk,
+  loginAllowed, recordLoginFail, recordLoginOk, changeAdminPassword,
 } from '../auth.js';
 import { cleanHtml } from '../lib/html.js';
 import { contentToHtml, slugify, servicePath } from '../lib/contentHtml.js';
@@ -54,6 +54,21 @@ admin.use((req, res, next) => {
   if (req.method === 'GET' || req.method === 'HEAD') return next();
   return writeLimit(req, res, next);
 });
+
+admin.post('/password', wrap(async (req, res) => {
+  const currentPassword = String(req.body?.currentPassword || '').slice(0, 200);
+  const newPassword = String(req.body?.newPassword || '').slice(0, 200);
+  const confirmPassword = String(req.body?.confirmPassword || '').slice(0, 200);
+  if (!currentPassword || !newPassword) {
+    return res.status(400).json({ error: 'Enter your current password and a new password.' });
+  }
+  if (newPassword !== confirmPassword) {
+    return res.status(400).json({ error: 'New password and confirmation do not match.' });
+  }
+  await changeAdminPassword(currentPassword, newPassword);
+  setSession(res, config.adminUser);
+  res.json({ ok: true, message: 'Password updated. Use the new password next time you sign in.' });
+}));
 
 const upload = multer({
   storage: multer.memoryStorage(),

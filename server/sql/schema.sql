@@ -94,6 +94,13 @@ CREATE TABLE IF NOT EXISTS redirects (
   status    INT  NOT NULL DEFAULT 301
 );
 
+-- Single-row override for admin password changed in the UI (falls back to ADMIN_PASSWORD env).
+CREATE TABLE IF NOT EXISTS admin_auth (
+  id            INT PRIMARY KEY DEFAULT 1 CHECK (id = 1),
+  password_hash TEXT NOT NULL,
+  updated_at    TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
 ALTER TABLE pages DROP COLUMN IF EXISTS raw_seo;
 ALTER TABLE pages DROP COLUMN IF EXISTS raw_head;
 ALTER TABLE pages DROP COLUMN IF EXISTS raw_body;

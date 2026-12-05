@@ -10,6 +10,7 @@ import { admin } from './routes/admin.js';
 import { resolveRoute, buildSitemap, buildSitemapIndex, robotsTxt } from './seo.js';
 import { findRedirect } from './data.js';
 import { pool } from './db.js';
+import { loadAdminAuth } from './auth.js';
 import { normalisePath, encodePath } from './lib/html.js';
 import { inject } from './lib/inject.js';
 import { redact } from './lib/safe.js';
@@ -164,6 +165,8 @@ app.use((err, _req, res, _next) => {
   console.error(redact(err?.stack || err?.message || 'server_error'));
   res.status(500).json({ error: 'server_error' });
 });
+
+await loadAdminAuth();
 
 const server = app.listen(config.port, () => {
   console.log(`Master Mechanics server on http://localhost:${config.port}`);

@@ -8,6 +8,7 @@ import { SpecForm, SpecList, SpecShow } from './Specializations.jsx';
 import { PostForm, PostList, PostShow } from './Posts.jsx';
 import { JobForm, JobList, JobShow } from './Jobs.jsx';
 import { LeadList, LeadShow } from './Leads.jsx';
+import Account from './Account.jsx';
 import './admin.css';
 
 function Shell({ user, onLogout, children }) {
@@ -23,9 +24,11 @@ function Shell({ user, onLogout, children }) {
           <NavLink to="/admin/specializations">Specializations</NavLink>
           <NavLink to="/admin/blogs">Blogs</NavLink>
           <NavLink to="/admin/careers">Careers</NavLink>
+          <NavLink to="/admin/account">Account</NavLink>
         </nav>
         <div className="adm-side__foot">
           <span>{user}</span>
+          <Link to="/admin/account" className="adm-link">Change password</Link>
           <button type="button" className="adm-link" onClick={onLogout}>Sign out</button>
           <a href="/" target="_blank" rel="noreferrer">View site ↗</a>
         </div>
@@ -84,6 +87,7 @@ export default function AdminApp() {
                 <Route path="careers/new" element={<JobForm />} />
                 <Route path="careers/:id" element={<JobShow />} />
                 <Route path="careers/:id/edit" element={<JobForm />} />
+                <Route path="account" element={<Account />} />
                 <Route path="*" element={<Navigate to="/admin" replace />} />
               </Routes>
             </Shell>

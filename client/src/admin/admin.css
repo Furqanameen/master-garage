@@ -37,6 +37,7 @@
 .adm-checks { display:flex; flex-wrap:wrap; gap:16px; align-items:center; }
 .adm-checks label { font-weight:500; display:flex; align-items:center; gap:8px; }
 .adm-error { color:#b91c1c; }
+.adm-ok { color:#15803d; font-weight:600; }
 .adm-thumb { width:160px; height:90px; object-fit:cover; border-radius:8px; }
 .adm-hero { width:100%; max-height:280px; object-fit:cover; border-radius:12px; margin:12px 0; }
 .adm-preview { background:#fff; padding:24px; border-radius:12px; border:1px solid var(--adm-line); }
