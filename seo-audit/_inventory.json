@@ -1,0 +1,1029 @@
+{
+  "stack": "PERN: Postgres + Express SSR head/JSON-LD/sitemap + React/Vite SPA; content in seed JS → Postgres; deploy pm2/nginx",
+  "footerApproxLinks": 89,
+  "sitemapCount": 141,
+  "recordCount": 144,
+  "noindexUrls": [
+    "/car-service-centre-in-dubai-investment-park-dip-auto-workshop/",
+    "/spare-parts/",
+    "/thank-you/"
+  ],
+  "thinServices": [
+    {
+      "url": "/alternator-repair/",
+      "uw": 120,
+      "raw": 183,
+      "overlap": 52,
+      "peer": "/starter-motor-repair/",
+      "inbound": 5
+    },
+    {
+      "url": "/major-car-service/",
+      "uw": 123,
+      "raw": 183,
+      "overlap": 56,
+      "peer": "/minor-car-service/",
+      "inbound": 5
+    },
+    {
+      "url": "/serpentine-belt-replacement/",
+      "uw": 124,
+      "raw": 183,
+      "overlap": 52,
+      "peer": "/alternator-repair/",
+      "inbound": 1
+    },
+    {
+      "url": "/spark-plug-replacement/",
+      "uw": 124,
+      "raw": 172,
+      "overlap": 50,
+      "peer": "/thermostat-replacement/",
+      "inbound": 3
+    },
+    {
+      "url": "/power-steering-repair/",
+      "uw": 125,
+      "raw": 190,
+      "overlap": 49,
+      "peer": "/alternator-repair/",
+      "inbound": 1
+    },
+    {
+      "url": "/starter-motor-repair/",
+      "uw": 125,
+      "raw": 193,
+      "overlap": 52,
+      "peer": "/alternator-repair/",
+      "inbound": 4
+    },
+    {
+      "url": "/throttle-body-cleaning/",
+      "uw": 126,
+      "raw": 182,
+      "overlap": 46,
+      "peer": "/alternator-repair/",
+      "inbound": 4
+    },
+    {
+      "url": "/thermostat-replacement/",
+      "uw": 127,
+      "raw": 178,
+      "overlap": 51,
+      "peer": "/car-radiator-repair/",
+      "inbound": 1
+    },
+    {
+      "url": "/brake-fluid-change/",
+      "uw": 131,
+      "raw": 182,
+      "overlap": 47,
+      "peer": "/thermostat-replacement/",
+      "inbound": 4
+    },
+    {
+      "url": "/car-key-programming/",
+      "uw": 131,
+      "raw": 210,
+      "overlap": 47,
+      "peer": "/starter-motor-repair/",
+      "inbound": 3
+    },
+    {
+      "url": "/exhaust-system-repair/",
+      "uw": 132,
+      "raw": 183,
+      "overlap": 48,
+      "peer": "/power-steering-repair/",
+      "inbound": 0
+    },
+    {
+      "url": "/minor-car-service/",
+      "uw": 132,
+      "raw": 202,
+      "overlap": 56,
+      "peer": "/major-car-service/",
+      "inbound": 14
+    },
+    {
+      "url": "/coolant-flush-service/",
+      "uw": 134,
+      "raw": 180,
+      "overlap": 51,
+      "peer": "/water-pump-replacement/",
+      "inbound": 2
+    },
+    {
+      "url": "/shock-absorber-replacement/",
+      "uw": 134,
+      "raw": 182,
+      "overlap": 53,
+      "peer": "/suspension-and-steering-repair/",
+      "inbound": 2
+    },
+    {
+      "url": "/rta-vehicle-inspection-service/",
+      "uw": 138,
+      "raw": 227,
+      "overlap": 47,
+      "peer": "/power-steering-repair/",
+      "inbound": 3
+    },
+    {
+      "url": "/clutch-repair-service/",
+      "uw": 139,
+      "raw": 197,
+      "overlap": 45,
+      "peer": "/starter-motor-repair/",
+      "inbound": 1
+    },
+    {
+      "url": "/timing-belt-replacement/",
+      "uw": 139,
+      "raw": 229,
+      "overlap": 50,
+      "peer": "/serpentine-belt-replacement/",
+      "inbound": 4
+    },
+    {
+      "url": "/hail-damage-and-rust-repair/",
+      "uw": 143,
+      "raw": 214,
+      "overlap": 42,
+      "peer": "/starter-motor-repair/",
+      "inbound": 8
+    },
+    {
+      "url": "/pickup-and-drop-off-car-service/",
+      "uw": 145,
+      "raw": 249,
+      "overlap": 43,
+      "peer": "/alternator-repair/",
+      "inbound": 0
+    },
+    {
+      "url": "/car-ac-gas-refill-and-repair/",
+      "uw": 146,
+      "raw": 221,
+      "overlap": 46,
+      "peer": "/alternator-repair/",
+      "inbound": 1
+    },
+    {
+      "url": "/engine-overhaul-service/",
+      "uw": 146,
+      "raw": 221,
+      "overlap": 45,
+      "peer": "/alternator-repair/",
+      "inbound": 8
+    },
+    {
+      "url": "/water-pump-replacement/",
+      "uw": 147,
+      "raw": 233,
+      "overlap": 51,
+      "peer": "/coolant-flush-service/",
+      "inbound": 5
+    },
+    {
+      "url": "/car-brake-pad-replacement/",
+      "uw": 149,
+      "raw": 218,
+      "overlap": 48,
+      "peer": "/shock-absorber-replacement/",
+      "inbound": 5
+    },
+    {
+      "url": "/ecu-programming-service/",
+      "uw": 149,
+      "raw": 243,
+      "overlap": 47,
+      "peer": "/spark-plug-replacement/",
+      "inbound": 2
+    },
+    {
+      "url": "/car-detailing-ceramic-coating/",
+      "uw": 150,
+      "raw": 226,
+      "overlap": 39,
+      "peer": "/alternator-repair/",
+      "inbound": 10
+    },
+    {
+      "url": "/car-radiator-repair/",
+      "uw": 150,
+      "raw": 223,
+      "overlap": 51,
+      "peer": "/thermostat-replacement/",
+      "inbound": 6
+    },
+    {
+      "url": "/suspension-and-steering-repair/",
+      "uw": 150,
+      "raw": 229,
+      "overlap": 53,
+      "peer": "/shock-absorber-replacement/",
+      "inbound": 11
+    },
+    {
+      "url": "/car-battery-replacement/",
+      "uw": 153,
+      "raw": 227,
+      "overlap": 50,
+      "peer": "/alternator-repair/",
+      "inbound": 3
+    },
+    {
+      "url": "/check-engine-light-diagnostics/",
+      "uw": 153,
+      "raw": 253,
+      "overlap": 56,
+      "peer": "/car-computer-diagnostics/",
+      "inbound": 4
+    },
+    {
+      "url": "/car-overheating-repair/",
+      "uw": 155,
+      "raw": 233,
+      "overlap": 46,
+      "peer": "/car-radiator-repair/",
+      "inbound": 8
+    },
+    {
+      "url": "/car-tyre-replacement/",
+      "uw": 155,
+      "raw": 212,
+      "overlap": 45,
+      "peer": "/shock-absorber-replacement/",
+      "inbound": 10
+    },
+    {
+      "url": "/car-computer-diagnostics/",
+      "uw": 157,
+      "raw": 227,
+      "overlap": 56,
+      "peer": "/check-engine-light-diagnostics/",
+      "inbound": 6
+    },
+    {
+      "url": "/pre-purchase-car-inspection/",
+      "uw": 157,
+      "raw": 256,
+      "overlap": 45,
+      "peer": "/rta-vehicle-inspection-service/",
+      "inbound": 0
+    },
+    {
+      "url": "/oil-change-service/",
+      "uw": 160,
+      "raw": 255,
+      "overlap": 44,
+      "peer": "/major-car-service/",
+      "inbound": 14
+    },
+    {
+      "url": "/car-gearbox-transmission-service/",
+      "uw": 164,
+      "raw": 236,
+      "overlap": 43,
+      "peer": "/spark-plug-replacement/",
+      "inbound": 4
+    },
+    {
+      "url": "/wheel-alignment-and-tire-balancing/",
+      "uw": 237,
+      "raw": 506,
+      "overlap": 23,
+      "peer": "/ac-repair-service/",
+      "inbound": 11
+    },
+    {
+      "url": "/injector-cleaning-service/",
+      "uw": 257,
+      "raw": 639,
+      "overlap": 22,
+      "peer": "/engine-repair-service/",
+      "inbound": 6
+    },
+    {
+      "url": "/maintenance-service/",
+      "uw": 264,
+      "raw": 694,
+      "overlap": 23,
+      "peer": "/ac-repair-service/",
+      "inbound": 42
+    },
+    {
+      "url": "/car-electrical-repair/",
+      "uw": 270,
+      "raw": 648,
+      "overlap": 26,
+      "peer": "/repair-service/",
+      "inbound": 10
+    },
+    {
+      "url": "/car-brake-service/",
+      "uw": 274,
+      "raw": 692,
+      "overlap": 27,
+      "peer": "/car-brake-pad-replacement/",
+      "inbound": 8
+    },
+    {
+      "url": "/engine-repair-service/",
+      "uw": 279,
+      "raw": 746,
+      "overlap": 23,
+      "peer": "/car-brake-service/",
+      "inbound": 21
+    },
+    {
+      "url": "/car-denting-painting-service/",
+      "uw": 309,
+      "raw": 786,
+      "overlap": 24,
+      "peer": "/car-electrical-repair/",
+      "inbound": 11
+    },
+    {
+      "url": "/ac-repair-service/",
+      "uw": 311,
+      "raw": 716,
+      "overlap": 24,
+      "peer": "/repair-service/",
+      "inbound": 47
+    },
+    {
+      "url": "/repair-service/",
+      "uw": 340,
+      "raw": 828,
+      "overlap": 26,
+      "peer": "/car-electrical-repair/",
+      "inbound": 8
+    }
+  ],
+  "hubs": [
+    {
+      "url": "/american-car-repair-dip/",
+      "type": "brand",
+      "page_type": "specialization",
+      "http_status": 200,
+      "published": true,
+      "canonical": "http://localhost:4000/american-car-repair-dip/",
+      "robots_meta": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+      "x_robots_tag": "none",
+      "noindex": false,
+      "title": "American Car Repair DIP | Ford GMC",
+      "title_len": 34,
+      "meta_description": "Ford, Chevrolet and GMC service in Dubai Investment Park. AC, brakes, gearbox and electrics.",
+      "meta_len": 92,
+      "h1": "American car repair in Dubai Investment Park",
+      "unique_body_words": 74,
+      "raw_body_words": 101,
+      "overlap_pct_same_type": 36,
+      "overlap_peer": "/japanese-car-service-dip/",
+      "in_body_internal_links": 7,
+      "inbound_internal_links": 7,
+      "schema_types": "AutoRepair(+page LD)",
+      "image": "",
+      "in_sitemap": true,
+      "dead_outlinks": ""
+    },
+    {
+      "url": "/chinese-car-service-dip/",
+      "type": "brand",
+      "page_type": "specialization",
+      "http_status": 200,
+      "published": true,
+      "canonical": "http://localhost:4000/chinese-car-service-dip/",
+      "robots_meta": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+      "x_robots_tag": "none",
+      "noindex": false,
+      "title": "Chinese Car Service DIP | MG BYD",
+      "title_len": 32,
+      "meta_description": "MG, Chery, Jetour, JAC, Geely and BYD repair in Dubai Investment Park. AC, brakes, service.",
+      "meta_len": 91,
+      "h1": "Chinese car service in Dubai Investment Park",
+      "unique_body_words": 139,
+      "raw_body_words": 220,
+      "overlap_pct_same_type": 35,
+      "overlap_peer": "/chery-service-dubai/",
+      "in_body_internal_links": 10,
+      "inbound_internal_links": 27,
+      "schema_types": "AutoRepair(+page LD)",
+      "image": "",
+      "in_sitemap": true,
+      "dead_outlinks": ""
+    },
+    {
+      "url": "/german-car-specialist-dip/",
+      "type": "brand",
+      "page_type": "specialization",
+      "http_status": 200,
+      "published": true,
+      "canonical": "http://localhost:4000/german-car-specialist-dip/",
+      "robots_meta": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+      "x_robots_tag": "none",
+      "noindex": false,
+      "title": "German Car Specialist DIP | BMW Audi",
+      "title_len": 36,
+      "meta_description": "Independent BMW, Mercedes, Audi and MINI service in Dubai Investment Park.",
+      "meta_len": 74,
+      "h1": "German car specialist in Dubai Investment Park",
+      "unique_body_words": 104,
+      "raw_body_words": 147,
+      "overlap_pct_same_type": 37,
+      "overlap_peer": "/bmw-service-dubai/",
+      "in_body_internal_links": 7,
+      "inbound_internal_links": 29,
+      "schema_types": "AutoRepair(+page LD)",
+      "image": "",
+      "in_sitemap": true,
+      "dead_outlinks": ""
+    },
+    {
+      "url": "/japanese-car-service-dip/",
+      "type": "brand",
+      "page_type": "specialization",
+      "http_status": 200,
+      "published": true,
+      "canonical": "http://localhost:4000/japanese-car-service-dip/",
+      "robots_meta": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+      "x_robots_tag": "none",
+      "noindex": false,
+      "title": "Japanese Car Service DIP | Toyota",
+      "title_len": 33,
+      "meta_description": "Toyota, Nissan, Lexus, Honda, Mitsubishi, Infiniti, Suzuki and Mazda in DIP.",
+      "meta_len": 76,
+      "h1": "Japanese car service in Dubai Investment Park",
+      "unique_body_words": 84,
+      "raw_body_words": 112,
+      "overlap_pct_same_type": 36,
+      "overlap_peer": "/american-car-repair-dip/",
+      "in_body_internal_links": 11,
+      "inbound_internal_links": 17,
+      "schema_types": "AutoRepair(+page LD)",
+      "image": "",
+      "in_sitemap": true,
+      "dead_outlinks": ""
+    },
+    {
+      "url": "/services/",
+      "type": "service",
+      "page_type": "services_index",
+      "http_status": 200,
+      "published": true,
+      "canonical": "http://localhost:4000/services/",
+      "robots_meta": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+      "x_robots_tag": "none",
+      "noindex": false,
+      "title": "Car Services DIP | Full Workshop",
+      "title_len": 32,
+      "meta_description": "Specific jobs in DIP 2: AC, cooling, brakes, clutch, belts, diagnostics and more.",
+      "meta_len": 81,
+      "h1": "Car Repair & Auto Services in South Dubai",
+      "unique_body_words": 23,
+      "raw_body_words": 25,
+      "overlap_pct_same_type": 8,
+      "overlap_peer": "/minor-car-service/",
+      "in_body_internal_links": 6,
+      "inbound_internal_links": 28,
+      "schema_types": "AutoRepair(+page LD)",
+      "image": "",
+      "in_sitemap": true,
+      "dead_outlinks": ""
+    },
+    {
+      "url": "/specializations/",
+      "type": "brand",
+      "page_type": "specializations_index",
+      "http_status": 200,
+      "published": true,
+      "canonical": "http://localhost:4000/specializations/",
+      "robots_meta": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+      "x_robots_tag": "none",
+      "noindex": false,
+      "title": "Car Specialists DIP | Makes We Service",
+      "title_len": 38,
+      "meta_description": "BMW, Mercedes, Toyota, MG, BYD and more. Independent specialists in DIP 2.",
+      "meta_len": 74,
+      "h1": "Car specializations in Dubai Investment Park",
+      "unique_body_words": 54,
+      "raw_body_words": 71,
+      "overlap_pct_same_type": 28,
+      "overlap_peer": "/american-car-repair-dip/",
+      "in_body_internal_links": 28,
+      "inbound_internal_links": 77,
+      "schema_types": "AutoRepair(+page LD)",
+      "image": "",
+      "in_sitemap": true,
+      "dead_outlinks": ""
+    }
+  ],
+  "thinBrands": [
+    {
+      "url": "/jac-service-dubai/",
+      "uw": 137,
+      "overlap": 48,
+      "peer": "/chery-service-dubai/"
+    },
+    {
+      "url": "/geely-service-dubai/",
+      "uw": 140,
+      "overlap": 50,
+      "peer": "/chery-service-dubai/"
+    },
+    {
+      "url": "/jetour-service-dubai/",
+      "uw": 144,
+      "overlap": 46,
+      "peer": "/chery-service-dubai/"
+    },
+    {
+      "url": "/chery-service-dubai/",
+      "uw": 145,
+      "overlap": 50,
+      "peer": "/geely-service-dubai/"
+    },
+    {
+      "url": "/byd-service-dubai/",
+      "uw": 147,
+      "overlap": 45,
+      "peer": "/chery-service-dubai/"
+    },
+    {
+      "url": "/gmc-service-dubai/",
+      "uw": 160,
+      "overlap": 89,
+      "peer": "/lexus-service-dubai/"
+    },
+    {
+      "url": "/infiniti-service-dubai/",
+      "uw": 160,
+      "overlap": 89,
+      "peer": "/ford-service-dubai/"
+    },
+    {
+      "url": "/mazda-service-dubai/",
+      "uw": 160,
+      "overlap": 90,
+      "peer": "/honda-service-dubai/"
+    },
+    {
+      "url": "/mini-service-dubai/",
+      "uw": 160,
+      "overlap": 89,
+      "peer": "/bmw-service-dubai/"
+    },
+    {
+      "url": "/lexus-service-dubai/",
+      "uw": 162,
+      "overlap": 89,
+      "peer": "/gmc-service-dubai/"
+    },
+    {
+      "url": "/suzuki-service-dubai/",
+      "uw": 162,
+      "overlap": 87,
+      "peer": "/gmc-service-dubai/"
+    },
+    {
+      "url": "/ford-service-dubai/",
+      "uw": 163,
+      "overlap": 89,
+      "peer": "/infiniti-service-dubai/"
+    },
+    {
+      "url": "/mitsubishi-service-dubai/",
+      "uw": 163,
+      "overlap": 90,
+      "peer": "/chevrolet-service-dubai/"
+    },
+    {
+      "url": "/nissan-service-dubai/",
+      "uw": 163,
+      "overlap": 89,
+      "peer": "/infiniti-service-dubai/"
+    },
+    {
+      "url": "/mercedes-service-dubai/",
+      "uw": 164,
+      "overlap": 88,
+      "peer": "/gmc-service-dubai/"
+    },
+    {
+      "url": "/mg-service-dubai/",
+      "uw": 164,
+      "overlap": 51,
+      "peer": "/gmc-service-dubai/"
+    },
+    {
+      "url": "/chevrolet-service-dubai/",
+      "uw": 165,
+      "overlap": 90,
+      "peer": "/mitsubishi-service-dubai/"
+    },
+    {
+      "url": "/honda-service-dubai/",
+      "uw": 166,
+      "overlap": 90,
+      "peer": "/mazda-service-dubai/"
+    },
+    {
+      "url": "/bmw-service-dubai/",
+      "uw": 170,
+      "overlap": 89,
+      "peer": "/mini-service-dubai/"
+    },
+    {
+      "url": "/audi-service-dubai/",
+      "uw": 171,
+      "overlap": 84,
+      "peer": "/infiniti-service-dubai/"
+    },
+    {
+      "url": "/toyota-service-dubai/",
+      "uw": 172,
+      "overlap": 86,
+      "peer": "/mitsubishi-service-dubai/"
+    }
+  ],
+  "thinAreas": [
+    {
+      "url": "/car-service-remraam/",
+      "uw": 137,
+      "overlap": 92,
+      "peer": "/car-service-dubai-sports-city/"
+    },
+    {
+      "url": "/car-service-al-furjan/",
+      "uw": 142,
+      "overlap": 91,
+      "peer": "/car-service-remraam/"
+    },
+    {
+      "url": "/car-service-dubai-south/",
+      "uw": 142,
+      "overlap": 91,
+      "peer": "/car-service-remraam/"
+    },
+    {
+      "url": "/car-service-dubai-sports-city/",
+      "uw": 142,
+      "overlap": 92,
+      "peer": "/car-service-remraam/"
+    },
+    {
+      "url": "/car-repair-south-dubai/",
+      "uw": 143,
+      "overlap": 91,
+      "peer": "/car-service-remraam/"
+    },
+    {
+      "url": "/car-service-al-barsha/",
+      "uw": 143,
+      "overlap": 92,
+      "peer": "/car-service-remraam/"
+    },
+    {
+      "url": "/car-service-dubai-industrial-city/",
+      "uw": 145,
+      "overlap": 89,
+      "peer": "/car-service-remraam/"
+    },
+    {
+      "url": "/car-service-dubai-marina/",
+      "uw": 145,
+      "overlap": 91,
+      "peer": "/car-service-remraam/"
+    },
+    {
+      "url": "/car-service-mudon/",
+      "uw": 145,
+      "overlap": 91,
+      "peer": "/car-service-remraam/"
+    },
+    {
+      "url": "/car-service-jumeirah-village-circle/",
+      "uw": 146,
+      "overlap": 91,
+      "peer": "/car-service-remraam/"
+    },
+    {
+      "url": "/car-service-green-community/",
+      "uw": 147,
+      "overlap": 89,
+      "peer": "/car-service-remraam/"
+    },
+    {
+      "url": "/car-service-arabian-ranches/",
+      "uw": 150,
+      "overlap": 86,
+      "peer": "/car-service-remraam/"
+    },
+    {
+      "url": "/car-service-dubai-investment-park/",
+      "uw": 150,
+      "overlap": 88,
+      "peer": "/car-service-mudon/"
+    },
+    {
+      "url": "/car-service-jebel-ali/",
+      "uw": 151,
+      "overlap": 87,
+      "peer": "/car-service-dubai-industrial-city/"
+    }
+  ],
+  "blogsThin": [
+    {
+      "url": "/blog/auto-service/mercedes-car-servicing-in-dubai/",
+      "uw": 192,
+      "dead": ""
+    },
+    {
+      "url": "/blog/auto-service/audi-car-servicing-in-dubai/",
+      "uw": 200,
+      "dead": ""
+    },
+    {
+      "url": "/blog/auto-service/bmw-car-servicing-in-dubai-keep-your-bmw-in-top-condition/",
+      "uw": 237,
+      "dead": ""
+    },
+    {
+      "url": "/blog/care-tips/how-expert-wheel-balancing-improves-vehicle-safety/",
+      "uw": 249,
+      "dead": "/service-wheel-balancing/"
+    },
+    {
+      "url": "/blog/care-tips/why-tire-balancing-matters-for-extended-tire-lifespan/",
+      "uw": 253,
+      "dead": "/service-wheel-balancing/"
+    },
+    {
+      "url": "/blog/care-tips/fuel-injector-calibration-for-peak-engine-performance/",
+      "uw": 254,
+      "dead": ""
+    },
+    {
+      "url": "/blog/care-tips/why-ignoring-engine-service-can-lead-to-catastrophic-failures/",
+      "uw": 255,
+      "dead": ""
+    },
+    {
+      "url": "/blog/care-tips/common-car-problems-that-an-auto-workshop-can-solve-efficiently/",
+      "uw": 258,
+      "dead": ""
+    },
+    {
+      "url": "/blog/care-tips/5-signs-you-need-professional-car-dent-repair-asap/",
+      "uw": 259,
+      "dead": ""
+    },
+    {
+      "url": "/blog/care-tips/why-car-detailing-increases-your-vehicles-resale-value/",
+      "uw": 260,
+      "dead": ""
+    },
+    {
+      "url": "/blog/uncategorized/5-signs-that-indicate-its-time-to-repaint-your-car/",
+      "uw": 266,
+      "dead": "/car-denting-and-painting/"
+    },
+    {
+      "url": "/blog/care-tips/the-importance-of-diagnosing-electrical-issues-early-in-cars/",
+      "uw": 267,
+      "dead": "/electrical-repair-service/"
+    },
+    {
+      "url": "/blog/uncategorized/what-is-a-fuel-injector-service-and-why-does-your-car-need-it/",
+      "uw": 267,
+      "dead": ""
+    },
+    {
+      "url": "/blog/care-tips/how-to-choose-a-reliable-service-for-engine-sensor-repair/",
+      "uw": 270,
+      "dead": ""
+    },
+    {
+      "url": "/blog/care-tips/why-professional-cooling-system-repair-is-worth-it/",
+      "uw": 271,
+      "dead": ""
+    }
+  ],
+  "categories": [
+    {
+      "url": "/blog/",
+      "type": "category",
+      "page_type": "blog_index",
+      "http_status": 200,
+      "published": true,
+      "canonical": "http://localhost:4000/blog/",
+      "robots_meta": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+      "x_robots_tag": "none",
+      "noindex": false,
+      "title": "Car Care Blog | DIP Garage Tips",
+      "title_len": 31,
+      "meta_description": "Servicing checklists and brand guides for Dubai drivers from Master Mechanics.",
+      "meta_len": 78,
+      "h1": "Blog",
+      "unique_body_words": 0,
+      "raw_body_words": 0,
+      "overlap_pct_same_type": 0,
+      "overlap_peer": "",
+      "in_body_internal_links": 4,
+      "inbound_internal_links": 16,
+      "schema_types": "AutoRepair(+page LD)",
+      "image": "",
+      "in_sitemap": true,
+      "dead_outlinks": ""
+    },
+    {
+      "url": "/blog/category/auto-service/",
+      "type": "category",
+      "page_type": "blog_category",
+      "http_status": 200,
+      "published": true,
+      "canonical": "http://localhost:4000/blog/category/auto-service/",
+      "robots_meta": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+      "x_robots_tag": "none",
+      "noindex": false,
+      "title": "Auto Service Guides | DIP Dubai Blog",
+      "title_len": 36,
+      "meta_description": "BMW, Mercedes and Audi servicing notes from our independent DIP workshop in Dubai.",
+      "meta_len": 82,
+      "h1": "Auto Service",
+      "unique_body_words": 0,
+      "raw_body_words": 0,
+      "overlap_pct_same_type": 0,
+      "overlap_peer": "",
+      "in_body_internal_links": 5,
+      "inbound_internal_links": 0,
+      "schema_types": "AutoRepair(+page LD)",
+      "image": "",
+      "in_sitemap": true,
+      "dead_outlinks": ""
+    },
+    {
+      "url": "/blog/category/care-tips/",
+      "type": "category",
+      "page_type": "blog_category",
+      "http_status": 200,
+      "published": true,
+      "canonical": "http://localhost:4000/blog/category/care-tips/",
+      "robots_meta": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+      "x_robots_tag": "none",
+      "noindex": false,
+      "title": "Car Care Tips | DIP Garage Blog",
+      "title_len": 31,
+      "meta_description": "Practical care tips for Dubai heat, tyres, oil and servicing from Master Mechanics.",
+      "meta_len": 83,
+      "h1": "Care Tips",
+      "unique_body_words": 0,
+      "raw_body_words": 0,
+      "overlap_pct_same_type": 0,
+      "overlap_peer": "",
+      "in_body_internal_links": 6,
+      "inbound_internal_links": 0,
+      "schema_types": "AutoRepair(+page LD)",
+      "image": "",
+      "in_sitemap": true,
+      "dead_outlinks": ""
+    },
+    {
+      "url": "/blog/category/maintenance/",
+      "type": "category",
+      "page_type": "blog_category",
+      "http_status": 200,
+      "published": true,
+      "canonical": "http://localhost:4000/blog/category/maintenance/",
+      "robots_meta": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+      "x_robots_tag": "none",
+      "noindex": false,
+      "title": "Car Maintenance Guides | DIP Blog",
+      "title_len": 33,
+      "meta_description": "Maintenance articles for Dubai drivers. Oil, service intervals and checks.",
+      "meta_len": 74,
+      "h1": "Maintenance",
+      "unique_body_words": 0,
+      "raw_body_words": 0,
+      "overlap_pct_same_type": 0,
+      "overlap_peer": "",
+      "in_body_internal_links": 6,
+      "inbound_internal_links": 0,
+      "schema_types": "AutoRepair(+page LD)",
+      "image": "",
+      "in_sitemap": true,
+      "dead_outlinks": ""
+    },
+    {
+      "url": "/blog/category/uncategorized/",
+      "type": "category",
+      "page_type": "blog_category",
+      "http_status": 200,
+      "published": true,
+      "canonical": "http://localhost:4000/blog/category/uncategorized/",
+      "robots_meta": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+      "x_robots_tag": "none",
+      "noindex": false,
+      "title": "Garage Notes | Master Mechanics Blog",
+      "title_len": 36,
+      "meta_description": "Workshop notes and updates from Master Mechanics in Dubai Investment Park.",
+      "meta_len": 74,
+      "h1": "Uncategorized",
+      "unique_body_words": 0,
+      "raw_body_words": 0,
+      "overlap_pct_same_type": 0,
+      "overlap_peer": "",
+      "in_body_internal_links": 4,
+      "inbound_internal_links": 0,
+      "schema_types": "AutoRepair(+page LD)",
+      "image": "",
+      "in_sitemap": true,
+      "dead_outlinks": ""
+    }
+  ],
+  "deadUnique": [
+    "/electrical-repair-service/",
+    "/car-denting-painting-service-2/",
+    "/service-wheel-balancing/",
+    "/repair-service-2/",
+    "/car-denting-and-painting/"
+  ],
+  "deadLinkHits": [
+    {
+      "from": "/blog/care-tips/essential-services-offered-by-a-professional-car-service-centre/",
+      "to": "/electrical-repair-service/"
+    },
+    {
+      "from": "/blog/care-tips/essential-services-offered-by-a-professional-car-service-centre/",
+      "to": "/car-denting-painting-service-2/"
+    },
+    {
+      "from": "/blog/care-tips/how-affordable-tire-balancing-can-extend-the-life-of-your-tires/",
+      "to": "/service-wheel-balancing/"
+    },
+    {
+      "from": "/blog/care-tips/how-expert-wheel-balancing-improves-vehicle-safety/",
+      "to": "/service-wheel-balancing/"
+    },
+    {
+      "from": "/blog/care-tips/how-often-should-you-get-your-brakes-checked-a-complete-guide-to-brake-maintenance/",
+      "to": "/repair-service-2/"
+    },
+    {
+      "from": "/blog/care-tips/maximise-tire-life-with-regular-balancing/",
+      "to": "/service-wheel-balancing/"
+    },
+    {
+      "from": "/blog/care-tips/maximise-tire-life-with-regular-balancing/",
+      "to": "/electrical-repair-service/"
+    },
+    {
+      "from": "/blog/care-tips/the-complete-car-detailing-procedure-from-interior-cleaning-to-ceramic-coating/",
+      "to": "/car-denting-painting-service-2/"
+    },
+    {
+      "from": "/blog/care-tips/the-importance-of-diagnosing-electrical-issues-early-in-cars/",
+      "to": "/electrical-repair-service/"
+    },
+    {
+      "from": "/blog/care-tips/when-and-how-often-should-you-balance-your-tires/",
+      "to": "/service-wheel-balancing/"
+    },
+    {
+      "from": "/blog/care-tips/why-regular-wheel-balancing-is-crucial-for-highway-driving/",
+      "to": "/service-wheel-balancing/"
+    },
+    {
+      "from": "/blog/care-tips/why-tire-balancing-matters-for-extended-tire-lifespan/",
+      "to": "/service-wheel-balancing/"
+    },
+    {
+      "from": "/blog/maintenance/prepare-your-car-for-summer-road-trips-with-vehicle-maintenance/",
+      "to": "/electrical-repair-service/"
+    },
+    {
+      "from": "/blog/uncategorized/5-signs-that-indicate-its-time-to-repaint-your-car/",
+      "to": "/car-denting-and-painting/"
+    }
+  ],
+  "hardRedirects": {
+    "/spare-parts/": "/services/",
+    "/feed/": "/blog/",
+    "/comments/feed/": "/blog/",
+    "/car-service-centre-in-dubai-investment-park-dip-auto-workshop/": "/car-service-dubai-investment-park/",
+    "/blog/аuto-service/mercedes-car-servicing-in-dubai/": "/blog/auto-service/mercedes-car-servicing-in-dubai/",
+    "/blog/аuto-service/audi-car-servicing-in-dubai/": "/blog/auto-service/audi-car-servicing-in-dubai/",
+    "/blog/аuto-service/bmw-car-servicing-in-dubai-keep-your-bmw-in-top-condition/": "/blog/auto-service/bmw-car-servicing-in-dubai-keep-your-bmw-in-top-condition/",
+    "/blog/category/аuto-service/": "/blog/category/auto-service/",
+    "/appointment/": "/booking/"
+  },
+  "robotsTxt": "# Master Mechanics Garage LLC\n# Master Mechanics Garage LLC Warehouse No. 49, Building No. 3, Span Precast Compound 71 Street, Dubai Investment Park 2 (DIP 2) Dubai, United Arab Emirates\n# +971 58 621 9014 · +971 455 491 81 · carcare@mastermechanics.ae\nUser-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /admin\nDisallow: /admin/\nDisallow: /thank-you/\n\n# Public HTML pages (services, brands, locations, blog, gallery) are indexable.\n# Thank-you and admin stay out of the index on purpose.\n# Only one sitemap is active. Old WordPress sitemap names redirect here.\n\nSitemap: http://localhost:4000/sitemap.xml\nSitemap: http://localhost:4000/sitemap_index.xml\n",
+  "wordStats": {
+    "serviceMedian": 148,
+    "brandMedian": 162,
+    "areaMedian": 145,
+    "blogMedian": 284
+  }
+}
