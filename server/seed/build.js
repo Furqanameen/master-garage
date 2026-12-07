@@ -59,9 +59,9 @@ const IDENTITY_KEYS = new Set([
 
 function stripOwnerMarkers(value, key = null) {
   if (typeof value === 'string') {
-    let s = value
-      .replace(/\{\{OWNER:[^}]+\}\}/g, 'current details (confirm on WhatsApp)')
-      .replace(/\{\{VERIFY:[^}]+\}\}/g, '');
+    // Leave {{OWNER:…}} intact so sitemap/noindex can exclude unfinished pages.
+    // Never inject "confirm on WhatsApp" fallback leaks into rendered HTML.
+    let s = value.replace(/\{\{VERIFY:[^}]+\}\}/g, '');
     // Rewrite internal hrefs to final keep URLs, but never mutate identity fields
     // (rewriting `path` collapsed redirect sources onto keepers and wiped expanded content).
     if (!IDENTITY_KEYS.has(key) && s.startsWith('/') && !s.includes('.') && s.includes('-')) {

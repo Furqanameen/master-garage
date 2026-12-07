@@ -40,7 +40,12 @@ function BrandTabs({ groups }) {
 }
 
 export default function Home({ page }) {
-  const c = page.content;
+  const c = page?.content || {};
+  const hero = c.hero || {};
+  const why = c.why || {};
+  const services = Array.isArray(c.services) ? c.services : [];
+  const testimonials = Array.isArray(c.testimonials) ? c.testimonials : [];
+  const brandStrip = Array.isArray(c.brandStrip) ? c.brandStrip : [];
   const { hash } = useLocation();
   const navigate = useNavigate();
   useEffect(() => {
@@ -49,35 +54,39 @@ export default function Home({ page }) {
   return (
     <>
       <section className="hero hero--photo">
-        <img
-          className="hero__bg"
-          src={c.hero.image}
-          alt=""
-          width="1200"
-          height="800"
-          fetchPriority="high"
-          decoding="async"
-        />
+        {hero.image ? (
+          <img
+            className="hero__bg"
+            src={hero.image}
+            alt=""
+            width="1200"
+            height="800"
+            fetchPriority="high"
+            decoding="async"
+          />
+        ) : null}
         <div className="container hero__copy">
           <h1>{page.h1}</h1>
-          <p className="hero__sub">{c.hero.sub}</p>
-          <a className="btn" href="#services">{c.hero.cta}</a>
+          {hero.sub ? <p className="hero__sub">{hero.sub}</p> : null}
+          <a className="btn" href="#services">{hero.cta || 'Explore Services'}</a>
         </div>
       </section>
 
       <section className="section" id="booking">
         <div className="container enquire">
-          <img
-            className="enquire__img"
-            src={c.workshopImage || c.hero.image}
-            alt="Master Mechanics Garage workshop in Dubai Investment Park"
-            width="640"
-            height="400"
-            loading="lazy"
-            decoding="async"
-          />
+          {(c.workshopImage || hero.image) ? (
+            <img
+              className="enquire__img"
+              src={c.workshopImage || hero.image}
+              alt="Master Mechanics Garage workshop in Dubai Investment Park"
+              width="640"
+              height="400"
+              loading="lazy"
+              decoding="async"
+            />
+          ) : null}
           <div>
-            <h2 className="enquire__badge">{c.badge}</h2>
+            <h2 className="enquire__badge">{c.badge || 'Book a service in Dubai Investment Park'}</h2>
             <LeadForm compact title="" />
           </div>
         </div>
@@ -85,67 +94,73 @@ export default function Home({ page }) {
 
       <section className="section section--alt">
         <div className="container">
-          <h2 className="center">{c.brandsTitle}</h2>
+          <h2 className="center">{c.brandsTitle || 'Car Brands We Serve'}</h2>
           {c.brandGroups?.length ? (
             <BrandTabs groups={c.brandGroups} />
           ) : (
             <div className="logos">
-              {c.brandStrip.map((src) => <img key={src} src={src} alt="Car brand logo" loading="lazy" height="56" />)}
+              {brandStrip.map((src) => <img key={src} src={src} alt="Car brand logo" loading="lazy" height="56" />)}
             </div>
           )}
           <p className="center"><Link to="/specializations/">Specialist makes we service →</Link></p>
         </div>
       </section>
 
-      <section className="section">
-        <div className="container">
-          <h2 className="center">{c.why.title}</h2>
-          <p className="center lead-p">{c.why.intro}</p>
-          <div className="grid grid--5">
-            {c.why.items.map((i) => (
-              <div className="why" key={i.title}>
-                <img src={i.icon} alt="" width="64" height="64" loading="lazy" />
-                <h3>{i.title}</h3>
-                <p>{i.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section section--alt" id="services">
-        <div className="container">
-          <h2 className="center">{c.servicesTitle}</h2>
-          <div className="grid grid--2">
-            {c.services.map((s) => (
-              <article className="card" key={s.path}>
-                <img src={s.image} alt={s.title} loading="lazy" width="640" height="360" />
-                <div className="card__body">
-                  <h3><Link to={s.path}>{s.title}</Link></h3>
-                  <p>{s.text}</p>
-                  <Link className="btn btn--sm" to="/booking/">Book Now</Link>{' '}
-                  <Link className="btn btn--sm btn--ghost" to={s.path}>Learn more</Link>
+      {why.items?.length ? (
+        <section className="section">
+          <div className="container">
+            <h2 className="center">{why.title || 'Why Choose Us'}</h2>
+            {why.intro ? <p className="center lead-p">{why.intro}</p> : null}
+            <div className="grid grid--5">
+              {why.items.map((i) => (
+                <div className="why" key={i.title}>
+                  <img src={i.icon} alt="" width="64" height="64" loading="lazy" />
+                  <h3>{i.title}</h3>
+                  <p>{i.text}</p>
                 </div>
-              </article>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      ) : null}
 
-      <section className="section">
-        <div className="container">
-          <h2 className="center">{c.testimonialsTitle}</h2>
-          <div className="grid grid--3">
-            {c.testimonials.map((t) => (
-              <blockquote className="quote" key={t.name}>
-                <Stars n={t.rating} />
-                <p>“{t.text}”</p>
-                <footer>{t.name}</footer>
-              </blockquote>
-            ))}
+      {services.length ? (
+        <section className="section section--alt" id="services">
+          <div className="container">
+            <h2 className="center">{c.servicesTitle || 'Our Services'}</h2>
+            <div className="grid grid--2">
+              {services.map((s) => (
+                <article className="card" key={s.path}>
+                  <img src={s.image} alt={s.title} loading="lazy" width="640" height="360" />
+                  <div className="card__body">
+                    <h3><Link to={s.path}>{s.title}</Link></h3>
+                    <p>{s.text}</p>
+                    <Link className="btn btn--sm" to="/booking/">Book Now</Link>{' '}
+                    <Link className="btn btn--sm btn--ghost" to={s.path}>Learn more</Link>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      ) : null}
+
+      {testimonials.length ? (
+        <section className="section">
+          <div className="container">
+            <h2 className="center">{c.testimonialsTitle || 'Happy Clients & Feedbacks'}</h2>
+            <div className="grid grid--3">
+              {testimonials.map((t) => (
+                <blockquote className="quote" key={t.name}>
+                  <Stars n={t.rating} />
+                  <p>“{t.text}”</p>
+                  <footer>{t.name}</footer>
+                </blockquote>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
     </>
   );
 }

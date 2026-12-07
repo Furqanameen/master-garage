@@ -9,6 +9,27 @@ import { brandHref, GROUP_HREF } from '../brandLinks.js';
 const enc = (p) => encodeURI(p);
 const LOGO = '/images/master-mechanics-garage-logo.png';
 
+/** Inline [label](/path/) links for index page body copy. */
+function RichInline({ text }) {
+  const s = String(text ?? '');
+  const parts = [];
+  const re = /\[([^\]]+)\]\((\/[^)\s]+)\)/g;
+  let last = 0;
+  let m;
+  while ((m = re.exec(s))) {
+    if (m.index > last) parts.push(s.slice(last, m.index));
+    parts.push({ href: m[2], text: m[1] });
+    last = m.index + m[0].length;
+  }
+  if (last < s.length) parts.push(s.slice(last));
+  if (!parts.length) return s;
+  return parts.map((p, i) => (
+    typeof p === 'string'
+      ? <span key={i}>{p}</span>
+      : <Link key={i} to={enc(p.href)}>{p.text}</Link>
+  ));
+}
+
 export function ServicesIndex({ page }) {
   const { data: services = [] } = useApi('/pages?type=service');
   const { data: brands = [] } = useApi('/pages?type=brand');
@@ -18,7 +39,7 @@ export function ServicesIndex({ page }) {
     <>
       <PageHero h1={page.h1} subtitle={page.subtitle} page={page} />
       <div className="container">
-        <p className="lead-p narrow">{c.intro?.[0]}</p>
+        {c.intro?.map((p, i) => <p key={i} className="lead-p narrow"><RichInline text={p} /></p>)}
         <div className="grid grid--3 mt">
           {(services || []).map((s) => (
             <Link className="tile" key={s.path} to={enc(s.path)}>
@@ -28,9 +49,25 @@ export function ServicesIndex({ page }) {
           ))}
         </div>
 
-        <h2 className="mt">Also included</h2>
-        <ul className="checks cols">{c.highlights?.map((h) => <li key={h}>{h}</li>)}</ul>
-        <ul className="chips chips--left">{c.perks?.map((h) => <li key={h}>{h}</li>)}</ul>
+        {(c.sections || []).map((s, i) => (
+          <section key={i} className="mt">
+            {s.heading ? <h2>{s.heading}</h2> : null}
+            {s.paragraphs?.map((p, j) => <p key={j} className="narrow"><RichInline text={p} /></p>)}
+            {s.bullets?.length ? (
+              <ul className="checks cols">
+                {s.bullets.map((b) => <li key={typeof b === 'string' ? b : b.title}><RichInline text={typeof b === 'string' ? b : `${b.title}: ${b.text}`} /></li>)}
+              </ul>
+            ) : null}
+          </section>
+        ))}
+
+        {c.highlights?.length ? (
+          <>
+            <h2 className="mt">Also included</h2>
+            <ul className="checks cols">{c.highlights.map((h) => <li key={h}>{h}</li>)}</ul>
+          </>
+        ) : null}
+        {c.perks?.length ? <ul className="chips chips--left">{c.perks.map((h) => <li key={h}>{h}</li>)}</ul> : null}
 
         <h2 className="mt">Specializations</h2>
         <ul className="chips chips--left">{(brands || []).map((b) => <li key={b.path}><Link to={enc(b.path)}>{(b.keywords || '').split(',')[0].trim() || b.nav_label}</Link></li>)}</ul>

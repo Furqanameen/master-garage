@@ -4,6 +4,7 @@ import { escapeHtml, encodePath, stripDuplicateHero } from './lib/html.js';
 import { getPageByPath, getPost, listPagesByType, getNav, postPath, listPosts, listFaqs, listGallery, listJobs, getJob, jobPath } from './data.js';
 import { foldLookalikes, rewriteMediaUrl } from './lib/html.js';
 import { shouldNoindexPath, finalUrl } from './seoPlan.js';
+import { richTextToHtml } from './lib/richText.js';
 
 function publicUrl(p = '') {
   if (!p) return p;
@@ -330,11 +331,15 @@ function postLd(post) {
 
 /* ---------- <head> injection ---------- */
 
-function headHtml({ title, description, canonicalPath, image, type = 'website', noindex = false, jsonLd = [], omitCanonical = false }) {
+function headHtml({
+  title, description, canonicalPath, image, imageAlt, type = 'website',
+  noindex = false, jsonLd = [], omitCanonical = false,
+}) {
   const url = canonicalPath ? absPath(canonicalPath) : '';
   const img = abs(image || site.defaultOgImage);
   const imgType = /\.png(\?|$)/i.test(img) ? 'image/png' : 'image/jpeg';
-  const desc = description ? trunc(description, 155) : '';
+  const desc = description ? trunc(description, 160) : '';
+  const ogAlt = imageAlt || `${title || site.name} – Master Mechanics Garage DIP 2`;
   const lines = [
     `<title>${escapeHtml(trunc(title, 60))}</title>`,
     desc ? `<meta name="description" content="${escapeHtml(desc)}">` : '',
@@ -348,7 +353,7 @@ function headHtml({ title, description, canonicalPath, image, type = 'website', 
     url ? `<meta property="og:url" content="${escapeHtml(url)}">` : '',
     canonicalPath === '/' ? `<link rel="preload" as="image" href="${escapeHtml(img)}" fetchpriority="high">` : '',
     `<meta property="og:image" content="${escapeHtml(img)}">`,
-    `<meta property="og:image:alt" content="${escapeHtml(site.defaultOgImageAlt)}">`,
+    `<meta property="og:image:alt" content="${escapeHtml(ogAlt)}">`,
     `<meta property="og:image:width" content="${site.defaultOgImageWidth}">`,
     `<meta property="og:image:height" content="${site.defaultOgImageHeight}">`,
     `<meta property="og:image:type" content="${imgType}">`,
@@ -369,14 +374,20 @@ function headHtml({ title, description, canonicalPath, image, type = 'website', 
 
 const li = (items) => `<ul>${items.map((i) => `<li>${i}</li>`).join('')}</ul>`;
 
+function rich(s = '') {
+  return richTextToHtml(s, { escapeHtml, encodePath });
+}
+
 function sectionsHtml(content = {}) {
   const parts = [];
   const intro = Array.isArray(content.intro) ? content.intro : content.intro ? [content.intro] : [];
-  intro.forEach((p) => parts.push(`<p>${escapeHtml(p)}</p>`));
+  intro.forEach((p) => parts.push(`<p>${rich(p)}</p>`));
   for (const s of content.sections || []) {
     if (s.heading) parts.push(`<h2>${escapeHtml(s.heading)}</h2>`);
-    (s.paragraphs || []).forEach((p) => parts.push(`<p>${escapeHtml(p)}</p>`));
-    if (s.bullets?.length) parts.push(li(s.bullets.map((b) => escapeHtml(b.title ? `${b.title}: ${b.text}` : b))));
+    (s.paragraphs || []).forEach((p) => parts.push(`<p>${rich(p)}</p>`));
+    if (s.bullets?.length) {
+      parts.push(li(s.bullets.map((b) => (b.title ? `<strong>${escapeHtml(b.title)}</strong>: ${rich(b.text || '')}` : rich(b)))));
+    }
     const rel = s.related_links || (s.links || []).map((l) => (typeof l === 'object' ? l : { href: l, text: decodeURIComponent(l) }));
     if (rel.length) {
       parts.push(li(rel.map((l) => {
@@ -413,7 +424,7 @@ function relatedHtml(content = {}) {
 function faqHtml(faq = []) {
   if (!faq.length) return '';
   return `<h2>Frequently asked questions</h2>${faq
-    .map((f) => `<h3>${escapeHtml(f.q || f.question)}</h3><p>${escapeHtml(f.a || f.answer)}</p>`)
+    .map((f) => `<h3>${escapeHtml(f.q || f.question)}</h3><p>${rich(f.a || f.answer)}</p>`)
     .join('')}`;
 }
 
@@ -586,6 +597,7 @@ async function resolvePage(path) {
       description: page.meta_description,
       canonicalPath: page.path,
       image: page.hero_image || page.card_image,
+      imageAlt: page.og_image_alt || `${page.h1 || page.title} at Master Mechanics Garage DIP 2`,
       noindex,
       jsonLd: pageLd({ ...page, faq }),
     }),

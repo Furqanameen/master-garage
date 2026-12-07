@@ -95,11 +95,36 @@ export const PageHero = ({ h1, subtitle, image, kicker, compact = false, breadcr
   );
 };
 
+/** Render plain text with optional [label](/path/) markdown links. */
+function RichText({ text }) {
+  const s = String(text ?? '');
+  const parts = [];
+  const re = /\[([^\]]+)\]\((\/[^)\s]+)\)/g;
+  let last = 0;
+  let m;
+  while ((m = re.exec(s))) {
+    if (m.index > last) parts.push(s.slice(last, m.index));
+    parts.push({ href: m[2], text: m[1] });
+    last = m.index + m[0].length;
+  }
+  if (last < s.length) parts.push(s.slice(last));
+  if (!parts.length) return s;
+  return parts.map((p, i) => (
+    typeof p === 'string'
+      ? <span key={i}>{p}</span>
+      : <Link key={i} to={p.href}>{p.text}</Link>
+  ));
+}
+
 function Bullets({ items }) {
   return (
     <ul className="checks">
       {items.map((b, i) => (
-        <li key={i}>{typeof b === 'string' ? b : <><strong>{b.title}</strong> – {b.text}</>}</li>
+        <li key={i}>
+          {typeof b === 'string'
+            ? <RichText text={b} />
+            : <><strong>{b.title}</strong> – <RichText text={b.text} /></>}
+        </li>
       ))}
     </ul>
   );
@@ -150,7 +175,7 @@ export function Faq({ items = [], title = 'Frequently asked questions' }) {
       {items.map((f, i) => (
         <details key={i}>
           <summary>{f.q || f.question}</summary>
-          <p>{f.a || f.answer}</p>
+          <p><RichText text={f.a || f.answer} /></p>
         </details>
       ))}
     </section>
@@ -178,11 +203,11 @@ export function Article({ content = {}, bodyHtml, faq, h1 }) {
         <div className="prose" dangerouslySetInnerHTML={{ __html: html }} />
       ) : (
         <>
-          {intro.map((p, i) => <p key={i} className="lead-p">{p}</p>)}
+          {intro.map((p, i) => <p key={i} className="lead-p"><RichText text={p} /></p>)}
           {(content.sections || []).map((s, i) => (
             <section key={i}>
               {s.heading && <h2>{s.heading}</h2>}
-              {s.paragraphs?.map((p, j) => <p key={j}>{p}</p>)}
+              {s.paragraphs?.map((p, j) => <p key={j}><RichText text={p} /></p>)}
               {s.bullets && <Bullets items={s.bullets} />}
               {(s.related_links || s.links) && <RelatedLinks links={s.related_links || s.links} />}
             </section>
