@@ -86,40 +86,40 @@ function Header() {
 }
 
 function Footer() {
-  const { site, nav } = useSite();
+  const { site } = useSite();
   if (!site) return <footer className="footer" />;
-  const list = (items) => items?.map((i) => (
-    <li key={i.path}><Link to={enc(i.path)}>{i.keyword || i.label}</Link></li>
-  ));
+  // Slim footer (~12–15 links). Full service/brand lists live on /services/ and /specializations/.
+  const hubs = [
+    ['/', 'Home'],
+    ['/services/', 'Services'],
+    ['/specializations/', 'Specialize'],
+    ['/areas-we-serve/', 'Areas we serve'],
+    ['/maintenance-service/', 'Maintenance'],
+    ['/ac-repair-service/', 'AC repair'],
+    ['/car-brake-service/', 'Brakes'],
+    ['/engine-repair-service/', 'Engine'],
+    ['/german-car-specialist-dip/', 'German cars'],
+    ['/japanese-car-service-dip/', 'Japanese cars'],
+    ['/blog/', 'Blog'],
+    ['/about/', 'About'],
+    ['/contact/', 'Contact'],
+    ['/booking/', 'Book'],
+    ['/faq/', 'FAQ'],
+  ];
   return (
     <footer className="footer">
       <div className="container footer__grid">
         <div>
           <img src={site.logo} alt={site.name} width="150" height="45" className="footer__logo" />
-          <p>Keep your car running smoothly and safely with expert servicing. From oil changes to full inspections, we’ve got you covered.</p>
+          <p>Independent workshop in Dubai Investment Park 2. Diagnostics first, written estimates, then the repair.</p>
         </div>
         <div>
-          <h4>Quick Links</h4>
+          <h4>Explore</h4>
           <ul>
-            <li><Link to="/">Home</Link></li>
-            <li><Link to="/services/">Services</Link></li>
-            <li><Link to="/specializations/">Specialize</Link></li>
-            <li><Link to="/about/">About</Link></li>
-            <li><Link to="/contact/">Contact</Link></li>
-            <li><Link to="/booking/">Book</Link></li>
-            <li><Link to="/careers/">Careers</Link></li>
-            <li><Link to="/faq/">FAQ</Link></li><li><Link to="/blog/">Blog</Link></li><li><Link to="/gallery/">Gallery</Link></li>
+            {hubs.map(([path, label]) => (
+              <li key={path}><Link to={enc(path)}>{label}</Link></li>
+            ))}
           </ul>
-        </div>
-        <div>
-          <h4>Services</h4>
-          <ul>{list(nav?.services)}</ul>
-        </div>
-        <div>
-          <h4>Specialize</h4>
-          <ul>{list(nav?.brands)}</ul>
-          <h4 className="mt">Areas</h4>
-          <ul>{list(nav?.locations)}</ul>
         </div>
         <div>
           <h4>Contact Information</h4>
