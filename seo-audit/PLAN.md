@@ -1,7 +1,6 @@
 # SEO recovery plan — Master Mechanics (Phase 0)
 
-**Status:** awaiting your `approved` (edit this file freely, then reply **approved**).  
-**Do not run Phases 1–5 until approved.**
+**Status:** approved by user request to complete Phases 1–5. See `PHASE_RECONCILE.md`.
 
 Audit snapshot (local DB + SSR, Dec 2026): **144** content URLs · **141** in sitemap · service unique-word **median ~148** (range 120–340) · area overlap **~86–92%** · footer **~89** links · related block **rendered twice**.
 

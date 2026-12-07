@@ -12,6 +12,7 @@
     "media:download": "node scripts/download-media.js",
     "test:data": "node seed/check.js",
     "test:lead-email": "node scripts/test-lead-email.js",
+    "seo:guard": "node scripts/seo-guard.js",
     "preflight": "node scripts/preflight.js"
   },
   "dependencies": {
