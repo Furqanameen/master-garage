@@ -56,3 +56,13 @@
 2. Add more in-paragraph contextual anchors if you want strict “3 inbound contextual” enforcement (currently warned, not failed).
 3. Optional per-page OG images.
 4. Live GSC validation only after production deploy + seed.
+
+## Finalize pass (alignment fixes)
+
+| Issue | Fix |
+| --- | --- |
+| `stripOwnerMarkers` rewrote page `path` via `finalUrl`, collapsing redirect sources onto keepers and wiping expanded content | Identity keys skipped; pages deduped in `build.js` |
+| Legacy WP `body_html` overlaid expanded keepers (SSR/client preferred HTML over sections) | Seed clears `body_html` for all `expandedByPath` keys and skips WP copy |
+| Career job URLs were indexable | `shouldNoindexPath` applied in job `headHtml` |
+| Fat SSR site nav listed every service/brand | Slim hub list aligned with React footer |
+| Home SSR ignored expanded sections | Home fallback uses structured intro/sections/FAQ when present |

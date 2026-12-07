@@ -1,6 +1,6 @@
 import { Link } from './Link.jsx';
 import { useSite } from '../SiteContext.jsx';
-import ContactActions from './SocialLinks.jsx';
+import ContactActions, { PhoneIcon, LandlineIcon } from './SocialLinks.jsx';
 import { crumbsForPage } from '../breadcrumbs.js';
 
 /** Clickable NAP used in the footer, Contact page and About. */
@@ -16,7 +16,18 @@ export function ContactDetails({ hours = true, mapEmbed = false }) {
             {site.addressLine}
           </a>
         </li>
-        <li><a href={`tel:${site.landline}`}>{site.landlineDisplay}</a></li>
+        <li>
+          <a className="nap__line" href={`tel:${site.mobile}`}>
+            <PhoneIcon size={15} />
+            <span>Mobile: {site.mobileDisplay}</span>
+          </a>
+        </li>
+        <li>
+          <a className="nap__line" href={`tel:${site.landline}`}>
+            <LandlineIcon size={15} />
+            <span>Landline: {site.landlineDisplay}</span>
+          </a>
+        </li>
         <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
         {hours ? <li>{site.hours}</li> : null}
       </ul>

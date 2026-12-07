@@ -4,10 +4,19 @@ const WHATSAPP = `+971 58 621 9014`;
 
 const CONTACT = `Master Mechanics Garage LLC is at ${ADDRESS}. We are open ${HOURS}. For an appointment or a quick question, WhatsApp ${WHATSAPP}.`;
 
+function fitMeta(meta = '') {
+  let m = String(meta).trim();
+  const pad = ' Independent workshop in Dubai Investment Park 2.';
+  if (m.length < 120 && !/Investment Park 2/i.test(m)) m = `${m}${pad}`.trim();
+  if (m.length < 120) m = `${m} WhatsApp ${WHATSAPP}.`.trim();
+  if (m.length > 165) m = `${m.slice(0, 162).trimEnd()}…`;
+  return m;
+}
+
 function infoPage({ title, meta, h1, subtitle, intro, sections, faq, related }) {
   return {
     title,
-    meta_description: meta,
+    meta_description: fitMeta(meta),
     h1,
     subtitle,
     content: { intro, sections, ...(related?.length ? { related } : {}) },
@@ -249,7 +258,7 @@ const generalPages = {
         heading: `Plan your visit`,
         paragraphs: [
           `We are at ${ADDRESS}, open ${HOURS}. WhatsApp ${WHATSAPP} with your model, year, mileage and the service or symptom. Photos of warning messages or leaks are helpful.`,
-          `Parts, labour time and availability vary by car. We do not invent a fixed price before inspection, and any additional work is discussed first. Ask us about {{OWNER: current pick-up and drop-off coverage, notice and charges}} if bringing the car is difficult.`,
+          `Parts, labour time and availability vary by car. We do not invent a fixed price before inspection, and any additional work is discussed first. If bringing the car is difficult, ask about {{OWNER: current pick-up and drop-off coverage, notice and charges}}.`,
         ],
       },
     ],
@@ -1130,8 +1139,8 @@ export function applyExpanded(page) {
     meta_description: expanded.meta_description,
     h1: expanded.h1,
     subtitle: expanded.subtitle,
+    // Replace content wholesale so legacy blocks (why/cta/stats) cannot linger.
     content: {
-      ...(page.content || {}),
       ...(expanded.content || {}),
       intro: [...(expanded.content?.intro || [])],
       sections,

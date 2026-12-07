@@ -338,7 +338,7 @@ pages.push({
   content: {
     intro: ['Master Mechanics Garage LLC – spare parts & lubricants, or book the workshop.'],
     sections: [
-      { heading: 'Choose a destination', links: ['/services/', '/workshop/'] },
+      { heading: 'Choose a destination', links: ['/services/', '/about/'] },
     ],
   },
 });

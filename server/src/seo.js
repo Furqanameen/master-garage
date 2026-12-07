@@ -392,8 +392,8 @@ function sectionsHtml(content = {}) {
 function napFallbackHtml() {
   return `<h2>Contact information</h2><ul>
     <li><a href="${escapeHtml(site.mapUrl)}" rel="noopener noreferrer" target="_blank">${escapeHtml(site.addressLine)}</a></li>
-    <li><a href="tel:${escapeHtml(site.landline)}">${escapeHtml(site.landlineDisplay)}</a></li>
-    <li><a href="tel:${escapeHtml(site.mobile)}">${escapeHtml(site.mobileDisplay)}</a></li>
+    <li><a href="tel:${escapeHtml(site.mobile)}">Mobile: ${escapeHtml(site.mobileDisplay)}</a></li>
+    <li><a href="tel:${escapeHtml(site.landline)}">Landline: ${escapeHtml(site.landlineDisplay)}</a></li>
     <li><a href="https://wa.me/${escapeHtml(site.whatsapp)}" rel="noopener noreferrer" target="_blank">WhatsApp ${escapeHtml(site.mobileDisplay)}</a></li>
     <li><a href="mailto:${escapeHtml(site.email)}">${escapeHtml(site.email)}</a></li>
     <li>${escapeHtml(site.hours)}</li>
@@ -418,12 +418,23 @@ function faqHtml(faq = []) {
 }
 
 async function navLinksHtml() {
-  const nav = await getNav();
-  const a = (x) => `<a href="${escapeHtml(encodePath(x.path))}">${escapeHtml(x.keyword || x.label)}</a>`;
+  // Keep SSR crawl nav aligned with the slim React footer (hubs only).
   return `<nav aria-label="Site">${li([
-    '<a href="/">Home</a>', '<a href="/services/">Services</a>', '<a href="/specializations/">Specialize</a>',
-    '<a href="/about/">About</a>', '<a href="/contact/">Contact</a>', '<a href="/booking/">Book</a>', '<a href="/careers/">Careers</a>', '<a href="/faq/">FAQ</a>', '<a href="/gallery/">Gallery</a>', '<a href="/blog/">Blog</a>',
-    ...nav.services.map(a), ...nav.brands.map(a), ...nav.locations.map(a),
+    '<a href="/">Home</a>',
+    '<a href="/services/">Services</a>',
+    '<a href="/specializations/">Specialize</a>',
+    '<a href="/areas-we-serve/">Areas we serve</a>',
+    '<a href="/maintenance-service/">Maintenance</a>',
+    '<a href="/ac-repair-service/">AC repair</a>',
+    '<a href="/car-brake-service/">Brakes</a>',
+    '<a href="/engine-repair-service/">Engine</a>',
+    '<a href="/german-car-specialist-dip/">German cars</a>',
+    '<a href="/japanese-car-service-dip/">Japanese cars</a>',
+    '<a href="/blog/">Blog</a>',
+    '<a href="/about/">About</a>',
+    '<a href="/contact/">Contact</a>',
+    '<a href="/booking/">Book</a>',
+    '<a href="/faq/">FAQ</a>',
   ])}</nav>`;
 }
 
@@ -431,8 +442,14 @@ async function pageFallback(page) {
   const c = page.content || {};
   let body = '';
   if (page.type === 'home') {
-    body += `<p>${escapeHtml(c.hero?.sub || '')}</p>`;
-    body += (c.services || []).map((s) => `<h2>${escapeHtml(s.title)}</h2><p>${escapeHtml(s.text)}</p>`).join('');
+    if (c.intro?.length || c.sections?.length) {
+      body += sectionsHtml(c);
+      body += relatedHtml(c);
+      body += faqHtml(page.faq);
+    } else {
+      body += `<p>${escapeHtml(c.hero?.sub || '')}</p>`;
+      body += (c.services || []).map((s) => `<h2>${escapeHtml(s.title)}</h2><p>${escapeHtml(s.text)}</p>`).join('');
+    }
   } else if (page.type === 'services_index') {
     const all = await listPagesByType('service');
     body += li(all.map((s) => {
@@ -517,6 +534,7 @@ export async function resolveRoute(path) {
           description: trunc(job.meta_description || job.excerpt || stripTags(job.body_html || ''), 145),
           canonicalPath: canonical,
           type: 'article',
+          noindex: shouldNoindexPath(canonical),
           jsonLd: [jobLd(job)],
         }),
         fallback: `<main>${breadcrumbHtml([

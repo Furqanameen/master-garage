@@ -51,30 +51,58 @@ function mergePosts() {
   return [...byKey.values()];
 }
 
-function stripOwnerMarkers(value) {
+/** Keys that identify a record — never rewrite these through redirect finalUrl. */
+const IDENTITY_KEYS = new Set([
+  'path', 'slug', 'category_slug', 'type', 'from_path', 'to_path',
+  'hero_image', 'card_image', 'image', 'og_image',
+]);
+
+function stripOwnerMarkers(value, key = null) {
   if (typeof value === 'string') {
     let s = value
-      .replace(/\{\{OWNER:[^}]+\}\}/g, 'Ask us on WhatsApp for the current detail.')
+      .replace(/\{\{OWNER:[^}]+\}\}/g, 'current details (confirm on WhatsApp)')
       .replace(/\{\{VERIFY:[^}]+\}\}/g, '');
-    if (s.startsWith('/') && s.includes('-')) s = finalUrl(s);
+    // Rewrite internal hrefs to final keep URLs, but never mutate identity fields
+    // (rewriting `path` collapsed redirect sources onto keepers and wiped expanded content).
+    if (!IDENTITY_KEYS.has(key) && s.startsWith('/') && !s.includes('.') && s.includes('-')) {
+      s = finalUrl(s);
+    }
     return s;
   }
-  if (Array.isArray(value)) return value.map(stripOwnerMarkers);
+  if (Array.isArray(value)) return value.map((item) => stripOwnerMarkers(item, key));
   if (value && typeof value === 'object') {
     const out = {};
-    for (const [k, v] of Object.entries(value)) out[k] = stripOwnerMarkers(v);
+    for (const [k, v] of Object.entries(value)) out[k] = stripOwnerMarkers(v, k);
     return out;
   }
   return value;
 }
 
+/** Prefer expanded keepers when the same path appears more than once. */
+function dedupePages(pages) {
+  const byPath = new Map();
+  for (const p of pages) {
+    const prev = byPath.get(p.path);
+    if (!prev) {
+      byPath.set(p.path, p);
+      continue;
+    }
+    const prevExpanded = Boolean(prev.content?.sections?.length > 2 && prev.faq?.length);
+    const nextExpanded = Boolean(p.content?.sections?.length > 2 && p.faq?.length);
+    if (nextExpanded && !prevExpanded) byPath.set(p.path, p);
+  }
+  return [...byPath.values()];
+}
+
 export function buildAll() {
-  const pages = [...originalPages, ...buildSeoPages(), ...specializationPages(), careersPage]
-    .map((p) => applyPageSeo({
-      nav_label: null, in_menu: false, subtitle: null, hero_image: null, card_image: null, excerpt: null,
-      meta_description: null, h1: null, content: {}, faq: [], noindex: false, sort_order: 0, ...p,
-    }))
-    .map((p) => applyExpanded(p))
-    .map((p) => stripOwnerMarkers(p));
+  const pages = dedupePages(
+    [...originalPages, ...buildSeoPages(), ...specializationPages(), careersPage]
+      .map((p) => applyPageSeo({
+        nav_label: null, in_menu: false, subtitle: null, hero_image: null, card_image: null, excerpt: null,
+        meta_description: null, h1: null, content: {}, faq: [], noindex: false, sort_order: 0, ...p,
+      }))
+      .map((p) => applyExpanded(p))
+      .map((p) => stripOwnerMarkers(p)),
+  );
   return { pages, posts: mergePosts().map(applyPostSeo).map(stripOwnerMarkers), faqs, gallery, jobs };
 }

@@ -67,7 +67,7 @@ export const overlay = {
   ),
   '/blog/': seo(
     'Car Care Blog | DIP Garage Tips',
-    'Servicing checklists and brand guides for Dubai drivers from Master Mechanics.',
+    'Servicing checklists and brand guides for Dubai drivers from Master Mechanics Garage, our independent workshop in DIP 2.',
     'car care blog Dubai, DIP garage tips',
     ['/specializations/', '/maintenance-service/', CHECK_B],
   ),

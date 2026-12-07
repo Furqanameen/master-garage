@@ -71,9 +71,22 @@ try {
     );
   }
 
-  // Page/post HTML copied into seed/data/wp-dump.json (home/contact/about/booking skip this).
+  // Page/post HTML copied into seed/data/wp-dump.json.
+  // Expanded keepers must keep structured content — never overlay legacy WP body_html.
   let wpPages = 0, wpPosts = 0;
-  const skipWpBody = new Set(['/', '/workshop/', '/appointment/', '/booking/', '/spare-parts/', '/services/', '/blog/', '/faq/', '/gallery/', '/contact/', '/about/']);
+  const { expandedByPath } = await import('./data/expandedKeepPages.js');
+  const expandedPaths = Object.keys(expandedByPath);
+  if (expandedPaths.length) {
+    await client.query(
+      `UPDATE pages SET body_html = NULL, updated_at = now() WHERE path = ANY($1::text[])`,
+      [expandedPaths],
+    );
+  }
+  const skipWpBody = new Set([
+    '/', '/workshop/', '/appointment/', '/booking/', '/spare-parts/', '/services/',
+    '/blog/', '/faq/', '/gallery/', '/contact/', '/about/',
+    ...expandedPaths,
+  ]);
   for (const p of dump.pages || []) {
     if (!p.body_html || skipWpBody.has(p.path)) continue;
     const body = localiseMedia(p.body_html);

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Link, NavLink, inShell } from './Link.jsx';
 import { useSite } from '../SiteContext.jsx';
-import ContactActions, { PhoneIcon, WhatsAppIcon } from './SocialLinks.jsx';
+import ContactActions, { PhoneIcon, LandlineIcon, WhatsAppIcon } from './SocialLinks.jsx';
 
 const enc = (p) => encodeURI(p);
 
@@ -126,7 +126,18 @@ function Footer() {
           <ContactActions site={site} className="contact-actions--stack" />
           <ul className="contact nap__list">
             <li><a href={site.mapUrl} target="_blank" rel="noopener noreferrer">{site.addressLine}</a></li>
-            <li><a href={`tel:${site.landline}`}>{site.landlineDisplay}</a></li>
+            <li>
+              <a className="nap__line" href={`tel:${site.mobile}`}>
+                <PhoneIcon size={15} />
+                <span>Mobile: {site.mobileDisplay}</span>
+              </a>
+            </li>
+            <li>
+              <a className="nap__line" href={`tel:${site.landline}`}>
+                <LandlineIcon size={15} />
+                <span>Landline: {site.landlineDisplay}</span>
+              </a>
+            </li>
             <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
             <li>{site.hours}</li>
           </ul>
