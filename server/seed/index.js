@@ -170,23 +170,40 @@ try {
      ON CONFLICT (from_path) DO UPDATE SET to_path=EXCLUDED.to_path, status=EXCLUDED.status`,
     ['/spare-parts/', '/services/'],
   );
-  await client.query(
-    `UPDATE pages SET published = false, noindex = true, in_menu = false, nav_label = NULL, updated_at = now()
-      WHERE path = '/spare-parts/'`,
-  );
-  // Force indexable types after older Yoast-style seeds that left noindex=true.
-  await client.query(
-    `UPDATE pages SET noindex = false, published = true, updated_at = now()
-      WHERE type IN ('gallery', 'blog_category')`,
-  );
+  // Apply SEO recovery redirects + noindex utility pages (seoPlan.js).
+  const { ALL_REDIRECTS, NOINDEX_PATHS } = await import('../src/seoPlan.js');
+  for (const [from, to] of Object.entries(ALL_REDIRECTS)) {
+    await client.query(
+      `INSERT INTO redirects (from_path, to_path, status) VALUES ($1,$2,301)
+       ON CONFLICT (from_path) DO UPDATE SET to_path=EXCLUDED.to_path, status=EXCLUDED.status`,
+      [from, to],
+    );
+  }
+  // Unpublish pages that now 301 elsewhere (avoid sitemap/DB zombies).
+  const redirectSources = Object.keys(ALL_REDIRECTS);
+  if (redirectSources.length) {
+    await client.query(
+      `UPDATE pages SET published = false, noindex = true, in_menu = false, nav_label = NULL, updated_at = now()
+        WHERE path = ANY($1::text[])`,
+      [redirectSources],
+    );
+    await client.query(
+      `UPDATE posts SET published = false, updated_at = now()
+        WHERE ('/blog/' || category_slug || '/' || slug || '/') = ANY($1::text[])`,
+      [redirectSources],
+    );
+  }
   await client.query(
     `UPDATE pages SET noindex = true, updated_at = now()
-      WHERE path IN ('/thank-you/', '/car-service-centre-in-dubai-investment-park-dip-auto-workshop/')`,
+      WHERE path = ANY($1::text[]) OR type IN ('blog_category', 'booking', 'gallery', 'careers_index')`,
+    [[...NOINDEX_PATHS]],
   );
   await client.query(
-    `INSERT INTO redirects (from_path, to_path, status) VALUES ($1,$2,301)
-     ON CONFLICT (from_path) DO UPDATE SET to_path=EXCLUDED.to_path, status=EXCLUDED.status`,
-    ['/car-service-centre-in-dubai-investment-park-dip-auto-workshop/', '/car-service-dubai-investment-park/'],
+    `UPDATE pages SET noindex = false, updated_at = now()
+      WHERE published = true
+        AND type NOT IN ('blog_category', 'booking', 'gallery', 'careers_index', 'spare_parts')
+        AND path <> ALL($1::text[])`,
+    [[...NOINDEX_PATHS]],
   );
 
   await client.query('COMMIT');

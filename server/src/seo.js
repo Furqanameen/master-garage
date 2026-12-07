@@ -3,6 +3,7 @@ import { site } from './site.js';
 import { escapeHtml, encodePath, stripDuplicateHero } from './lib/html.js';
 import { getPageByPath, getPost, listPagesByType, getNav, postPath, listPosts, listFaqs, listGallery, listJobs, getJob, jobPath } from './data.js';
 import { foldLookalikes, rewriteMediaUrl } from './lib/html.js';
+import { shouldNoindexPath, finalUrl } from './seoPlan.js';
 
 function publicUrl(p = '') {
   if (!p) return p;
@@ -356,10 +357,6 @@ function headHtml({ title, description, canonicalPath, image, type = 'website', 
     `<meta name="twitter:image" content="${escapeHtml(img)}">`,
     desc ? `<meta name="twitter:description" content="${escapeHtml(desc)}">` : '',
     `<link rel="icon" href="${escapeHtml(site.favicon)}">`,
-    `<meta name="geo.region" content="AE-DU">`,
-    `<meta name="geo.placename" content="${escapeHtml(site.addressLocality)}">`,
-    `<meta name="geo.position" content="${config.geoLat};${config.geoLng}">`,
-    `<meta name="ICBM" content="${config.geoLat}, ${config.geoLng}">`,
   ];
   for (const ld of [businessLd(), ...jsonLd].filter(Boolean)) {
     // escape "<" so a stray "</script>" in content can never break out of the tag
@@ -562,6 +559,7 @@ async function resolvePage(path) {
   if (page.type === 'faq') {
     faq = (await listFaqs()).map((f) => ({ q: f.question, a: f.answer }));
   }
+  const noindex = !!(page.noindex || shouldNoindexPath(page.path));
   return {
     status: 200,
     canonicalPath: page.path,
@@ -570,7 +568,7 @@ async function resolvePage(path) {
       description: page.meta_description,
       canonicalPath: page.path,
       image: page.hero_image || page.card_image,
-      noindex: page.noindex,
+      noindex,
       jsonLd: pageLd({ ...page, faq }),
     }),
     fallback: await pageFallback(page),
@@ -597,21 +595,10 @@ function notFound(path = '/404/') {
 export async function buildSitemap() {
   const { sitemapEntries } = await import('./data.js');
   const entries = await sitemapEntries();
-  const prio = {
-    home: '1.0', service: '0.9', services_index: '0.9', specializations_index: '0.9', spare_parts: '0.85',
-    careers_index: '0.7', brand: '0.85', specialization: '0.8', location: '0.7', post: '0.6', job: '0.6',
-    contact: '0.8', booking: '0.85', gallery: '0.5', blog_index: '0.7', blog_category: '0.55',
-  };
-  const freq = { home: 'weekly', post: 'monthly', blog_index: 'weekly', blog_category: 'weekly', gallery: 'monthly' };
-  const urls = entries.map((e) => {
-    const priority = e.path === '/contact/' ? '0.8' : (prio[e.type] || '0.7');
-    return `  <url>
+  const urls = entries.map((e) => `  <url>
     <loc>${escapeHtml(absPath(e.path))}</loc>
-    <lastmod>${new Date(e.lastmod).toISOString()}</lastmod>
-    <changefreq>${freq[e.type] || 'monthly'}</changefreq>
-    <priority>${priority}</priority>
-  </url>`;
-  });
+    <lastmod>${new Date(e.lastmod).toISOString().slice(0, 10)}</lastmod>
+  </url>`);
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`;
 }
 
@@ -634,12 +621,9 @@ Allow: /
 Disallow: /api/
 Disallow: /admin
 Disallow: /admin/
-Disallow: /thank-you/
 
-# Public HTML pages (services, brands, locations, blog, gallery) are indexable.
-# Thank-you and admin stay out of the index on purpose.
-# Only one sitemap is active. Old WordPress sitemap names redirect here.
+# CSS/JS/images are allowed. Utility pages use meta noindex (not robots Disallow).
+# Single canonical sitemap only.
 
 Sitemap: ${config.siteUrl}/sitemap.xml
-Sitemap: ${config.siteUrl}/sitemap_index.xml
 `;

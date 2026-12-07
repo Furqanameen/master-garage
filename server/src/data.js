@@ -1,36 +1,9 @@
 import { query } from './db.js';
 import { foldLookalikes } from './lib/html.js';
 import { enrichLocationPage } from './locationCopy.js';
-
-const HARD_REDIRECTS = {
-  '/spare-parts/': {
-    to_path: '/services/',
-    status: 301,
-  },
-  '/feed/': { to_path: '/blog/', status: 301 },
-  '/comments/feed/': { to_path: '/blog/', status: 301 },
-  '/car-service-centre-in-dubai-investment-park-dip-auto-workshop/': {
-    to_path: '/car-service-dubai-investment-park/',
-    status: 301,
-  },
-  // Legacy WordPress typo: Cyrillic "а" (U+0430) in auto-service → latin slug
-  '/blog/category/аuto-service/': {
-    to_path: '/blog/category/auto-service/',
-    status: 301,
-  },
-  '/blog/аuto-service/mercedes-car-servicing-in-dubai/': {
-    to_path: '/blog/auto-service/mercedes-car-servicing-in-dubai/',
-    status: 301,
-  },
-  '/blog/аuto-service/audi-car-servicing-in-dubai/': {
-    to_path: '/blog/auto-service/audi-car-servicing-in-dubai/',
-    status: 301,
-  },
-  '/blog/аuto-service/bmw-car-servicing-in-dubai-keep-your-bmw-in-top-condition/': {
-    to_path: '/blog/auto-service/bmw-car-servicing-in-dubai-keep-your-bmw-in-top-condition/',
-    status: 301,
-  },
-};
+import {
+  ALL_REDIRECTS, redirectFor, shouldNoindexPath, hasUnresolvedOwnerMarkers,
+} from './seoPlan.js';
 
 const PAGE_COLS = `id, path, type, nav_label, in_menu, title, meta_description, h1, subtitle,
   hero_image, card_image, excerpt, content, body_html, faq, noindex, sort_order, updated_at`;
@@ -65,11 +38,16 @@ export async function getNav() {
     logo: r.card_image || null,
     keyword: String(r.keywords || '').split(',')[0].trim() || r.nav_label || r.h1 || r.title,
   });
+  // Nav: only menu services + brand hubs (not every leaf that 301s)
+  const brandHubs = brand.filter((b) =>
+    /german-car-specialist|japanese-car-service|american-car-repair|chinese-car-service/.test(b.path));
+  const areasKeep = location.filter((l) =>
+    /dubai-investment-park|jebel-ali|green-community|dubai-south|arabian-ranches|areas-we-serve/.test(l.path));
   return {
     menuServices: service.filter((s) => s.in_menu).map(pick),
     services: service.map(pick),
-    brands: brand.map(pick),
-    locations: location.map(pick),
+    brands: (brandHubs.length ? brandHubs : brand).map(pick),
+    locations: (areasKeep.length ? areasKeep : location).map(pick),
   };
 }
 
@@ -77,6 +55,7 @@ const POST_COLS = `id, category_slug, category_name, slug, title, seo_title, met
   image, content, body_html, faq, published_at, updated_at`;
 
 export const postPath = (p) => `/blog/${p.category_slug}/${p.slug}/`;
+export const jobPath = (j) => `/careers/${j.slug}/`;
 
 export async function getPost(category, slug) {
   const { rows } = await query(
@@ -98,20 +77,18 @@ export async function listPosts(category) {
   }
   sql += ' ORDER BY published_at DESC, id DESC';
   const { rows } = await query(sql, params);
-  return rows.map((r) => ({ ...r, path: postPath(r) }));
+  return rows;
 }
 
 export async function listFaqs() {
-  const { rows } = await query('SELECT question, answer FROM faqs ORDER BY sort_order, id');
+  const { rows } = await query('SELECT question, answer, sort_order FROM faqs ORDER BY sort_order, id');
   return rows;
 }
 
 export async function listGallery() {
-  const { rows } = await query('SELECT image, alt FROM gallery_images ORDER BY sort_order, id');
+  const { rows } = await query('SELECT image, alt, sort_order FROM gallery_images ORDER BY sort_order, id');
   return rows;
 }
-
-export const jobPath = (j) => `/careers/${j.slug}/`;
 
 const JOB_COLS = `id, slug, title, seo_title, meta_description, excerpt, department, employment_type,
   location, body_html, published, sort_order, published_at, updated_at`;
@@ -131,15 +108,15 @@ export async function getJob(slug, { includeInactive = false } = {}) {
   return rows[0] ? { ...rows[0], path: jobPath(rows[0]) } : null;
 }
 
+function pageHasOwnerMarkers(page) {
+  const blob = `${page.body_html || ''} ${JSON.stringify(page.content || {})} ${JSON.stringify(page.faq || [])}`;
+  return hasUnresolvedOwnerMarkers(blob);
+}
+
 function withPageExtras(page) {
   if (!page) return page;
   let out = page.type === 'location' ? enrichLocationPage(page) : page;
-  // Thank-you and retired spare-parts sales page stay out of the index (spare-parts 301s to /services/).
-  if (
-    out.path === '/thank-you/'
-    || out.path === '/spare-parts/'
-    || out.path === '/car-service-centre-in-dubai-investment-park-dip-auto-workshop/'
-  ) {
+  if (shouldNoindexPath(out.path) || pageHasOwnerMarkers(out)) {
     out = { ...out, noindex: true };
   }
   return out;
@@ -147,23 +124,41 @@ function withPageExtras(page) {
 
 export async function sitemapEntries() {
   const [pages, posts, jobs] = await Promise.all([
-    query(`SELECT path, type, updated_at FROM pages
+    query(`SELECT path, type, updated_at, body_html, content, faq, noindex FROM pages
             WHERE published AND NOT noindex
               AND type <> 'spare_parts'
-              AND path NOT IN ('/thank-you/', '/spare-parts/', '/car-service-centre-in-dubai-investment-park-dip-auto-workshop/')
             ORDER BY sort_order, id`),
-    query(`SELECT category_slug, slug, COALESCE(published_at, updated_at) AS lastmod FROM posts WHERE published ORDER BY published_at DESC`),
-    query(`SELECT slug, updated_at FROM jobs WHERE published ORDER BY sort_order, id`),
+    query(`SELECT category_slug, slug, title, seo_title, meta_description, excerpt, body_html, content, faq,
+                  COALESCE(published_at, updated_at) AS lastmod, updated_at
+             FROM posts WHERE published ORDER BY published_at DESC`),
+    query(`SELECT slug, updated_at, body_html, excerpt, meta_description FROM jobs WHERE published ORDER BY sort_order, id`),
   ]);
-  return [
-    ...pages.rows.map((r) => ({ path: r.path, type: r.type, lastmod: r.updated_at })),
-    ...posts.rows.map((r) => ({ path: postPath(r), type: 'post', lastmod: r.lastmod })),
-    ...jobs.rows.map((r) => ({ path: jobPath(r), type: 'job', lastmod: r.updated_at })),
-  ];
+
+  const out = [];
+  for (const r of pages.rows) {
+    if (shouldNoindexPath(r.path)) continue;
+    if (ALL_REDIRECTS[r.path]) continue;
+    if (hasUnresolvedOwnerMarkers(`${r.body_html || ''} ${JSON.stringify(r.content || {})} ${JSON.stringify(r.faq || [])}`)) continue;
+    out.push({ path: r.path, type: r.type, lastmod: r.updated_at });
+  }
+  for (const r of posts.rows) {
+    const p = postPath(r);
+    if (shouldNoindexPath(p) || ALL_REDIRECTS[p]) continue;
+    if (p.startsWith('/blog/category/')) continue;
+    if (hasUnresolvedOwnerMarkers(`${r.body_html || ''} ${JSON.stringify(r.content || {})}`)) continue;
+    out.push({ path: p, type: 'post', lastmod: r.lastmod || r.updated_at });
+  }
+  for (const r of jobs.rows) {
+    const p = jobPath(r);
+    if (shouldNoindexPath(p) || ALL_REDIRECTS[p]) continue;
+    out.push({ path: p, type: 'job', lastmod: r.updated_at });
+  }
+  return out;
 }
 
 export async function findRedirect(path) {
-  if (HARD_REDIRECTS[path]) return HARD_REDIRECTS[path];
+  const planned = redirectFor(path);
+  if (planned) return planned;
   const { rows } = await query('SELECT to_path, status FROM redirects WHERE from_path = $1', [path]);
   return rows[0] || null;
 }
@@ -200,4 +195,3 @@ export async function deleteLead(id) {
   const { rowCount } = await query(`DELETE FROM leads WHERE id = $1`, [id]);
   return rowCount > 0;
 }
-

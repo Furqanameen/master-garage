@@ -1,11 +1,13 @@
 // Unique, short title/description/keywords per URL. Titles ≤60, descriptions ≤145.
 // One primary phrase per page — no stuffing. Related links must exist in seed.
 
+import { finalUrl } from '../../src/seoPlan.js';
+
 const AUTO = '/blog/auto-service';
 const BMW_B = `${AUTO}/bmw-car-servicing-in-dubai-keep-your-bmw-in-top-condition/`;
 const MERC_B = `${AUTO}/mercedes-car-servicing-in-dubai/`;
 const AUDI_B = `${AUTO}/audi-car-servicing-in-dubai/`;
-const WHEEL_B = '/blog/care-tips/why-regular-wheel-balancing-is-crucial-for-highway-driving/';
+const WHEEL_B = '/wheel-alignment-and-tire-balancing/';
 const CHECK_B = '/blog/care-tips/the-ultimate-vehicle-servicing-checklist-for-every-car-owner/';
 
 function seo(title, desc, kw, related = []) {
@@ -16,10 +18,16 @@ function seo(title, desc, kw, related = []) {
 
 export const overlay = {
   '/': seo(
-    'Car Service DIP | Master Mechanics',
-    'Independent car workshop in Dubai Investment Park. AC, brakes, engine and genuine parts.',
+    'Car Service & Repair in DIP | Master Mechanics',
+    'Independent workshop in Dubai Investment Park 2 for service, AC, brakes, electrics and diagnostics.',
     'car service DIP, auto workshop DIP',
     ['/specializations/', '/services/', '/ac-repair-service/', '/maintenance-service/'],
+  ),
+  '/areas-we-serve/': seo(
+    'Areas We Serve from DIP 2 | Master Mechanics',
+    'Car service from our DIP 2 workshop for Investment Park, Jebel Ali, Green Community and nearby areas.',
+    'car service areas Dubai, DIP garage',
+    ['/car-service-dubai-investment-park/', '/services/', '/booking/', '/contact/'],
   ),
   '/services/': seo(
     'Car Services DIP | Full Workshop',
@@ -880,9 +888,7 @@ const TOPIC_EXTRAS = [
   [/dent|paint|hail|detail|ceramic/, ['/car-denting-painting-service/', '/specializations/', '/blog/']],
   [/gearbox|clutch|transmission/, ['/car-gearbox-transmission-service/', '/german-car-specialist-dip/', '/repair-service/']],
   [/suspension|shock|steering/, ['/suspension-and-steering-repair/', WHEEL_B, '/american-car-repair-dip/']],
-  [/bmw/, [BMW_B, '/bmw-service-dubai/', '/german-car-specialist-dip/']],
-  [/mercedes/, [MERC_B, '/mercedes-service-dubai/', '/german-car-specialist-dip/']],
-  [/audi/, [AUDI_B, '/audi-service-dubai/', '/german-car-specialist-dip/']],
+  [/bmw|mercedes|audi|mini|german/, [BMW_B, '/german-car-specialist-dip/', '/ac-repair-service/']],
   [/mg|chery|jetour|jac|geely|byd|chinese/, ['/chinese-car-service-dip/', '/ac-repair-service/', '/services/']],
   [/toyota|nissan|lexus|honda|japanese/, ['/japanese-car-service-dip/', '/maintenance-service/', CHECK_B]],
   [/ford|chevrolet|gmc|american/, ['/american-car-repair-dip/', '/ac-repair-service/', '/services/']],
@@ -894,7 +900,7 @@ export function expandRelated(path = '', related = []) {
   const seen = new Set();
   const push = (href) => {
     if (!href || typeof href !== 'string') return;
-    const h = href.startsWith('/') ? href : `/${href}`;
+    const h = finalUrl(href.startsWith('/') ? href : `/${href}`);
     if (seen.has(h) || h === path) return;
     seen.add(h);
     out.push(h);
@@ -928,10 +934,9 @@ function mergeRelated(content = {}, related = [], path = '') {
   const expanded = expandRelated(path, related);
   if (!expanded.length) return { ...content, related: content.related || [], related_links: content.related_links || [] };
   const related_links = labeled(expanded);
-  const sections = [...(content.sections || [])];
-  const idx = sections.findIndex((s) => /related/i.test(s.heading || ''));
-  if (idx >= 0) sections[idx] = { ...sections[idx], heading: 'Related services & guides', links: expanded, related_links };
-  else sections.push({ heading: 'Related services & guides', links: expanded, related_links });
+  // Keep related only on related_links (RelatedStrip). Do not also inject a Related section
+  // into content.sections — that duplicated the block on every page.
+  const sections = [...(content.sections || [])].filter((s) => !/related/i.test(s.heading || ''));
   return { ...content, keywords: content.keywords, related: expanded, related_links, sections };
 }
 
