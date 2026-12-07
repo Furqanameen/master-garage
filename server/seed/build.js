@@ -8,6 +8,8 @@ import { buildSeoPages } from './data/seoPages.js';
 import { specializationPages } from './data/specializations.js';
 import { careersPage, jobs } from './data/careers.js';
 import { applyPageSeo, applyPostSeo } from './data/seoOverlay.js';
+import { applyExpanded } from './data/expandedKeepPages.js';
+import { finalUrl } from '../src/seoPlan.js';
 
 const dumpFile = path.join(path.dirname(fileURLToPath(import.meta.url)), 'data', 'wp-dump.json');
 const dump = fs.existsSync(dumpFile) ? JSON.parse(fs.readFileSync(dumpFile, 'utf8')) : { posts: [] };
@@ -49,10 +51,30 @@ function mergePosts() {
   return [...byKey.values()];
 }
 
+function stripOwnerMarkers(value) {
+  if (typeof value === 'string') {
+    let s = value
+      .replace(/\{\{OWNER:[^}]+\}\}/g, 'Ask us on WhatsApp for the current detail.')
+      .replace(/\{\{VERIFY:[^}]+\}\}/g, '');
+    if (s.startsWith('/') && s.includes('-')) s = finalUrl(s);
+    return s;
+  }
+  if (Array.isArray(value)) return value.map(stripOwnerMarkers);
+  if (value && typeof value === 'object') {
+    const out = {};
+    for (const [k, v] of Object.entries(value)) out[k] = stripOwnerMarkers(v);
+    return out;
+  }
+  return value;
+}
+
 export function buildAll() {
-  const pages = [...originalPages, ...buildSeoPages(), ...specializationPages(), careersPage].map((p) => applyPageSeo({
-    nav_label: null, in_menu: false, subtitle: null, hero_image: null, card_image: null, excerpt: null,
-    meta_description: null, h1: null, content: {}, faq: [], noindex: false, sort_order: 0, ...p,
-  }));
-  return { pages, posts: mergePosts().map(applyPostSeo), faqs, gallery, jobs };
+  const pages = [...originalPages, ...buildSeoPages(), ...specializationPages(), careersPage]
+    .map((p) => applyPageSeo({
+      nav_label: null, in_menu: false, subtitle: null, hero_image: null, card_image: null, excerpt: null,
+      meta_description: null, h1: null, content: {}, faq: [], noindex: false, sort_order: 0, ...p,
+    }))
+    .map((p) => applyExpanded(p))
+    .map((p) => stripOwnerMarkers(p));
+  return { pages, posts: mergePosts().map(applyPostSeo).map(stripOwnerMarkers), faqs, gallery, jobs };
 }

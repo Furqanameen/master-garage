@@ -208,7 +208,7 @@ pages.push({
 });
 
 pages.push({
-  path: '/gallery/', type: 'gallery', nav_label: 'Gallery', sort_order: 5, noindex: false,
+  path: '/gallery/', type: 'gallery', nav_label: 'Gallery', sort_order: 5, noindex: true,
   title: 'Gallery - Mastermechanics', meta_description: 'Photo gallery of our workshop and work at Master Mechanics Garage, Dubai Investment Park.',
   h1: 'Photo Gallery', content: {},
 });
@@ -250,6 +250,7 @@ pages.push({
 
 pages.push({
   path: '/booking/', type: 'booking', nav_label: 'Book', in_menu: true, sort_order: 8,
+  noindex: true,
   title: 'Book Car Service DIP | Appointment',
   meta_description: 'Book a car service appointment at Master Mechanics Garage in Dubai Investment Park. We confirm the time by phone or WhatsApp.',
   h1: 'Book an appointment',
@@ -260,7 +261,7 @@ pages.push({
 });
 
 pages.push({
-  path: '/thank-you/', type: 'static', nav_label: null, sort_order: 9,
+  path: '/thank-you/', type: 'static', nav_label: null, sort_order: 9, noindex: true,
   title: 'Thank you - Mastermechanics',
   meta_description: 'Thank you for contacting Master Mechanics Garage. Our team will connect with you very soon.',
   h1: 'Thank You!!',
@@ -268,6 +269,38 @@ pages.push({
   content: {
     intro: ['Our team will connect with you very soon.'],
   },
+});
+
+pages.push({
+  path: '/areas-we-serve/', type: 'location', nav_label: 'Areas', in_menu: false, sort_order: 4,
+  title: 'Areas We Serve | Car Service from DIP 2',
+  meta_description: 'Master Mechanics Garage in Dubai Investment Park 2 serves DIP, Jebel Ali, Green Community, Dubai South, Arabian Ranches and nearby areas.',
+  h1: 'Areas we serve from DIP 2',
+  subtitle: 'The workshop is in Dubai Investment Park 2. These are the communities we see most.',
+  content: {
+    intro: [
+      'We work from Warehouse No. 49, Building No. 3, Span Precast Compound, 71 Street, DIP 2 — Monday to Saturday, 9 AM to 7 PM.',
+      'Drivers come from DIP and nearby communities. Farther areas can drive in or ask about pick-up on WhatsApp {{OWNER: confirm pick-up areas and any fee}}.',
+    ],
+    sections: [
+      { heading: 'Dubai Investment Park', paragraphs: [
+        'If you live or work in DIP, this is a local workshop. Typical jobs are service, AC, brakes and batteries after summer heat.',
+        'See the dedicated page for DIP drivers: /car-service-dubai-investment-park/.',
+      ] },
+      { heading: 'Jebel Ali, Green Community, Dubai South, Arabian Ranches', paragraphs: [
+        'These areas sit close enough for a same-day drop-off when booked early. Each has its own page with drive notes.',
+      ] },
+      { heading: 'Other areas', paragraphs: [
+        'Marina, JVC, Al Barsha, Mudon, Sports City, Al Furjan, Remraam and Dubai Industrial City drivers also use the workshop. Details for those communities live on this hub so we do not publish thin clone pages.',
+        '{{OWNER: confirm which of these areas you still want named on this hub}}.',
+      ] },
+    ],
+    related: ['/car-service-dubai-investment-park/', '/car-service-jebel-ali/', '/services/', '/booking/'],
+  },
+  faq: [
+    { q: 'Do you only work on cars from DIP?', a: 'No. The workshop is in DIP 2, but we take cars from across Dubai when you can drop off or we confirm collection.' },
+    { q: 'Is pick-up free?', a: '{{OWNER: pick-up fee policy}}' },
+  ],
 });
 
 pages.push({

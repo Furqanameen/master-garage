@@ -3,6 +3,7 @@ export const careersPage = {
   type: 'careers_index',
   nav_label: 'Careers',
   in_menu: false,
+  noindex: true,
   title: 'Careers DIP Garage | Master Mechanics',
   h1: 'Careers at Master Mechanics DIP',
   subtitle: 'Join the workshop team in Dubai Investment Park 2.',
