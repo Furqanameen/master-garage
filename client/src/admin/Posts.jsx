@@ -125,7 +125,7 @@ export function PostForm() {
         <input value={form.image || ''} onChange={set('image')} placeholder="/images/… or /uploads/…" />
         <input type="file" accept="image/*" onChange={(e) => uploadCover(e).catch((err) => setError(err.message))} />
       </label>
-      <label>Body
+      <label>Body (Visual or Source)
         <Editor key={id || 'new'} value={form.body_html} onChange={(html) => setForm((f) => ({ ...f, body_html: html }))} />
       </label>
       <div className="adm-checks">

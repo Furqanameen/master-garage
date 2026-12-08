@@ -26,9 +26,9 @@ export function SpecList() {
         <h1>Specializations</h1>
         <Link className="adm-btn" to="/admin/specializations/new">New specialist make</Link>
       </div>
-      <p className="adm-lead">One page per car make. Logo shows in the Specialize menu. Keep the SEO title under 60 characters and the meta description under 145.</p>
+      <p className="adm-lead">Edit group hubs and individual makes with the rich-text editor (Visual or Source). Keep the SEO title under 60 characters and the meta description under 145.</p>
       <table className="adm-table">
-        <thead><tr><th>Make</th><th>URL</th><th>Published</th><th /></tr></thead>
+        <thead><tr><th>Name</th><th>Type</th><th>URL</th><th>Published</th><th /></tr></thead>
         <tbody>
           {rows.map((r) => (
             <tr key={r.id}>
@@ -38,12 +38,15 @@ export function SpecList() {
                   {r.nav_label || r.h1}
                 </Link>
               </td>
+              <td>{r.type === 'specialization' ? 'Hub' : 'Make'}</td>
               <td><code>{r.path}</code></td>
               <td>{r.published ? 'Yes' : 'Draft'}</td>
               <td className="adm-row-actions">
                 <Link to={`/admin/specializations/${r.id}`}>View</Link>
                 <Link to={`/admin/specializations/${r.id}/edit`}>Edit</Link>
-                <button type="button" className="adm-link danger" onClick={() => remove(r)}>Delete</button>
+                {r.type === 'brand' ? (
+                  <button type="button" className="adm-link danger" onClick={() => remove(r)}>Delete</button>
+                ) : null}
               </td>
             </tr>
           ))}
@@ -133,7 +136,7 @@ export function SpecForm() {
         <input value={form.card_image || ''} onChange={set('card_image')} placeholder="/uploads/…" />
         <input type="file" accept="image/*" onChange={(e) => uploadCard(e).catch((err) => setError(err.message))} />
       </label>
-      <label>Body
+      <label>Body (Visual or Source)
         <Editor key={id || 'new'} value={form.body_html} onChange={(html) => setForm((f) => ({ ...f, body_html: html }))} />
       </label>
       <div className="adm-checks">

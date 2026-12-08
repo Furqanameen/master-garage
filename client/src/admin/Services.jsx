@@ -118,7 +118,7 @@ export function ServiceForm() {
         <input value={form.card_image || ''} onChange={set('card_image')} placeholder="/uploads/…" />
         <input type="file" accept="image/*" onChange={(e) => uploadCard(e).catch((err) => setError(err.message))} />
       </label>
-      <label>Body
+      <label>Body (Visual or Source)
         <Editor key={id || 'new'} value={form.body_html} onChange={(html) => setForm((f) => ({ ...f, body_html: html }))} />
       </label>
       <div className="adm-checks">

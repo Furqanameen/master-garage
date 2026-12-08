@@ -195,9 +195,18 @@ admin.put('/services/:id', wrap(async (req, res) => {
   if (!id) return res.status(400).json({ error: 'Invalid id.' });
   const f = serviceFields(req.body || {});
   try {
+    // Rich-text body is the page source — keep related/keywords, drop seeded intro/sections.
     const { rows } = await query(
       `UPDATE pages SET path=$2, nav_label=$3, in_menu=$4, title=$5, meta_description=$6, h1=$7, subtitle=$8,
-              card_image=$9, body_html=$10, published=$11, sort_order=$12, updated_at=now()
+              card_image=$9, body_html=$10, published=$11, sort_order=$12, updated_at=now(),
+              content = CASE
+                WHEN $10::text IS NULL OR btrim($10::text) = '' THEN content
+                ELSE jsonb_strip_nulls(jsonb_build_object(
+                  'related', COALESCE(content->'related', '[]'::jsonb),
+                  'related_links', content->'related_links',
+                  'keywords', content->'keywords'
+                ))
+              END
         WHERE id=$1 AND type='service'
         RETURNING id, path, type, nav_label, in_menu, title, meta_description, h1, subtitle, card_image, content, body_html, published, sort_order, updated_at`,
       [id, f.path, f.nav_label, f.in_menu, f.title, f.meta_description, f.h1, f.subtitle, f.card_image, f.body_html, f.published, f.sort_order],
@@ -254,16 +263,25 @@ function specContent(existing, f) {
   const content = { ...(existing || {}) };
   content.keywords = f.keywords;
   content.related = f.related;
+  // When rich-text body is saved, it becomes the page source (Visual/Source editor).
+  if (f.body_html) {
+    delete content.intro;
+    content.sections = f.related.length ? [{ heading: 'Related', links: f.related }] : [];
+    return content;
+  }
   const sections = [...(content.sections || [])].filter((s) => !/related/i.test(s.heading || ''));
   if (f.related.length) sections.push({ heading: 'Related', links: f.related });
   content.sections = sections;
   return content;
 }
 
+const SPEC_TYPES = `('brand','specialization')`;
+
 admin.get('/specializations', wrap(async (_req, res) => {
   const { rows } = await query(
-    `SELECT id, path, nav_label, title, h1, subtitle, card_image, published, sort_order, updated_at
-       FROM pages WHERE type = 'brand' ORDER BY sort_order, id`,
+    `SELECT id, path, type, nav_label, title, h1, subtitle, card_image, published, sort_order, updated_at
+       FROM pages WHERE type IN ${SPEC_TYPES}
+       ORDER BY CASE type WHEN 'specialization' THEN 0 ELSE 1 END, sort_order, id`,
   );
   res.json(rows);
 }));
@@ -273,7 +291,7 @@ admin.get('/specializations/:id', wrap(async (req, res) => {
   if (!id) return res.status(400).json({ error: 'Invalid id.' });
   const { rows } = await query(
     `SELECT id, path, type, nav_label, title, meta_description, h1, subtitle, card_image, content, body_html, published, sort_order, updated_at
-       FROM pages WHERE id = $1 AND type = 'brand'`,
+       FROM pages WHERE id = $1 AND type IN ${SPEC_TYPES}`,
     [id],
   );
   if (!rows[0]) return res.status(404).json({ error: 'Specialization not found.' });
@@ -307,16 +325,17 @@ admin.put('/specializations/:id', wrap(async (req, res) => {
   const id = intId(req.params.id);
   if (!id) return res.status(400).json({ error: 'Invalid id.' });
   const f = specFields(req.body || {});
-  const cur = await query(`SELECT content FROM pages WHERE id=$1 AND type='brand'`, [id]);
+  const cur = await query(`SELECT type, content FROM pages WHERE id=$1 AND type IN ${SPEC_TYPES}`, [id]);
   if (!cur.rows[0]) return res.status(404).json({ error: 'Specialization not found.' });
+  const pageType = cur.rows[0].type;
   const content = specContent(cur.rows[0].content, f);
   try {
     const { rows } = await query(
       `UPDATE pages SET path=$2, nav_label=$3, title=$4, meta_description=$5, h1=$6, subtitle=$7,
               card_image=$8, body_html=$9, content=$10::jsonb, published=$11, sort_order=$12, updated_at=now()
-        WHERE id=$1 AND type='brand'
+        WHERE id=$1 AND type=$13
         RETURNING id, path, type, nav_label, title, meta_description, h1, subtitle, card_image, content, body_html, published, sort_order, updated_at`,
-      [id, f.path, f.nav_label, f.title, f.meta_description, f.h1, f.subtitle, f.card_image, f.body_html, JSON.stringify(content), f.published, f.sort_order],
+      [id, f.path, f.nav_label, f.title, f.meta_description, f.h1, f.subtitle, f.card_image, f.body_html, JSON.stringify(content), f.published, f.sort_order, pageType],
     );
     res.json(serviceBody(rows[0]));
   } catch (e) {
@@ -328,8 +347,9 @@ admin.put('/specializations/:id', wrap(async (req, res) => {
 admin.delete('/specializations/:id', wrap(async (req, res) => {
   const id = intId(req.params.id);
   if (!id) return res.status(400).json({ error: 'Invalid id.' });
+  // Hubs (type=specialization) stay — only delete individual make pages.
   const { rowCount } = await query(`DELETE FROM pages WHERE id = $1 AND type = 'brand'`, [id]);
-  if (!rowCount) return res.status(404).json({ error: 'Specialization not found.' });
+  if (!rowCount) return res.status(404).json({ error: 'Specialization not found (hubs cannot be deleted here).' });
   res.json({ ok: true });
 }));
 

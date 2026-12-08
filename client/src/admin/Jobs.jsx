@@ -112,7 +112,7 @@ export function JobForm() {
       <label>SEO title (≤60)<input value={form.seo_title || ''} onChange={set('seo_title')} maxLength={60} /></label>
       <label>Short listing text<textarea rows="2" value={form.excerpt || ''} onChange={set('excerpt')} /></label>
       <label>Meta description (≤145)<textarea rows="2" value={form.meta_description || ''} onChange={set('meta_description')} maxLength={145} /></label>
-      <label>Job description
+      <label>Job description (Visual or Source)
         <Editor key={id || 'new'} value={form.body_html || ''} onChange={(html) => setForm((f) => ({ ...f, body_html: html }))} />
       </label>
       <div className="adm-checks">
