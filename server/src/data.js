@@ -129,14 +129,13 @@ function withPageExtras(page) {
 
 export async function sitemapEntries() {
   const [pages, posts, jobs] = await Promise.all([
-    query(`SELECT path, type, updated_at, body_html, content, faq, noindex FROM pages
+    query(`SELECT path, type, body_html, content, faq, noindex FROM pages
             WHERE published AND NOT noindex
               AND type <> 'spare_parts'
             ORDER BY sort_order, id`),
-    query(`SELECT category_slug, slug, title, seo_title, meta_description, excerpt, body_html, content, faq,
-                  COALESCE(published_at, updated_at) AS lastmod, updated_at
+    query(`SELECT category_slug, slug, title, seo_title, meta_description, excerpt, body_html, content, faq
              FROM posts WHERE published ORDER BY published_at DESC`),
-    query(`SELECT slug, updated_at, body_html, excerpt, meta_description FROM jobs WHERE published ORDER BY sort_order, id`),
+    query(`SELECT slug, body_html, excerpt, meta_description FROM jobs WHERE published ORDER BY sort_order, id`),
   ]);
 
   const out = [];
@@ -144,19 +143,19 @@ export async function sitemapEntries() {
     if (shouldNoindexPath(r.path)) continue;
     if (ALL_REDIRECTS[r.path]) continue;
     if (hasUnresolvedOwnerMarkers(`${r.body_html || ''} ${JSON.stringify(r.content || {})} ${JSON.stringify(r.faq || [])}`)) continue;
-    out.push({ path: r.path, type: r.type, lastmod: r.updated_at });
+    out.push({ path: r.path, type: r.type });
   }
   for (const r of posts.rows) {
     const p = postPath(r);
     if (shouldNoindexPath(p) || ALL_REDIRECTS[p]) continue;
     if (p.startsWith('/blog/category/')) continue;
     if (hasUnresolvedOwnerMarkers(`${r.body_html || ''} ${JSON.stringify(r.content || {})}`)) continue;
-    out.push({ path: p, type: 'post', lastmod: r.lastmod || r.updated_at });
+    out.push({ path: p, type: 'post' });
   }
   for (const r of jobs.rows) {
     const p = jobPath(r);
     if (shouldNoindexPath(p) || ALL_REDIRECTS[p]) continue;
-    out.push({ path: p, type: 'job', lastmod: r.updated_at });
+    out.push({ path: p, type: 'job' });
   }
   return out;
 }

@@ -649,9 +649,10 @@ function notFound(path = '/404/') {
 export async function buildSitemap() {
   const { sitemapEntries } = await import('./data.js');
   const entries = await sitemapEntries();
+  // No <lastmod>: seed/admin bumps updated_at in bulk, so dates look like "today" for every URL
+  // and Google treats that signal as untrustworthy. Loc-only sitemap is safer.
   const urls = entries.map((e) => `  <url>
     <loc>${escapeHtml(absPath(e.path))}</loc>
-    <lastmod>${new Date(e.lastmod).toISOString().slice(0, 10)}</lastmod>
   </url>`);
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`;
 }
