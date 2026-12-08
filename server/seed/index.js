@@ -192,6 +192,17 @@ try {
       [from, to],
     );
   }
+  // Drop stale make→hub redirects so brand specialist pages stay reachable & published.
+  await client.query(
+    `DELETE FROM redirects
+      WHERE from_path LIKE '%-service-dubai/'
+        AND to_path IN (
+          '/german-car-specialist-dip/',
+          '/japanese-car-service-dip/',
+          '/american-car-repair-dip/',
+          '/chinese-car-service-dip/'
+        )`,
+  );
   // Unpublish pages that now 301 elsewhere (avoid sitemap/DB zombies).
   const redirectSources = Object.keys(ALL_REDIRECTS);
   if (redirectSources.length) {
@@ -206,6 +217,12 @@ try {
       [redirectSources],
     );
   }
+  // Make specialist pages are keepers — always publish them after redirect cleanup.
+  await client.query(
+    `UPDATE pages
+        SET published = true, noindex = false, in_menu = false, updated_at = now()
+      WHERE type = 'brand'`,
+  );
   await client.query(
     `UPDATE pages SET noindex = true, updated_at = now()
       WHERE path = ANY($1::text[]) OR type IN ('blog_category', 'booking', 'gallery', 'careers_index')`,

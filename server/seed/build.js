@@ -54,6 +54,8 @@ function mergePosts() {
 /** Keys that identify a record — never rewrite these through redirect finalUrl. */
 const IDENTITY_KEYS = new Set([
   'path', 'slug', 'category_slug', 'type', 'from_path', 'to_path',
+  // Specialize index groups keep make URLs for labels even when a make also redirects.
+  'paths',
   'hero_image', 'card_image', 'image', 'og_image',
 ]);
 

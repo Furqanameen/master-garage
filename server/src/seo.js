@@ -478,14 +478,24 @@ async function pageFallback(page) {
     }
     for (const g of groups) {
       if (g.heading) body += `<h2>${escapeHtml(g.heading)}</h2>`;
-      const paths = g.paths || [];
+      const paths = (g.paths || []).filter(
+        (p) => !/german-car-specialist|japanese-car-service|american-car-repair|chinese-car-service/.test(p),
+      );
       if (paths.length) {
         body += li(paths.map((href) => {
-          const dest = finalUrl(href);
-          const text = decodeURIComponent(String(href)).replace(/\/$/, '').split('/').pop().replace(/-/g, ' ');
-          return `<a href="${escapeHtml(encodePath(dest))}">${escapeHtml(text)}</a>`;
+          const text = decodeURIComponent(String(href)).replace(/\/$/, '').split('/').pop()
+            .replace(/-service-dubai|-repair-dubai/g, '')
+            .replace(/-/g, ' ');
+          return `<a href="${escapeHtml(encodePath(href))}">${escapeHtml(text)}</a>`;
         }));
       }
+      const hub = {
+        German: '/german-car-specialist-dip/',
+        Japanese: '/japanese-car-service-dip/',
+        American: '/american-car-repair-dip/',
+        Chinese: '/chinese-car-service-dip/',
+      }[g.heading];
+      if (hub) body += `<p><a href="${escapeHtml(encodePath(hub))}">View ${escapeHtml(g.heading)} specialist hub →</a></p>`;
     }
   } else if (page.type === 'blog_index' || page.type === 'blog_category') {
     if (page.type === 'blog_category') {

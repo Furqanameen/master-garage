@@ -40,7 +40,7 @@ export async function getNav() {
     keyword: String(r.keywords || '').split(',')[0].trim() || r.nav_label || r.h1 || r.title,
   });
   // Specialize nav: group hubs only (German / Japanese / American / Chinese).
-  // Individual make pages 301 into these hubs and are unpublished.
+  // Nav Specialize menu lists regional hubs; individual make pages stay on /specializations/.
   const hubRe = /german-car-specialist|japanese-car-service|american-car-repair|chinese-car-service/;
   const fromSpec = specialization.filter((b) => hubRe.test(b.path));
   const fromBrand = brand.filter((b) => hubRe.test(b.path));
