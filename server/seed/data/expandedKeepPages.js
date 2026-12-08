@@ -1333,7 +1333,7 @@ const OG_BY_PATH = {
   '/maintenance-service/': '/images/master-mechanics-garage-car-maintenance-dubai-dip.jpg', // scan tablet + open hood
   '/check-engine-light-diagnostics/': '/images/master-mechanics-garage-engine-sensor-repair-dubai.jpg', // engine bay / sensor diagnosis
   '/ecu-programming-service/': '/images/master-mechanics-garage-car-electrical-repair-in-dubai.webp', // laptop live data / module software
-  '/car-gearbox-transmission-service/': '/images/master-mechanics-garage-workshop-dubai-dip.jpg', // undercarriage / drivetrain access
+  '/car-gearbox-transmission-service/': '/images/master-mechanics-garage-workshop-dubai-dip-2.jpg', // vehicle on lift (drivetrain access)
   '/suspension-and-steering-repair/': '/images/master-mechanics-garage-workshop-dubai-dip-3.jpg', // undercarriage / wheel inspection
   '/oil-change-service/': '/images/master-mechanics-garage-car-service-workshop-dubai.jpg', // oil pour into filler
   '/car-battery-replacement/': '/images/master-mechanics-garage-affordable-car-engine-service-in-dubai-1.jpg', // hands near battery area
@@ -1345,7 +1345,7 @@ const OG_BY_PATH = {
   '/car-overheating-repair/': '/images/master-mechanics-garage-auto-repair-dubai.jpg', // open-hood cooling diagnosis
   '/water-pump-replacement/': '/images/master-mechanics-garage-affordable-car-engine-service-in-dubai-2.jpg', // wrench work on engine/cooling side
   '/thermostat-replacement/': '/images/master-mechanics-garage-affordable-car-engine-service-in-dubai.jpg', // under-hood cooling components
-  '/coolant-flush-service/': '/images/master-mechanics-garage-workshop-dubai-dip-2.jpg', // bay with fluid containers + lift access
+  '/coolant-flush-service/': '/images/master-mechanics-garage-car-engine-dubai.jpg', // engine-bay fluid / cooling area
   '/timing-belt-replacement/': '/images/master-mechanics-garage-fuel-injector-service-dubai-dip.jpg', // cylinder head / valve-train access
   '/clutch-repair-service/': '/images/master-mechanics-garage-workshop-dubai-dip-10.jpg', // underbody access with jack
   '/car-key-programming/': '/images/master-mechanics-garage-workshop-dubai-dip-7.jpg', // cabin tablet / immobiliser coding
