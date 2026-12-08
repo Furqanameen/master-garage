@@ -88,8 +88,21 @@ export function ServicesIndex({ page }) {
 }
 
 export function BrandPage({ page }) {
+  const { site } = useSite();
   const related = page.content?.related_links || page.content?.related;
   const c = page.content || {};
+  const imgLabel = page.nav_label || page.h1 || 'Brand';
+  const supportLabel = String(page.h1 || page.nav_label || 'your car')
+    .replace(/\s+in\s+DIP\s*2.*$/i, '')
+    .trim() || 'your car';
+  const wa = site?.whatsapp;
+  const waHref = wa ? `https://wa.me/${wa}` : null;
+  const trust = [
+    'Independent DIP 2 workshop',
+    'Written estimates',
+    'Genuine / OEM parts options',
+    'WhatsApp booking',
+  ];
   return (
     <>
       <PageHero
@@ -102,14 +115,37 @@ export function BrandPage({ page }) {
         {page.card_image && (
           <img
             src={page.card_image}
-            alt={`${page.nav_label || page.h1 || 'Brand'} service Dubai – Master Mechanics Garage`}
+            alt={`${imgLabel} service Dubai – Master Mechanics Garage`}
             className="tile__logo"
             width="160"
             height="88"
             style={{ margin: '0 0 16px' }}
           />
         )}
+        <ul className="chips chips--left brand-trust">
+          {trust.map((t) => <li key={t}>{t}</li>)}
+        </ul>
+        <div className="brand-cta">
+          <Link className="btn" to="/booking/">Book inspection</Link>
+          {waHref ? (
+            <a className="btn btn--wa" href={waHref} target="_blank" rel="noopener noreferrer">
+              WhatsApp {site.mobileDisplay || ''}
+            </a>
+          ) : null}
+        </div>
         <Article content={{ ...c, sections: (c.sections || []).filter((s) => !/related/i.test(s.heading || '')) }} faq={page.faq} h1={page.h1 || page.title} bodyHtml={page.body_html} />
+        <section className="brand-cta-block mt">
+          <h2>Need {supportLabel} support?</h2>
+          <p>Share the model, year, VIN when available, and the symptom — Master Mechanics will reply with the next step from DIP 2.</p>
+          <div className="brand-cta">
+            <Link className="btn" to="/booking/">Book inspection</Link>
+            {waHref ? (
+              <a className="btn btn--wa" href={waHref} target="_blank" rel="noopener noreferrer">
+                WhatsApp workshop
+              </a>
+            ) : null}
+          </div>
+        </section>
         <RelatedStrip links={related} title="Related services, makes & guides" />
       </div>
       <LeadForm />

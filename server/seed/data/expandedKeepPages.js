@@ -171,53 +171,101 @@ function servicePage(spec, index) {
 }
 
 function brandPage(spec) {
+  const g = spec.group;
+  const services = [
+    [`/maintenance-service/`, `${g} scheduled maintenance`],
+    [`/check-engine-light-diagnostics/`, `${g} computer diagnostics`],
+    [`/ac-repair-service/`, `${g} AC repair`],
+    [`/car-brake-service/`, `${g} brake service`],
+    [`/car-electrical-repair/`, `${g} electrical repair`],
+    [`/car-gearbox-transmission-service/`, `${g} gearbox & transmission`],
+    [`/car-overheating-repair/`, `${g} cooling & overheating`],
+    [`/oil-change-service/`, `${g} oil change`],
+    [`/suspension-and-steering-repair/`, `${g} suspension & steering`],
+    [`/car-battery-replacement/`, `${g} battery replacement`],
+  ];
+  const common = spec.commonIssues || spec.issues;
   return infoPage({
     title: spec.title,
     meta: spec.meta,
     h1: spec.h1,
     subtitle: spec.subtitle,
     intro: [
-      `${spec.intro} We service these cars from our independent workshop in DIP 2. The first step is to understand the complaint, scan the relevant systems where needed and inspect the car before recommending parts.`,
-      `A badge alone does not determine the service plan. Engine, gearbox, model year, mileage, previous work and the way the car is used in Dubai all matter. Share the VIN when a model-specific part or procedure must be confirmed. Common starting points are ${lnk('/maintenance-service/')} and ${lnk('/check-engine-light-diagnostics/')}.`,
+      `${spec.intro} At Master Mechanics Garage LLC in Dubai Investment Park 2, ${g} cars are inspected before we quote. We scan relevant modules when needed, explain the finding in plain language, and only then discuss parts and labour.`,
+      `Master Mechanics is an independent DIP 2 workshop — not a dealership counter. Engine, gearbox, model year, mileage and how the car is used in Dubai all matter. Share the VIN when coding, keys or uncommon parts may be needed. Book through the ${lnk('/booking/')} or WhatsApp ${WHATSAPP}.`,
     ],
     sections: [
       {
-        heading: spec.headings[0],
+        heading: `Why choose Master Mechanics for ${g} cars`,
         paragraphs: [
-          `${spec.models} Each range has different engines and equipment, and specifications can change within one model name. We check the exact vehicle rather than relying on a generic package.`,
+          `Drivers compare workshops on process, not slogans. Our ${g} work starts with diagnosis, a written estimate and your approval before repair — so you know what is urgent, what can wait, and which parts option you are approving.`,
+        ],
+        bullets: [
+          `${g}-focused inspection with scan tools where the systems need them`,
+          `Written estimates before labour starts`,
+          `Genuine or OEM-quality parts options explained clearly`,
+          `Dubai heat, dust and traffic considered in the checks`,
+          `Road test when it is safe and relevant`,
+          `WhatsApp updates while the car is in the bay`,
+        ],
+      },
+      {
+        heading: `Common ${g} issues we fix in Dubai`,
+        paragraphs: [
+          `These are the complaints ${g} drivers bring most often to our DIP 2 workshop. A code or noise is a starting point — we still test the related system before recommending parts.`,
+        ],
+        bullets: common,
+      },
+      {
+        heading: `${g} makes we service`,
+        paragraphs: [
+          `${spec.models} Each range can use different engines, gearboxes and electronics under the same badge, so we check the exact vehicle rather than a generic package.`,
         ],
         bullets: spec.makes,
       },
       {
-        heading: spec.headings[1],
+        heading: `Our ${g} services at the DIP 2 workshop`,
         paragraphs: [
-          `Routine work can include engine oil and filters, brake inspection, fluid checks, tyres, suspension and AC performance. We follow the schedule and specifications available for the vehicle, then report wear that is visible now instead of assuming every item is due. Brake complaints go through our ${lnk('/car-brake-service/')}, and weak cooling through ${lnk('/ac-repair-service/')}.`,
-          `For a warning light, vibration, leak or poor running, a scan is only the starting point. Live readings, wiring checks, pressure tests or a road test may be needed to prove the cause.`,
+          `Open the Master Mechanics service page that matches the symptom, then message us with the exact model. These pages explain the workshop process for each job type.`,
         ],
-        bullets: spec.issues,
+        bullets: services.map(([href, label]) => lnk(href, label)),
       },
       {
-        heading: spec.headings[2],
+        heading: `Service process`,
+        bullets: [
+          `1. Book — WhatsApp ${WHATSAPP} or use the ${lnk('/booking/')}`,
+          `2. Inspect & diagnose — visual checks plus module scans where required`,
+          `3. Approve & repair — work starts after you approve parts and labour`,
+          `4. Quality check & handover — related systems checked; notes for the next service`,
+        ],
         paragraphs: [
-          `Dubai heat puts sustained demand on the cooling system, cabin AC and battery. Fine dust collects in filters and on condensers, while stop-start traffic raises under-bonnet temperature. We pay attention to those areas without claiming that every imported maintenance rule should automatically be shortened.`,
-          `Tell us whether the car is used for short local trips, daily motorway driving, towing or long periods parked outside. That context makes the inspection more useful.`,
+          `If a second fault appears after dismantling, we stop and ask before extending the job. That keeps the estimate honest and avoids surprise extras.`,
         ],
       },
       {
-        heading: spec.headings[3],
+        heading: `${g} repair guide for DIP Dubai drivers`,
         paragraphs: [
-          `We discuss the finding and parts options before repair. A correct fluid, filter or electronic procedure matters more than a one-size-fits-all service label. Any uncertain model-specific capability is confirmed against the VIN before booking.`,
-          `After the work, we check the affected system, clear only relevant fault records and road-test when appropriate. You receive practical notes for the next service rather than a list of unrelated sales items. Message ${WHATSAPP} or use the ${lnk('/booking/')} to arrange a visit, and compare other makes on the ${lnk('/specializations/')} page.`,
+          `Driving a ${g} car in Dubai means high ambient temperature, fine dust and long stretches of slow traffic. Cooling, cabin AC, batteries, brakes and rubber parts take continuous load. At Master Mechanics we connect symptoms to measured checks — live data, pressure tests, wear patterns and road behaviour — instead of swapping parts by guesswork.`,
+          `Many owners search for ${g} repair in DIP after a warning light, rough shift, weak AC, overheating or an unusual noise. Those signs can look minor at first and still point to fluid degradation, sensor drift, vacuum leaks or heat-related stress. We group findings into immediate, short-term and planned items so you can manage cost without ignoring safety.`,
+          `For ${g} maintenance in Dubai Investment Park, intervals should match real UAE use, not only brochure conditions. Fluids, filters, belts and seals can age faster in heat and dust. We emphasise coolant health, brake condition, battery load and AC output so daily commuting between DIP, Jebel Ali and nearby areas is more reliable.`,
+          `Whether you need a routine ${lnk('/maintenance-service/', 'service')}, ${lnk('/check-engine-light-diagnostics/', 'diagnostics')} or a mechanical repair, you get technician-led support from booking to handover. Message early if the car is losing power, overheating or showing flashing warnings — waiting often turns a contained fault into a larger job.`,
+        ],
+      },
+      {
+        heading: `Areas we serve from DIP 2`,
+        paragraphs: [
+          `Master Mechanics Garage LLC serves drivers from ${lnk('/car-service-dubai-investment-park/', 'Dubai Investment Park')}, ${lnk('/car-service-jebel-ali/', 'Jebel Ali')}, ${lnk('/car-service-green-community/', 'Green Community')}, ${lnk('/car-service-dubai-south/', 'Dubai South')}, ${lnk('/car-service-arabian-ranches/', 'Arabian Ranches')} and other communities listed on ${lnk('/areas-we-serve/')}. Ask on WhatsApp ${WHATSAPP} about ${lnk('/pickup-and-drop-off-car-service/', 'pick-up and drop-off')} for your area.`,
         ],
       },
     ],
     faq: [
-      { q: `Can you service all ${spec.group} models?`, a: `We cover many of the makes and models listed here, but equipment and procedures vary. Send the VIN and required job so we can confirm model support before the visit.` },
-      { q: `Will independent servicing affect my warranty?`, a: `Warranty terms vary by vehicle, market and provider. Check your documents or ask the warranty provider before authorising independent work; we will not guess their rules.` },
-      { q: `Do you use genuine parts?`, a: `Parts choice depends on the job and availability. We explain the available genuine or suitable OEM-quality options and quote the selected option before ordering.` },
-      { q: `Can you diagnose a warning light?`, a: `Yes, for supported systems. Reading a code is the first step; we test the likely circuit or component before recommending replacement.` },
-      { q: `What should I send when booking?`, a: `Send the make, exact model, year, VIN when available, mileage and a clear description or photo of the symptom to our WhatsApp number.` },
-      { q: `Can you collect my car?`, a: `${PICKUP_ASK} Send a map pin and tell us whether the car starts, steers and brakes normally.` },
+      { q: `How much does ${g} service cost in Dubai?`, a: `Cost depends on the exact model, mileage, fluids and parts required. Master Mechanics provides a written estimate after inspection so you can approve each item before work begins.` },
+      { q: `Do you use genuine ${g} parts?`, a: `We explain genuine or suitable OEM-quality options for the job and quote the selected option before ordering. Availability varies by make and part.` },
+      { q: `Are you an authorised ${g} dealer?`, a: `No. Master Mechanics Garage LLC is an independent workshop in DIP 2. We service many ${g} models with the tools and data available for the job, and we confirm model support before booking special procedures.` },
+      { q: `How long does ${g} diagnostics take?`, a: `Simple scans can be quick; proving a root cause may need live data, mechanical tests or a road check. We give a clearer time once we see the car and the symptom.` },
+      { q: `Do you provide pick-up near DIP?`, a: `${PICKUP_ASK}` },
+      { q: `Can you handle major ${g} repairs?`, a: `We handle a wide range of mechanical, electrical, cooling, brake and maintenance work. If a job needs equipment or access we do not have for that VIN, we tell you before you leave the car.` },
+      { q: `What should I send when booking?`, a: `WhatsApp ${WHATSAPP} with make, exact model, year, VIN when available, mileage and a clear description or photo of the symptom.` },
     ],
     related: spec.related,
   });
@@ -1105,7 +1153,16 @@ const brandSpecs = [
     models: `We accept enquiries for saloons, coupes, hatchbacks, SUVs and performance variants from the listed makes.`,
     makes: [`BMW`, `Mercedes-Benz`, `Audi`, `MINI`],
     issues: [`Scheduled oil, filter and fluid service`, `Cooling-system and AC diagnosis`, `Brake, suspension and steering repair`, `Engine and transmission fault-finding`, `Electrical diagnosis and supported coding enquiries`],
-    headings: [`German makes covered`, `Maintenance and fault-finding`, `Local operating conditions`, `Parts, approval and final checks`],
+    commonIssues: [
+      `1. Engine performance loss, misfire or warning lights`,
+      `2. Cooling leaks and overheating in Dubai heat`,
+      `3. Gearbox shifting delays or harsh response`,
+      `4. Brake vibration, pad wear and fluid condition`,
+      `5. Weak cabin AC after sitting in the sun`,
+      `6. Steering or suspension noise on Dubai roads`,
+      `7. Battery, alternator and electrical faults`,
+      `8. Sensor and module communication issues`,
+    ],
     related: [`/maintenance-service/`, `/car-gearbox-transmission-service/`, `/check-engine-light-diagnostics/`, `/car-overheating-repair/`],
   },
   {
@@ -1118,7 +1175,16 @@ const brandSpecs = [
     models: `The workshop accepts enquiries for common passenger cars, SUVs and light pickups, with exact support confirmed from the model and VIN.`,
     makes: [`Toyota and Lexus`, `Nissan and Infiniti`, `Honda`, `Mitsubishi`, `Suzuki`, `Mazda`],
     issues: [`Maintenance to the exact engine and gearbox schedule`, `AC, battery and cooling checks`, `Brake and suspension wear`, `Engine warning and driveability diagnosis`, `Transmission and four-wheel-drive concerns assessed by model`],
-    headings: [`Makes and vehicle types`, `What we service and diagnose`, `Dubai use and maintenance`, `A clear workshop process`],
+    commonIssues: [
+      `1. AC that loses cooling in peak summer`,
+      `2. CVT or automatic shift hesitation`,
+      `3. Battery and charging problems after short trips`,
+      `4. Brake and suspension wear on SUVs and pickups`,
+      `5. Check-engine or driveability complaints`,
+      `6. Overheating or coolant loss`,
+      `7. Oil service and filter intervals overdue`,
+      `8. Four-wheel-drive or transfer-case concerns assessed by model`,
+    ],
     related: [`/maintenance-service/`, `/ac-repair-service/`, `/car-brake-service/`, `/pre-purchase-car-inspection/`],
   },
   {
@@ -1131,7 +1197,16 @@ const brandSpecs = [
     models: `We accept Ford, Chevrolet and GMC enquiries and confirm bay, tool, parts and procedure requirements for the exact vehicle.`,
     makes: [`Ford`, `Chevrolet`, `GMC`],
     issues: [`Engine, cooling and AC diagnosis`, `Automatic transmission checks`, `Brake and steering work`, `Suspension noise and ride concerns`, `Battery, charging and electrical faults`],
-    headings: [`Vehicles we accept`, `Common workshop requests`, `Heat and vehicle use`, `From estimate to handover`],
+    commonIssues: [
+      `1. Rear and front AC performance on large SUVs`,
+      `2. Brake wear on heavier vehicles`,
+      `3. Transmission slip or delayed engagement`,
+      `4. Cooling and overheating under load`,
+      `5. Suspension knocks and tyre wear`,
+      `6. Battery and charging faults in the heat`,
+      `7. Engine rough running or warning lights`,
+      `8. Steering play or power-assist concerns`,
+    ],
     related: [`/car-gearbox-transmission-service/`, `/suspension-and-steering-repair/`, `/ac-repair-service/`, `/car-electrical-repair/`],
   },
   {
@@ -1144,7 +1219,16 @@ const brandSpecs = [
     models: `We accept enquiries for supported petrol and electrified models, but software access and high-voltage procedures must be confirmed from the VIN.`,
     makes: [`MG`, `Chery`, `Jetour`, `JAC`, `Geely`, `BYD`],
     issues: [`Scheduled maintenance and filter service`, `Cabin AC, brakes, tyres and suspension`, `12-volt battery and general electrical diagnosis`, `Engine and cooling checks on combustion models`, `Software and high-voltage questions answered on WhatsApp before booking`],
-    headings: [`Chinese makes and changing platforms`, `Jobs handled at the workshop`, `Dubai heat, dust and newer vehicles`, `Confirming support before booking`],
+    commonIssues: [
+      `1. Cabin AC performance after parking in the sun`,
+      `2. Brake pads, discs and fluid on city cars and SUVs`,
+      `3. 12-volt battery and charging complaints`,
+      `4. Suspension knocks and uneven tyre wear`,
+      `5. Scheduled oil and filter service`,
+      `6. Engine warning lights on petrol models`,
+      `7. Cooling concerns in summer traffic`,
+      `8. Software or high-voltage questions confirmed before booking`,
+    ],
     related: [`/maintenance-service/`, `/ac-repair-service/`, `/car-electrical-repair/`, `/wheel-alignment-and-tire-balancing/`],
   },
 ];
@@ -1257,8 +1341,10 @@ function withOg(page, expanded) {
 export function applyExpanded(page) {
   const expanded = expandedByPath[page?.path];
   if (!expanded) return page;
+  // Keep specialization “Why choose Master Mechanics for …” hubs; only drop bare
+  // legacy “Why choose / Why choose us / Why choose Master Mechanics?” fillers.
   const sections = (expanded.content?.sections || [])
-    .filter((section) => !/why choose/i.test(section?.heading || ``));
+    .filter((section) => !/^why choose( us| master mechanics)?\??$/i.test(String(section?.heading || ``).trim()));
   const og = withOg(page, expanded);
 
   // Home uses a dedicated React layout (hero/brands/why/services/testimonials).
