@@ -41,12 +41,20 @@ export function ServicesIndex({ page }) {
       <div className="container">
         {c.intro?.map((p, i) => <p key={i} className="lead-p narrow"><RichInline text={p} /></p>)}
         <div className="grid grid--3 mt">
-          {(services || []).map((s) => (
-            <Link className="tile" key={s.path} to={enc(s.path)}>
-              <img src={s.card_image || LOGO} alt="" loading="lazy" className={s.card_image ? '' : 'tile__logo'} />
-              <span>{(s.keywords || '').split(',')[0].trim() || s.nav_label || s.h1}</span>
-            </Link>
-          ))}
+          {(services || []).map((s) => {
+            const label = (s.keywords || '').split(',')[0].trim() || s.nav_label || s.h1;
+            return (
+              <Link className="tile" key={s.path} to={enc(s.path)}>
+                <img
+                  src={s.card_image || LOGO}
+                  alt={`${label} – Master Mechanics Garage DIP`}
+                  loading="lazy"
+                  className={s.card_image ? '' : 'tile__logo'}
+                />
+                <span>{label}</span>
+              </Link>
+            );
+          })}
         </div>
 
         {(c.sections || []).map((s, i) => (

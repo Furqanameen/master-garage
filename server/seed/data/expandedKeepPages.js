@@ -1304,36 +1304,61 @@ for (const [index, spec] of serviceSpecs.entries()) {
 for (const spec of brandSpecs) expandedByPath[spec.path] = brandPage(spec);
 for (const spec of areaSpecs) expandedByPath[spec.path] = areaPage(spec);
 
+/**
+ * Card/hero images matched to each page’s title, content and keywords.
+ * Prefer specific workshop/service photos over the generic under-car shot.
+ */
 const OG_BY_PATH = {
   '/': '/images/master-mechanics-garage-car-service-dubai-dip.jpg',
-  '/services/': '/images/master-mechanics-garage-workshop-dubai-dip.jpg',
+  '/services/': '/images/master-mechanics-garage-workshop-dubai-dip-6.jpg',
   '/specializations/': '/images/master-mechanics-garage-bmw-service-dubai.jpg',
-  '/about/': '/images/master-mechanics-garage-workshop-dubai-dip.jpg',
-  '/contact/': '/images/master-mechanics-garage-workshop-dubai-dip.jpg',
-  '/areas-we-serve/': '/images/master-mechanics-garage-workshop-dubai-dip.jpg',
-  '/blog/': '/images/master-mechanics-garage-workshop-dubai-dip.jpg',
-  '/faq/': '/images/master-mechanics-garage-workshop-dubai-dip.jpg',
+  '/about/': '/images/master-mechanics-garage-workshop-dubai-dip-11.jpg',
+  '/contact/': '/images/master-mechanics-garage-workshop-dubai-dip-4.jpg',
+  '/areas-we-serve/': '/images/master-mechanics-garage-workshop-dubai-dip-11.jpg',
+  '/blog/': '/images/master-mechanics-garage-workshop-dubai-dip-6.jpg',
+  '/faq/': '/images/master-mechanics-garage-workshop-dubai-dip-4.jpg',
   '/german-car-specialist-dip/': '/images/master-mechanics-garage-bmw-service-dubai.jpg',
   '/japanese-car-service-dip/': '/images/master-mechanics-garage-toyota-service-dubai.jpg',
   '/american-car-repair-dip/': '/images/master-mechanics-garage-chevrolet-service-dubai.jpg',
   '/chinese-car-service-dip/': '/images/master-mechanics-garage-mg-service-dubai.jpg',
-  '/ac-repair-service/': '/images/master-mechanics-garage-car-ac-repair-dubai-dip.jpg',
-  '/engine-repair-service/': '/images/master-mechanics-garage-car-engine-repair-dubai-dip.jpg',
-  '/maintenance-service/': '/images/master-mechanics-garage-car-maintenance-dubai-dip.jpg',
-  '/car-electrical-repair/': '/images/master-mechanics-garage-car-electrical-repair-dubai-dip.png',
-  '/car-brake-service/': '/images/master-mechanics-garage-car-maintenance-dubai-dip.jpg',
-  '/wheel-alignment-and-tire-balancing/': '/images/master-mechanics-garage-wheel-alignment-balancing-dubai-dip.jpg',
+
+  // Services — each mapping checked against title / content / keywords
+  '/ac-repair-service/': '/images/master-mechanics-garage-car-ac-compressor-dubai.jpg', // AC service ports & gauges
   '/car-denting-painting-service/': '/images/master-mechanics-garage-car-denting-painting-dubai-dip.jpg',
-  '/check-engine-light-diagnostics/': '/images/master-mechanics-garage-engine-sensor-repair-dubai.jpg',
-  '/injector-cleaning-service/': '/images/master-mechanics-garage-fuel-injector-service-dubai-dip.jpg',
+  '/wheel-alignment-and-tire-balancing/': '/images/master-mechanics-garage-wheel-alignment-balancing-dubai-dip.jpg',
+  '/car-brake-service/': '/images/master-mechanics-garage-brake-repair-in-dubai.jpg', // brake disc + caliper
+  '/car-electrical-repair/': '/images/master-mechanics-garage-car-electrical-repair-dubai-dip.png', // multimeter in bay
+  '/engine-repair-service/': '/images/master-mechanics-garage-car-engine-repair-dubai-dip.jpg', // engine on stand
+  '/injector-cleaning-service/': '/images/master-mechanics-garage-workshop-dubai-dip-5.jpg', // AUTOOL injector cleaner
+  '/maintenance-service/': '/images/master-mechanics-garage-car-maintenance-dubai-dip.jpg', // scan tablet + open hood
+  '/check-engine-light-diagnostics/': '/images/master-mechanics-garage-engine-sensor-repair-dubai.jpg', // engine bay / sensor diagnosis
+  '/ecu-programming-service/': '/images/master-mechanics-garage-car-electrical-repair-in-dubai.webp', // laptop live data / module software
+  '/car-gearbox-transmission-service/': '/images/master-mechanics-garage-workshop-dubai-dip.jpg', // undercarriage / drivetrain access
+  '/suspension-and-steering-repair/': '/images/master-mechanics-garage-workshop-dubai-dip-3.jpg', // undercarriage / wheel inspection
+  '/oil-change-service/': '/images/master-mechanics-garage-car-service-workshop-dubai.jpg', // oil pour into filler
+  '/car-battery-replacement/': '/images/master-mechanics-garage-affordable-car-engine-service-in-dubai-1.jpg', // hands near battery area
+  '/pre-purchase-car-inspection/': '/images/master-mechanics-garage-expert-car-repair-service-in-dubai.jpg', // clipboard inspection
+  '/car-detailing-ceramic-coating/': '/images/master-mechanics-garage-best-car-detailing-in-dubai.webp', // paint polishing
+  '/rta-vehicle-inspection-service/': '/images/master-mechanics-garage-best-vehicle-maintenance-in-dubai-investment-park.jpg', // checklist at engine
+  '/pickup-and-drop-off-car-service/': '/images/master-mechanics-garage-workshop-dubai-dip-11.jpg', // workshop entrance / collection
+  '/car-radiator-repair/': '/images/master-mechanics-garage-best-car-cooling-system-repair-in-dubai.webp', // radiator install
+  '/car-overheating-repair/': '/images/master-mechanics-garage-auto-repair-dubai.jpg', // open-hood cooling diagnosis
+  '/water-pump-replacement/': '/images/master-mechanics-garage-affordable-car-engine-service-in-dubai-2.jpg', // wrench work on engine/cooling side
+  '/thermostat-replacement/': '/images/master-mechanics-garage-affordable-car-engine-service-in-dubai.jpg', // under-hood cooling components
+  '/coolant-flush-service/': '/images/master-mechanics-garage-workshop-dubai-dip-2.jpg', // bay with fluid containers + lift access
+  '/timing-belt-replacement/': '/images/master-mechanics-garage-fuel-injector-service-dubai-dip.jpg', // cylinder head / valve-train access
+  '/clutch-repair-service/': '/images/master-mechanics-garage-workshop-dubai-dip-10.jpg', // underbody access with jack
+  '/car-key-programming/': '/images/master-mechanics-garage-workshop-dubai-dip-7.jpg', // cabin tablet / immobiliser coding
 };
 
 function withOg(page, expanded) {
-  const hero = page.hero_image || page.card_image || OG_BY_PATH[page.path]
-    || '/images/master-mechanics-garage-workshop-dubai-dip.jpg';
+  const mapped = OG_BY_PATH[page.path];
+  const fallback = '/images/master-mechanics-garage-workshop-dubai-dip.jpg';
+  // Mapped paths win so service cards stay topic-specific even if seed rows had a generic image.
+  const hero = mapped || page.hero_image || page.card_image || fallback;
   return {
     hero_image: hero,
-    card_image: page.card_image || hero,
+    card_image: mapped || page.card_image || hero,
     og_image_alt: `${expanded.h1 || expanded.title} at Master Mechanics Garage DIP 2`,
   };
 }
@@ -1405,6 +1430,8 @@ export function applyExpanded(page) {
       intro: [...(expanded.content?.intro || [])],
       sections,
       related: expanded.content?.related || page.content?.related,
+      // Keep SEO keywords from seoOverlay (applyPageSeo runs before expand).
+      keywords: page.content?.keywords || expanded.content?.keywords,
     },
     faq: [...(expanded.faq || [])],
   };
