@@ -1284,8 +1284,8 @@ export function applyExpanded(page) {
     };
   }
 
-  // Services / blog indexes keep UI fields but take expanded intro/sections/faq for SEO body.
-  if (page.type === 'services_index' || page.type === 'blog_index') {
+  // Index pages keep UI fields (highlights/groups) but take expanded intro/sections/faq for SEO body.
+  if (page.type === 'services_index' || page.type === 'blog_index' || page.type === 'specializations_index') {
     const prev = page.content || {};
     return {
       ...page,
@@ -1299,6 +1299,8 @@ export function applyExpanded(page) {
         intro: [...(expanded.content?.intro || prev.intro || [])],
         sections: sections.length ? sections : prev.sections,
         related: expanded.content?.related || prev.related,
+        // Keep specialization make groups for the Specialize index UI.
+        groups: prev.groups || expanded.content?.groups,
       },
       faq: expanded.faq?.length ? [...expanded.faq] : page.faq,
     };

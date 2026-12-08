@@ -468,11 +468,25 @@ async function pageFallback(page) {
       return `<a href="${escapeHtml(encodePath(s.path))}">${escapeHtml(label)}</a>`;
     }));
   } else if (page.type === 'specializations_index') {
-    const all = await listPagesByType('brand');
-    body += li(all.map((s) => {
-      const label = String(s.keywords || '').split(',')[0].trim() || s.nav_label || s.h1;
-      return `<a href="${escapeHtml(encodePath(s.path))}">${escapeHtml(label)}</a>`;
-    }));
+    const hubs = await listPagesByType('specialization');
+    const groups = c.groups || [];
+    if (hubs.length) {
+      body += `<h2>Specialist groups</h2>${li(hubs.map((s) => {
+        const label = s.nav_label || s.h1 || s.title;
+        return `<a href="${escapeHtml(encodePath(s.path))}">${escapeHtml(label)}</a>`;
+      }))}`;
+    }
+    for (const g of groups) {
+      if (g.heading) body += `<h2>${escapeHtml(g.heading)}</h2>`;
+      const paths = g.paths || [];
+      if (paths.length) {
+        body += li(paths.map((href) => {
+          const dest = finalUrl(href);
+          const text = decodeURIComponent(String(href)).replace(/\/$/, '').split('/').pop().replace(/-/g, ' ');
+          return `<a href="${escapeHtml(encodePath(dest))}">${escapeHtml(text)}</a>`;
+        }));
+      }
+    }
   } else if (page.type === 'blog_index' || page.type === 'blog_category') {
     if (page.type === 'blog_category') {
       body += `<p>${escapeHtml(page.meta_description || `${page.h1 || 'Articles'} from Master Mechanics Garage in Dubai Investment Park.`)}</p>`;

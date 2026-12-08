@@ -32,7 +32,7 @@ function RichInline({ text }) {
 
 export function ServicesIndex({ page }) {
   const { data: services = [] } = useApi('/pages?type=service');
-  const { data: brands = [] } = useApi('/pages?type=brand');
+  const { data: brands = [] } = useApi('/pages?type=specialization');
   const { data: areas = [] } = useApi('/pages?type=location');
   const c = page.content;
   return (
@@ -117,21 +117,59 @@ export function BrandPage({ page }) {
   );
 }
 
+/** Leaf make URLs 301 into hubs — link customers straight to the hub. */
+const MAKE_HUB = {
+  '/bmw-service-dubai/': '/german-car-specialist-dip/',
+  '/mercedes-service-dubai/': '/german-car-specialist-dip/',
+  '/audi-service-dubai/': '/german-car-specialist-dip/',
+  '/mini-service-dubai/': '/german-car-specialist-dip/',
+  '/toyota-service-dubai/': '/japanese-car-service-dip/',
+  '/nissan-service-dubai/': '/japanese-car-service-dip/',
+  '/lexus-service-dubai/': '/japanese-car-service-dip/',
+  '/honda-service-dubai/': '/japanese-car-service-dip/',
+  '/mitsubishi-service-dubai/': '/japanese-car-service-dip/',
+  '/infiniti-service-dubai/': '/japanese-car-service-dip/',
+  '/suzuki-service-dubai/': '/japanese-car-service-dip/',
+  '/mazda-service-dubai/': '/japanese-car-service-dip/',
+  '/ford-service-dubai/': '/american-car-repair-dip/',
+  '/chevrolet-service-dubai/': '/american-car-repair-dip/',
+  '/gmc-service-dubai/': '/american-car-repair-dip/',
+  '/mg-service-dubai/': '/chinese-car-service-dip/',
+  '/chery-service-dubai/': '/chinese-car-service-dip/',
+  '/jetour-service-dubai/': '/chinese-car-service-dip/',
+  '/jac-service-dubai/': '/chinese-car-service-dip/',
+  '/geely-service-dubai/': '/chinese-car-service-dip/',
+  '/byd-service-dubai/': '/chinese-car-service-dip/',
+};
+
+function makeLabel(path = '') {
+  return decodeURIComponent(path).replace(/\/$/, '').split('/').pop()
+    .replace(/-service-dubai|-repair-dubai/g, '')
+    .replace(/-/g, ' ')
+    .replace(/\b\w/g, (c) => c.toUpperCase());
+}
+
 export function SpecializationsIndex({ page }) {
-  const { data: brands = [] } = useApi('/pages?type=brand');
+  // Hubs are type=specialization; individual make pages are unpublished (301 → hub).
+  const { data: hubs = [] } = useApi('/pages?type=specialization');
   const c = page.content || {};
+  const groups = Array.isArray(c.groups) ? c.groups : [];
   return (
     <>
       <PageHero h1={page.h1} subtitle={page.subtitle} kicker="Specialize" page={page} />
       <div className="container">
-        <p className="lead-p narrow">{c.intro?.[0]}</p>
-        <div className="grid grid--3 mt spec-grid">
-          {(brands || []).map((b) => {
-            const label = (b.keywords || '').split(',')[0].trim() || b.nav_label || b.h1;
+        {c.intro?.map((p, i) => (
+          <p key={i} className="lead-p narrow"><RichInline text={p} /></p>
+        ))}
+
+        <h2 className="mt">Specialist groups</h2>
+        <div className="grid grid--2 mt spec-grid">
+          {(hubs || []).map((b) => {
+            const label = b.nav_label || b.h1 || b.title;
             return (
               <Link className="tile tile--brand" key={b.path} to={enc(b.path)}>
                 <img
-                  src={b.card_image || LOGO}
+                  src={b.card_image || b.hero_image || LOGO}
                   alt={`${label} – Master Mechanics Garage DIP`}
                   width="160"
                   height="88"
@@ -143,12 +181,32 @@ export function SpecializationsIndex({ page }) {
             );
           })}
         </div>
+
+        {groups.map((g) => (
+          <section key={g.heading} className="mt">
+            <h2>{g.heading}</h2>
+            <ul className="chips chips--left">
+              {(g.paths || [])
+                .filter((p) => !/german-car-specialist|japanese-car-service|american-car-repair|chinese-car-service/.test(p))
+                .map((path) => {
+                  const href = MAKE_HUB[path] || path;
+                  return (
+                    <li key={path}>
+                      <Link to={enc(href)}>{makeLabel(path)}</Link>
+                    </li>
+                  );
+                })}
+            </ul>
+            {GROUP_HREF[g.heading] ? (
+              <p><Link to={GROUP_HREF[g.heading]}>View {g.heading} specialist hub →</Link></p>
+            ) : null}
+          </section>
+        ))}
+
         <RelatedStrip links={c.related_links || c.related} title="Services & booking" />
         <p className="mt">
-          <Link to="/chinese-car-service-dip/">Chinese car service DIP</Link>
-          {' · '}<Link to="/german-car-specialist-dip/">German specialists</Link>
-          {' · '}<Link to="/japanese-car-service-dip/">Japanese specialists</Link>
-          {' · '}<Link to="/services/">All services</Link>
+          <Link to="/services/">All services</Link>
+          {' · '}<Link to="/booking/">Book a visit</Link>
           {' · '}<Link to="/blog/">Car care blog</Link>
         </p>
       </div>

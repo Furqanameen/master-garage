@@ -52,13 +52,13 @@ function Header() {
           >
             <NavLink to="/specializations/" onClick={(e) => { if (open) { e.preventDefault(); setDrop(drop === 'spec' ? null : 'spec'); setShut(false); } }}>Specialize ▾</NavLink>
             <div className="dropdown__menu dropdown__menu--brands" onClick={closeMenus}>
-              {nav?.brands.map((b) => (
+              {(nav?.specializations || nav?.brands || []).map((b) => (
                 <Link key={b.path} to={enc(b.path)} className="nav-brand">
                   {b.logo ? <img src={b.logo} alt="" width="36" height="22" loading="lazy" decoding="async" /> : null}
                   {b.label}
                 </Link>
               ))}
-              <Link to="/specializations/" className="nav-brand nav-brand--all">All makes</Link>
+              <Link to="/specializations/" className="nav-brand nav-brand--all">All specializations</Link>
             </div>
           </div>
           <NavLink to="/about/">About</NavLink>

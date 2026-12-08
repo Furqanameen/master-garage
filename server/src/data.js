@@ -27,9 +27,10 @@ export async function listPagesByType(type) {
 }
 
 export async function getNav() {
-  const [service, brand, location] = await Promise.all([
+  const [service, brand, specialization, location] = await Promise.all([
     listPagesByType('service'),
     listPagesByType('brand'),
+    listPagesByType('specialization'),
     listPagesByType('location'),
   ]);
   const pick = (r) => ({
@@ -38,15 +39,19 @@ export async function getNav() {
     logo: r.card_image || null,
     keyword: String(r.keywords || '').split(',')[0].trim() || r.nav_label || r.h1 || r.title,
   });
-  // Nav: only menu services + brand hubs (not every leaf that 301s)
-  const brandHubs = brand.filter((b) =>
-    /german-car-specialist|japanese-car-service|american-car-repair|chinese-car-service/.test(b.path));
+  // Specialize nav: group hubs only (German / Japanese / American / Chinese).
+  // Individual make pages 301 into these hubs and are unpublished.
+  const hubRe = /german-car-specialist|japanese-car-service|american-car-repair|chinese-car-service/;
+  const fromSpec = specialization.filter((b) => hubRe.test(b.path));
+  const fromBrand = brand.filter((b) => hubRe.test(b.path));
+  const brandHubs = fromSpec.length ? fromSpec : fromBrand;
   const areasKeep = location.filter((l) =>
     /dubai-investment-park|jebel-ali|green-community|dubai-south|arabian-ranches|areas-we-serve/.test(l.path));
   return {
     menuServices: service.filter((s) => s.in_menu).map(pick),
     services: service.map(pick),
-    brands: (brandHubs.length ? brandHubs : brand).map(pick),
+    brands: brandHubs.map(pick),
+    specializations: brandHubs.map(pick),
     locations: (areasKeep.length ? areasKeep : location).map(pick),
   };
 }
