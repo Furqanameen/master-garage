@@ -153,7 +153,8 @@ function crumbsForPage(page) {
     const m = String(page.subtitle || '').match(/^(Chinese|German|Japanese|American|European)\b/i);
     const group = m ? m[1].replace(/^\w/, (c) => c.toUpperCase()) : null;
     const hub = group && SPEC_HUB[group];
-    if (hub && page.path !== hub.path && type === 'brand') crumbs.push(hub);
+    // Never repeat a crumb (European makes map to /specializations/, which is already in the trail).
+    if (hub && page.path !== hub.path && type === 'brand' && !crumbs.some((c) => c.path === hub.path)) crumbs.push(hub);
   } else if (type === 'location') {
     crumbs.push({ name: 'Services', path: '/services/' });
   } else if (type === 'blog_category') {

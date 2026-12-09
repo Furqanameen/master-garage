@@ -31,9 +31,8 @@ export function crumbsForPage(page) {
     }
     const group = groupFromSubtitle(page.subtitle);
     const hub = group && SPEC_HUB[group];
-    if (hub && page.path !== hub.path && type === 'brand') {
-      crumbs.push(hub);
-    }
+    // Never repeat a crumb (European makes map to /specializations/, which is already in the trail).
+    if (hub && page.path !== hub.path && type === 'brand' && !crumbs.some((c) => c.path === hub.path)) crumbs.push(hub);
   } else if (type === 'location') {
     crumbs.push({ name: 'Services', path: '/services/' });
   } else if (type === 'blog_index') {
