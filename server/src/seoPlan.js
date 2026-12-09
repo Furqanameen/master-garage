@@ -55,6 +55,7 @@ export const PLAN_REDIRECTS = {
   '/ford/': '/ford-service-dubai/',
   '/care-tips/': '/blog/category/care-tips/',
   '/diagnostic/': '/check-engine-light-diagnostics/',
+  '/exhaust-system/': '/engine-repair-service/',
   // Make specialist pages stay published & listed under /specializations/
   // Areas → hub
   '/car-repair-south-dubai/': '/areas-we-serve/',
