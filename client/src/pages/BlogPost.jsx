@@ -1,11 +1,12 @@
 import { useParams } from 'react-router-dom';
 import { Link } from '../components/Link.jsx';
-import { useApi } from '../api.js';
+import { useApi, isNotFound } from '../api.js';
 import { useSeo } from '../seo.js';
 import { PageHero, Article, RelatedStrip } from '../components/Content.jsx';
 import { crumbsForPost } from '../breadcrumbs.js';
 import LeadForm from '../components/LeadForm.jsx';
 import NotFound from './NotFound.jsx';
+import ServerContent from '../components/ServerContent.jsx';
 
 export default function BlogPost() {
   const { category, slug } = useParams();
@@ -18,11 +19,13 @@ export default function BlogPost() {
     description: post?.meta_description || post?.excerpt,
     canonicalPath: post?.path,
     image: post?.image,
-    noindex: !!error,
+    noindex: isNotFound(error),
+    skip: loading || (!!error && !isNotFound(error)),
   });
 
-  if (loading) return <div className="container loading" aria-busy="true">Loading…</div>;
-  if (error || !post) return <NotFound />;
+  if (loading) return <ServerContent />;
+  if (isNotFound(error)) return <NotFound />;
+  if (error || !post) return <ServerContent failed />;
 
   return (
     <>

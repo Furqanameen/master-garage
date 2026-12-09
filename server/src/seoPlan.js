@@ -49,6 +49,12 @@ export const PLAN_REDIRECTS = {
   '/car-denting-painting-service-2/': '/car-denting-painting-service/',
   '/car-denting-and-painting/': '/car-denting-painting-service/',
   '/repair-service-2/': '/engine-repair-service/',
+  // Legacy WordPress URLs Search Console reports as 404 that have an exact equivalent (GSC, 9 Dec 2026).
+  // Date/tag archives and Elementor templates stay 404 on purpose: no equivalent page.
+  '/home/': '/',
+  '/ford/': '/ford-service-dubai/',
+  '/care-tips/': '/blog/category/care-tips/',
+  '/diagnostic/': '/check-engine-light-diagnostics/',
   // Make specialist pages stay published & listed under /specializations/
   // Areas → hub
   '/car-repair-south-dubai/': '/areas-we-serve/',
@@ -121,5 +127,32 @@ export const KEEP_AREA_PATHS = [
 
 export const OWNER_MARKER_RE = /\{\{(OWNER|VERIFY):[^}]+\}\}/g;
 export function hasUnresolvedOwnerMarkers(text = '') {
+  // OWNER_MARKER_RE is global (/g), so .test() on it is stateful (lastIndex) and alternates
+  // true/false for the same text. Reset before testing so the result is deterministic.
+  OWNER_MARKER_RE.lastIndex = 0;
   return OWNER_MARKER_RE.test(String(text));
 }
+
+const OWN_HOST_RE = /^https?:\/\/(www\.)?mastermechanics\.ae(?=\/|$)/i;
+
+/**
+ * Point internal links in stored HTML (WordPress imports, admin edits) at their final URL so pages
+ * never link to a 301 hop. Applied when serving; the stored HTML is not modified.
+ * Only same-site page links change: assets (paths with a file extension), /wp-content/, /api/,
+ * mailto/tel/anchors and other hosts are left exactly as written. Query string and #hash are kept.
+ */
+export function rewriteInternalLinks(html = '') {
+  if (!html || typeof html !== 'string' || !/href/i.test(html)) return html;
+  return html.replace(/(\shref\s*=\s*)(["'])([^"']*)\2/gi, (whole, pre, q, raw) => {
+    const href = raw.trim();
+    const local = href.replace(OWN_HOST_RE, '') || '/';
+    if (!local.startsWith('/') || local.startsWith('//')) return whole;
+    const cut = local.search(/[?#]/);
+    const pathOnly = cut === -1 ? local : local.slice(0, cut);
+    const tail = cut === -1 ? '' : local.slice(cut);
+    if (/\.[a-z0-9]{2,5}$/i.test(pathOnly) || /^\/(wp-content|api|admin)(\/|$)/.test(pathOnly)) return whole;
+    const target = finalUrl(pathOnly) + tail;
+    return target === href ? whole : `${pre}${q}${target}${q}`;
+  });
+}
+

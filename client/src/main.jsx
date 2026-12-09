@@ -3,7 +3,10 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import App from './App.jsx';
 import { SiteProvider } from './SiteContext.jsx';
+import { captureServerHtml } from './boot.js';
 import './styles.css';
+
+captureServerHtml();
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>
