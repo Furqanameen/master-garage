@@ -1,8 +1,10 @@
 import { useLocation } from 'react-router-dom';
 import { useApi } from '../api.js';
 import { useSeo } from '../seo.js';
-import { PageHero, Article, RelatedStrip, ContactDetails } from '../components/Content.jsx';
+import { PageHero, ServiceHero, Article, RelatedStrip, ContactDetails, Breadcrumbs } from '../components/Content.jsx';
 import LeadForm from '../components/LeadForm.jsx';
+import GoogleReviews from '../components/GoogleReviews.jsx';
+import { crumbsForPage } from '../breadcrumbs.js';
 import Home from './Home.jsx';
 import { ServicesIndex, SpareParts, FaqPage, GalleryPage, BlogIndex, SpecializationsIndex, CareersIndex, BrandPage, ContactPage, BookingPage } from './Lists.jsx';
 import NotFound from './NotFound.jsx';
@@ -39,12 +41,33 @@ export default function DynamicPage() {
     case 'booking': return <BookingPage page={page} />;
     case 'blog_index':
     case 'blog_category': return <BlogIndex page={page} />;
-    default: { // static | service | location
+    case 'service': {
       const related = page.content?.related_links || page.content?.related;
-      const kicker = {
-        service: 'Our services',
-        location: 'Areas we serve',
-      }[page.type];
+      return (
+        <>
+          <ServiceHero
+            page={page}
+            form={<LeadForm panel title="Contact Us" />}
+          />
+          <div className="container svc-crumbs">
+            <Breadcrumbs items={crumbsForPage(page)} />
+          </div>
+          <div className="container narrow">
+            <Article content={page.content} bodyHtml={page.body_html} faq={page.faq} h1={page.h1 || page.title} />
+          </div>
+          {/* Mobile: contact card under content when hero aside is hidden */}
+          <div className="container svc-hero__aside svc-hero__aside--mobile">
+            <LeadForm panel title="Contact Us" />
+          </div>
+          <GoogleReviews limit={6} />
+          <RelatedStrip links={related} title="Related services & specialist makes" />
+          <LeadForm />
+        </>
+      );
+    }
+    default: { // static | location
+      const related = page.content?.related_links || page.content?.related;
+      const kicker = page.type === 'location' ? 'Areas we serve' : undefined;
       if (page.path === '/contact/') return <ContactPage page={page} />;
       if (page.path === '/booking/') return <BookingPage page={page} />;
       const about = page.path === '/about/';
@@ -67,7 +90,7 @@ export default function DynamicPage() {
           {page.path !== '/about/' && page.path !== '/thank-you/' ? (
             <RelatedStrip
               links={related}
-              title={page.type === 'service' ? 'Related services & specialist makes' : page.type === 'location' ? 'Services & specialist makes nearby' : 'Explore related pages'}
+              title={page.type === 'location' ? 'Services & specialist makes nearby' : 'Explore related pages'}
             />
           ) : null}
           {page.path !== '/thank-you/' && (

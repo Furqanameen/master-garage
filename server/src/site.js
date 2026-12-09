@@ -28,4 +28,10 @@ export const site = {
     facebook: 'https://www.facebook.com/mastermechanics.ae',
     instagram: 'https://www.instagram.com/mastermechanics.ae/',
   },
+  // Public Google Business profile summary (display only — not AggregateRating schema).
+  googleReviews: {
+    rating: 4.9,
+    countLabel: '80+',
+    label: 'Google reviews',
+  },
 };

@@ -95,6 +95,30 @@ export const PageHero = ({ h1, subtitle, image, kicker, compact = false, breadcr
   );
 };
 
+/**
+ * Service page hero — QS-style split: large H1 + subtitle left, Contact Us form right,
+ * over a full-bleed workshop photo. Breadcrumbs sit under the hero.
+ */
+export function ServiceHero({ page, form }) {
+  const image = page?.hero_image || page?.card_image;
+  return (
+    <section
+      className="pagehero pagehero--service"
+      style={image ? { '--hero': `url(${encodeURI(image)})` } : undefined}
+    >
+      <div className="container svc-hero">
+        <div className="svc-hero__copy">
+          <h1>{page?.h1 || page?.title}</h1>
+          {page?.subtitle ? <p className="pagehero__sub">{page.subtitle}</p> : null}
+        </div>
+        <div className="svc-hero__aside svc-hero__aside--desktop">
+          {form}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /** Render plain text with optional [label](/path/) markdown links. */
 function RichText({ text }) {
   const s = String(text ?? '');

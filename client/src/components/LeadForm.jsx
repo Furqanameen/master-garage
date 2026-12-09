@@ -34,6 +34,8 @@ export default function LeadForm({
   compact = false,
   apply = false,
   centered = false,
+  /** Frosted card for service-hero right column (QS-style). */
+  panel = false,
 }) {
   const { site } = useSite();
   const { pathname } = useLocation();
@@ -102,6 +104,33 @@ export default function LeadForm({
   );
 
   if (compact) return formEl;
+
+  if (panel) {
+    return (
+      <div className="svc-hero__panel" id="booking-panel">
+        <h2>{title || 'Contact Us'}</h2>
+        <form onSubmit={submit} className="lead__form lead__form--panel" noValidate>
+          <Field label="Name*" error={errors.name}>
+            <input value={form.name} onChange={set('name')} required autoComplete="name" aria-invalid={!!errors.name} />
+          </Field>
+          <Field label="Email*" error={errors.email}>
+            <input type="email" value={form.email} onChange={set('email')} required autoComplete="email" aria-invalid={!!errors.email} />
+          </Field>
+          <Field label="Phone*" error={errors.phone}>
+            <input value={form.phone} onChange={set('phone')} required inputMode="tel" autoComplete="tel" aria-invalid={!!errors.phone} />
+          </Field>
+          <Field label="Message*">
+            <textarea rows="4" value={form.message} onChange={set('message')} />
+          </Field>
+          <input className="hp" tabIndex="-1" autoComplete="off" aria-hidden="true" value={form.website} onChange={set('website')} name="website" />
+          <button className="btn" disabled={status.state === 'sending'}>
+            {status.state === 'sending' ? 'Sending…' : 'Submit'}
+          </button>
+          {status.message && <p className={`form-msg form-msg--${status.state}`} role="status">{status.message}</p>}
+        </form>
+      </div>
+    );
+  }
 
   if (centered) {
     return (

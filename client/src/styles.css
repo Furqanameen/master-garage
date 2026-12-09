@@ -109,9 +109,44 @@
 .mm-app .pagehero--compact h1 {font-size: clamp(1.7rem, 4.5vw, 2.6rem);}
 .mm-app .pagehero--compact .pagehero__sub {font-size: 1.02rem;}
 .mm-app .pagehero::before {content: ''; position: absolute; inset: 0; background: rgba(15, 23, 42, .78);}
+.mm-app .pagehero--service {padding: 72px 0 64px; min-height: 560px; display: flex; align-items: center;}
+.mm-app .pagehero--service::before {background: rgba(15, 23, 42, .42);}
 .mm-app .pagehero .container {position: relative;}
 .mm-app .pagehero h1 {color: #fff; margin-bottom: .3em;}
+.mm-app .pagehero--service h1 {font-size: clamp(2rem, 4.2vw, 3.1rem); font-weight: 600; line-height: 1.2; max-width: 18ch; color: #f8f4f1; margin: 0 0 .45em;}
 .mm-app .pagehero__sub {font-size: 1.15rem; max-width: 720px; margin: 0;}
+.mm-app .pagehero--service .pagehero__sub {font-size: clamp(1.02rem, 1.6vw, 1.2rem); line-height: 1.55; max-width: 34rem; color: #f8fafc; text-shadow: 0 1px 12px rgba(15, 23, 42, .35);}
+.mm-app .svc-hero {display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(300px, .9fr); gap: 40px; align-items: center; width: 100%;}
+.mm-app .svc-hero__copy {min-width: 0;}
+.mm-app .svc-hero__aside {min-width: 0;}
+.mm-app .svc-hero__aside--mobile {display: none; padding: 8px 0 28px;}
+.mm-app .svc-hero__panel {background: rgba(255, 255, 255, .85); color: var(--ink); border-radius: 20px; padding: 28px 26px 24px;}
+.mm-app .svc-hero__panel h2 {margin: 0 0 18px; color: #0f172a; font-size: clamp(1.75rem, 2.4vw, 2.35rem); font-weight: 700; line-height: 1.15;}
+.mm-app .svc-crumbs {padding: 18px 0 0;}
+.mm-app .svc-crumbs .breadcrumbs {margin: 0; padding: 0; background: none; backdrop-filter: none;}
+.mm-app .svc-crumbs .breadcrumbs__link {color: var(--brand-dark);}
+.mm-app .svc-crumbs .breadcrumbs__current {color: var(--ink-2);}
+.mm-app .svc-crumbs .breadcrumbs__item:not(:last-child)::after {border-color: rgba(51, 65, 85, .45);}
+.mm-app .reviews__head {display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-end; justify-content: space-between; margin-bottom: 28px;}
+.mm-app .reviews__head h2 {margin: 0 0 .35em;}
+.mm-app .reviews__summary {display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0; color: var(--ink-2);}
+.mm-app .reviews__score {font-size: 2rem; font-weight: 700; color: var(--ink); line-height: 1;}
+.mm-app .reviews__count {color: var(--muted);}
+.mm-app .reviews__via {font-weight: 500; color: var(--muted);}
+.mm-app .reviews__maps {align-self: center;}
+.mm-app .reviews__grid {margin-top: 8px;}
+@media (max-width: 960px) {
+.mm-app .svc-hero {grid-template-columns: 1fr; gap: 0;}
+.mm-app .svc-hero__aside--desktop {display: none;}
+.mm-app .svc-hero__aside--mobile {display: block; max-width: 480px;}
+.mm-app .pagehero--service {min-height: 380px; padding: 56px 0 48px; align-items: flex-end;}
+.mm-app .pagehero--service h1 {max-width: none;}
+}
+@media (max-width: 640px) {
+.mm-app .pagehero--service {padding: 44px 0 36px; min-height: 320px;}
+.mm-app .svc-hero__aside--mobile {max-width: none;}
+.mm-app .reviews__score {font-size: 1.6rem;}
+}
 .mm-app .kicker {text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; font-weight: 600; color: var(--brand); margin: 0 0 .5em;}
 /* sections */
 .mm-app .section {padding: 64px 0;}
@@ -298,6 +333,15 @@
 .mm-app .lead__form--light label {color: var(--ink-2);}
 .mm-app .lead__form--light .form-msg--ok {color: #15803d;}
 .mm-app .lead__form--light .form-msg--error {color: #b91c1c;}
+.mm-app .lead__form--panel {grid-template-columns: 1fr; gap: 12px;}
+.mm-app .lead__form--panel label {color: #0f172a; font-size: .95rem; font-weight: 600; grid-column: 1 / -1;}
+.mm-app .lead__form--panel input, .mm-app .lead__form--panel textarea {border: 1px solid #d1d5db; border-radius: 4px; padding: 11px 12px; background: #fff;}
+.mm-app .lead__form--panel textarea {min-height: 96px;}
+.mm-app .lead__form--panel .btn {width: 100%; justify-self: stretch; grid-column: 1 / -1; border-radius: 8px; margin-top: 4px;}
+.mm-app .lead__form--panel .form-msg {grid-column: 1 / -1;}
+.mm-app .lead__form--panel .form-msg--ok {color: #15803d;}
+.mm-app .lead__form--panel .form-msg--error {color: #b91c1c;}
+.mm-app .lead__form--panel .lead__err {color: #b91c1c;}
 .mm-app .tabs {display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 20px 0 8px;}
 .mm-app .tabs__btn {background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 8px 18px; font: 600 .95rem Inter, sans-serif; cursor: pointer; color: var(--ink);}
 .mm-app .tabs__btn--on, .mm-app .tabs__btn:hover {background: var(--ink); color: #fff; border-color: var(--ink);}
