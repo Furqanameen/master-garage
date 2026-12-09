@@ -63,7 +63,7 @@ export function ServiceForm() {
     if (!id) {
       setForm({
         h1: '', title: '', slug: '', nav_label: '', subtitle: '', meta_description: '',
-        card_image: '', body_html: '', in_menu: true, published: true, sort_order: 50,
+        card_image: '', body_html: '', faq: [], in_menu: true, published: true, sort_order: 50,
       });
       return;
     }
@@ -72,6 +72,7 @@ export function ServiceForm() {
         ...r,
         slug: r.path.replace(/^\/|\/$/g, ''),
         body_html: r.body_html || '',
+        faq: Array.isArray(r.faq) ? r.faq.map((f) => ({ q: f.q || f.question || '', a: f.a || f.answer || '' })) : [],
       });
     }).catch((e) => setError(e.message));
   }, [id]);
@@ -121,6 +122,7 @@ export function ServiceForm() {
       <label>Body (Visual or Source)
         <Editor key={id || 'new'} value={form.body_html} onChange={(html) => setForm((f) => ({ ...f, body_html: html }))} />
       </label>
+      <FaqEditor items={form.faq || []} onChange={(faq) => setForm((f) => ({ ...f, faq }))} />
       <div className="adm-checks">
         <label><input type="checkbox" checked={!!form.in_menu} onChange={set('in_menu')} /> Show in Services menu</label>
         <label><input type="checkbox" checked={!!form.published} onChange={set('published')} /> Published</label>
@@ -167,3 +169,38 @@ export function ServiceShow() {
     </>
   );
 }
+
+/**
+ * FAQ list for a page. Shown on the page under the body and used for FAQPage JSON-LD.
+ * Plain text; links can be written as [label](/path/).
+ */
+export function FaqEditor({ items, onChange }) {
+  const update = (i, key, value) => onChange(items.map((f, j) => (j === i ? { ...f, [key]: value } : f)));
+  const remove = (i) => onChange(items.filter((_, j) => j !== i));
+  const move = (i, d) => {
+    const j = i + d;
+    if (j < 0 || j >= items.length) return;
+    const next = items.slice();
+    [next[i], next[j]] = [next[j], next[i]];
+    onChange(next);
+  };
+  return (
+    <fieldset className="adm-faq">
+      <legend>FAQs ({items.length})</legend>
+      <p className="adm-muted">Shown under the page content and used for Google's FAQ markup. Plain text; links as [label](/path/).</p>
+      {items.map((f, i) => (
+        <div className="adm-faq__item" key={i}>
+          <label>Question {i + 1}<input value={f.q} maxLength={300} onChange={(e) => update(i, 'q', e.target.value)} /></label>
+          <label>Answer<textarea rows="3" value={f.a} maxLength={1500} onChange={(e) => update(i, 'a', e.target.value)} /></label>
+          <div className="adm-actions">
+            <button type="button" className="adm-btn adm-btn--ghost" onClick={() => move(i, -1)} disabled={i === 0}>Up</button>
+            <button type="button" className="adm-btn adm-btn--ghost" onClick={() => move(i, 1)} disabled={i === items.length - 1}>Down</button>
+            <button type="button" className="adm-btn adm-btn--danger" onClick={() => remove(i)}>Remove</button>
+          </div>
+        </div>
+      ))}
+      <button type="button" className="adm-btn adm-btn--ghost" onClick={() => onChange([...items, { q: '', a: '' }])}>Add FAQ</button>
+    </fieldset>
+  );
+}
+
