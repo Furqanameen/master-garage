@@ -2,7 +2,7 @@ import { query } from './db.js';
 import { foldLookalikes } from './lib/html.js';
 import { enrichLocationPage } from './locationCopy.js';
 import {
-  ALL_REDIRECTS, redirectFor, shouldNoindexPath, hasUnresolvedOwnerMarkers,
+  ALL_REDIRECTS, redirectFor, shouldNoindexPath, hasUnresolvedOwnerMarkers, rewriteInternalLinks,
 } from './seoPlan.js';
 
 const PAGE_COLS = `id, path, type, nav_label, in_menu, title, meta_description, h1, subtitle,
@@ -69,7 +69,7 @@ export async function getPost(category, slug) {
         AND translate(category_slug, U&'\\0430', 'a') = $1`,
     [foldLookalikes(category), slug],
   );
-  return rows[0] || null;
+  return withFinalLinks(rows[0] || null);
 }
 
 export async function listPosts(category) {
@@ -110,7 +110,7 @@ export async function getJob(slug, { includeInactive = false } = {}) {
     `SELECT ${JOB_COLS} FROM jobs WHERE slug = $1 ${includeInactive ? '' : 'AND published'}`,
     [slug],
   );
-  return rows[0] ? { ...rows[0], path: jobPath(rows[0]) } : null;
+  return rows[0] ? withFinalLinks({ ...rows[0], path: jobPath(rows[0]) }) : null;
 }
 
 function pageHasOwnerMarkers(page) {
@@ -118,9 +118,13 @@ function pageHasOwnerMarkers(page) {
   return hasUnresolvedOwnerMarkers(blob);
 }
 
+/** Served copy with internal links resolved past redirects (stored HTML untouched). */
+const withFinalLinks = (row) => (row && row.body_html ? { ...row, body_html: rewriteInternalLinks(row.body_html) } : row);
+
 function withPageExtras(page) {
   if (!page) return page;
   let out = page.type === 'location' ? enrichLocationPage(page) : page;
+  out = withFinalLinks(out);
   if (shouldNoindexPath(out.path) || pageHasOwnerMarkers(out)) {
     out = { ...out, noindex: true };
   }
