@@ -121,5 +121,8 @@ export const KEEP_AREA_PATHS = [
 
 export const OWNER_MARKER_RE = /\{\{(OWNER|VERIFY):[^}]+\}\}/g;
 export function hasUnresolvedOwnerMarkers(text = '') {
+  // OWNER_MARKER_RE is global (/g), so .test() on it is stateful (lastIndex) and alternates
+  // true/false for the same text. Reset before testing so the result is deterministic.
+  OWNER_MARKER_RE.lastIndex = 0;
   return OWNER_MARKER_RE.test(String(text));
 }

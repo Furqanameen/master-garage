@@ -13,6 +13,7 @@ import { pool } from './db.js';
 import { loadAdminAuth } from './auth.js';
 import { normalisePath, encodePath } from './lib/html.js';
 import { inject } from './lib/inject.js';
+import { bootScriptTag } from './lib/boot.js';
 import { redact } from './lib/safe.js';
 import mediaRedirects from './mediaRedirects.json' with { type: 'json' };
 
@@ -54,6 +55,8 @@ app.get('/healthz', async (_req, res) => {
 });
 
 /* ---- API ---- */
+// JSON endpoints are never pages: keep them out of the index even if a URL leaks into a crawl.
+app.use('/api', (_req, res, next) => { res.set('X-Robots-Tag', 'noindex, nofollow'); next(); });
 app.use('/api/admin', admin);
 app.use('/api', api);
 
@@ -68,7 +71,7 @@ app.get('/sitemap.xml', async (_req, res, next) => {
 app.get('/sitemap_index.xml', (_req, res) => {
   res.type('application/xml').set('Cache-Control', 'public, max-age=3600').send(buildSitemapIndex());
 });
-app.get(['/post-sitemap.xml', '/page-sitemap.xml', '/wp-sitemap.xml', '/wp-sitemap-posts-post-1.xml'], (_req, res) => {
+app.get(['/post-sitemap.xml', '/page-sitemap.xml', '/category-sitemap.xml', '/wp-sitemap.xml', '/wp-sitemap-posts-post-1.xml'], (_req, res) => {
   res.redirect(301, '/sitemap.xml');
 });
 app.get(['/feed', '/feed/', '/comments/feed', '/comments/feed/'], (_req, res) => {
@@ -152,7 +155,7 @@ app.get('*', async (req, res, next) => {
     if (normal === '/thank-you/' || route.head?.includes('noindex')) {
       res.set('X-Robots-Tag', 'noindex, follow');
     }
-    const out = inject(html, route.head, route.fallback);
+    const out = inject(html, `${route.head}\n    ${bootScriptTag(route.boot)}`, route.fallback);
     res.status(route.status).set('Cache-Control', 'public, max-age=300').type('html').send(out);
   } catch (e) { next(e); }
 });

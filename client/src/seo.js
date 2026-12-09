@@ -11,10 +11,15 @@ function setMeta(selector, create, value) {
 /**
  * Keeps <title>/description/canonical/og tags in sync on client-side navigation.
  * (On first load the server has already injected them, so crawlers see them without running JS.)
+ * Pass `skip` while data is loading or failed for a reason other than 404, so a transient or
+ * crawler-blocked request can never rewrite the page to noindex or remove its canonical.
  */
-export function useSeo({ title, description, canonicalPath, image, noindex }) {
+export function useSeo({ title, description, canonicalPath, image, noindex, skip = false }) {
   const { site } = useSite();
   useEffect(() => {
+    // While loading, or after a failed (non-404) request, leave the server-rendered <head> alone:
+    // it already has the correct title, canonical and robots for this URL.
+    if (skip) return;
     if (title) document.title = title;
     const origin = window.location.origin;
     const rawImg = image || site?.defaultOgImage;
@@ -33,5 +38,5 @@ export function useSeo({ title, description, canonicalPath, image, noindex }) {
     setMeta('meta[name="twitter:image"]', { tag: 'meta', attrs: { name: 'twitter:image' }, valueAttr: 'content' }, absImg);
     setMeta('meta[name="robots"]', { tag: 'meta', attrs: { name: 'robots' }, valueAttr: 'content' },
       noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1');
-  }, [title, description, canonicalPath, image, noindex, site]);
+  }, [title, description, canonicalPath, image, noindex, site, skip]);
 }

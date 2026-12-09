@@ -1,5 +1,5 @@
 import { useLocation } from 'react-router-dom';
-import { useApi } from '../api.js';
+import { useApi, isNotFound } from '../api.js';
 import { useSeo } from '../seo.js';
 import { PageHero, ServiceHero, Article, RelatedStrip, ContactDetails, Breadcrumbs } from '../components/Content.jsx';
 import LeadForm from '../components/LeadForm.jsx';
@@ -8,6 +8,7 @@ import { crumbsForPage } from '../breadcrumbs.js';
 import Home from './Home.jsx';
 import { ServicesIndex, SpareParts, FaqPage, GalleryPage, BlogIndex, SpecializationsIndex, CareersIndex, BrandPage, ContactPage, BookingPage } from './Lists.jsx';
 import NotFound from './NotFound.jsx';
+import ServerContent from '../components/ServerContent.jsx';
 
 const withSlash = (p) => (p.endsWith('/') ? p : p + '/');
 
@@ -16,16 +17,21 @@ export default function DynamicPage() {
   const path = withSlash(pathname);
   const { data: page, error, loading } = useApi(`/page?path=${encodeURIComponent(path)}`);
 
+  const notFound = isNotFound(error);
+
   useSeo({
-    title: page?.title || (error ? 'Page not found – Master Mechanics' : undefined),
+    title: page?.title || (notFound ? 'Page not found – Master Mechanics' : undefined),
     description: page?.meta_description,
     canonicalPath: page?.path,
     image: page?.hero_image || page?.card_image,
-    noindex: !!error || page?.noindex,
+    noindex: notFound || !!page?.noindex,
+    // Only a real 404 may change robots/canonical; otherwise keep the server's <head>.
+    skip: loading || (!!error && !notFound),
   });
 
-  if (loading) return <div className="container loading" aria-busy="true">Loading…</div>;
-  if (error?.status === 404 || !page) return <NotFound />;
+  if (loading) return <ServerContent />;
+  if (notFound) return <NotFound />;
+  if (error || !page) return <ServerContent failed />;
 
   switch (page.type) {
     case 'home': return <Home page={page} />;

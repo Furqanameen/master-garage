@@ -5,6 +5,7 @@ import { getPageByPath, getPost, listPagesByType, getNav, postPath, listPosts, l
 import { foldLookalikes, rewriteMediaUrl } from './lib/html.js';
 import { shouldNoindexPath, finalUrl } from './seoPlan.js';
 import { richTextToHtml } from './lib/richText.js';
+import { buildBoot, pageKey, postKey, jobKey, listKeysForPage } from './lib/boot.js';
 
 function publicUrl(p = '') {
   if (!p) return p;
@@ -563,6 +564,7 @@ export async function resolveRoute(path) {
       const canonical = jobPath(job);
       return {
         status: 200,
+        boot: await buildBoot({ primary: { [jobKey(job.slug)]: job } }),
         canonicalPath: canonical,
         head: headHtml({
           title: job.seo_title || job.title,
@@ -589,6 +591,8 @@ export async function resolveRoute(path) {
     const canonical = postPath(post);
     return {
       status: 200,
+      // Same shape as GET /api/post (route handler adds `path`).
+      boot: await buildBoot({ primary: { [postKey(post.category_slug, post.slug)]: { ...post, path: canonical } } }),
       canonicalPath: canonical,
       head: headHtml({
         title: post.seo_title || `${post.title}`.slice(0, 60),
@@ -615,6 +619,8 @@ async function resolvePage(path) {
   const noindex = !!(page.noindex || shouldNoindexPath(page.path));
   return {
     status: 200,
+    // Same object GET /api/page returns (raw page, not the FAQ-merged copy used for JSON-LD).
+    boot: await buildBoot({ primary: { [pageKey(page.path)]: page }, listKeys: listKeysForPage(page) }),
     canonicalPath: page.path,
     head: headHtml({
       title: page.title,
@@ -629,9 +635,11 @@ async function resolvePage(path) {
   };
 }
 
-function notFound(path = '/404/') {
+async function notFound(path = '/404/') {
   return {
     status: 404,
+    // Site + nav only, so the header/footer render; no page entry, the client shows its 404 view.
+    boot: await buildBoot(),
     canonicalPath: path,
     head: headHtml({
       title: `Page not found - ${site.shortName}`,

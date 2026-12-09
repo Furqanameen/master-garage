@@ -1,11 +1,12 @@
 import { useParams } from 'react-router-dom';
 import { Link } from '../components/Link.jsx';
-import { useApi } from '../api.js';
+import { useApi, isNotFound } from '../api.js';
 import { useSeo } from '../seo.js';
 import { PageHero } from '../components/Content.jsx';
 import { crumbsForJob } from '../breadcrumbs.js';
 import LeadForm from '../components/LeadForm.jsx';
 import NotFound from './NotFound.jsx';
+import ServerContent from '../components/ServerContent.jsx';
 
 export default function JobPost() {
   const { slug } = useParams();
@@ -15,11 +16,13 @@ export default function JobPost() {
     title: job?.seo_title || job?.title,
     description: job?.meta_description || job?.excerpt,
     canonicalPath: job?.path,
-    noindex: !!error,
+    noindex: isNotFound(error),
+    skip: loading || (!!error && !isNotFound(error)),
   });
 
-  if (loading) return <div className="container loading" aria-busy="true">Loading…</div>;
-  if (error || !job) return <NotFound />;
+  if (loading) return <ServerContent />;
+  if (isNotFound(error)) return <NotFound />;
+  if (error || !job) return <ServerContent failed />;
 
   return (
     <>
