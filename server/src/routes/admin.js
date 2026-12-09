@@ -13,6 +13,7 @@ import { cleanHtml } from '../lib/html.js';
 import { contentToHtml, slugify, servicePath } from '../lib/contentHtml.js';
 import { postPath, listLeads, getLead, deleteLead } from '../data.js';
 import { intId, publicError, redact, safeMediaUrl, stripCaptureFields, RESERVED_SLUGS } from '../lib/safe.js';
+import { cleanFaq } from '../lib/faq.js';
 
 export const admin = Router();
 const wrap = (fn) => (req, res, next) => fn(req, res, next).catch(next);
@@ -140,7 +141,7 @@ admin.get('/services/:id', wrap(async (req, res) => {
   const id = intId(req.params.id);
   if (!id) return res.status(400).json({ error: 'Invalid id.' });
   const { rows } = await query(
-    `SELECT id, path, type, nav_label, in_menu, title, meta_description, h1, subtitle, card_image, content, body_html, published, sort_order, updated_at
+    `SELECT id, path, type, nav_label, in_menu, title, meta_description, h1, subtitle, card_image, content, body_html, faq, published, sort_order, updated_at
        FROM pages WHERE id = $1 AND type = 'service'`,
     [id],
   );
@@ -168,6 +169,7 @@ function serviceFields(b) {
     subtitle: String(b.subtitle || '').trim().slice(0, 240) || null,
     card_image: safeMediaUrl(b.card_image),
     body_html: cleanBody(b.body_html),
+    faq: cleanFaq(b.faq),
     in_menu: b.in_menu !== false,
     published: b.published !== false,
     sort_order: Number.isFinite(+b.sort_order) ? Math.max(0, Math.min(9999, +b.sort_order)) : 50,
@@ -178,10 +180,10 @@ admin.post('/services', wrap(async (req, res) => {
   const f = serviceFields(req.body || {});
   try {
     const { rows } = await query(
-      `INSERT INTO pages (path, type, nav_label, in_menu, title, meta_description, h1, subtitle, card_image, body_html, published, sort_order)
-       VALUES ($1,'service',$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)
-       RETURNING id, path, type, nav_label, in_menu, title, meta_description, h1, subtitle, card_image, content, body_html, published, sort_order, updated_at`,
-      [f.path, f.nav_label, f.in_menu, f.title, f.meta_description, f.h1, f.subtitle, f.card_image, f.body_html, f.published, f.sort_order],
+      `INSERT INTO pages (path, type, nav_label, in_menu, title, meta_description, h1, subtitle, card_image, body_html, published, sort_order, faq)
+       VALUES ($1,'service',$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12::jsonb)
+       RETURNING id, path, type, nav_label, in_menu, title, meta_description, h1, subtitle, card_image, content, body_html, faq, published, sort_order, updated_at`,
+      [f.path, f.nav_label, f.in_menu, f.title, f.meta_description, f.h1, f.subtitle, f.card_image, f.body_html, f.published, f.sort_order, JSON.stringify(f.faq || [])],
     );
     res.status(201).json(serviceBody(rows[0]));
   } catch (e) {
@@ -199,6 +201,7 @@ admin.put('/services/:id', wrap(async (req, res) => {
     const { rows } = await query(
       `UPDATE pages SET path=$2, nav_label=$3, in_menu=$4, title=$5, meta_description=$6, h1=$7, subtitle=$8,
               card_image=$9, body_html=$10, published=$11, sort_order=$12, updated_at=now(),
+              faq = COALESCE($13::jsonb, faq),
               content = CASE
                 WHEN $10::text IS NULL OR btrim($10::text) = '' THEN content
                 ELSE jsonb_strip_nulls(jsonb_build_object(
@@ -208,8 +211,9 @@ admin.put('/services/:id', wrap(async (req, res) => {
                 ))
               END
         WHERE id=$1 AND type='service'
-        RETURNING id, path, type, nav_label, in_menu, title, meta_description, h1, subtitle, card_image, content, body_html, published, sort_order, updated_at`,
-      [id, f.path, f.nav_label, f.in_menu, f.title, f.meta_description, f.h1, f.subtitle, f.card_image, f.body_html, f.published, f.sort_order],
+        RETURNING id, path, type, nav_label, in_menu, title, meta_description, h1, subtitle, card_image, content, body_html, faq, published, sort_order, updated_at`,
+      [id, f.path, f.nav_label, f.in_menu, f.title, f.meta_description, f.h1, f.subtitle, f.card_image, f.body_html, f.published, f.sort_order,
+        f.faq === undefined ? null : JSON.stringify(f.faq)],
     );
     if (!rows[0]) return res.status(404).json({ error: 'Service not found.' });
     res.json(serviceBody(rows[0]));

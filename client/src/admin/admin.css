@@ -66,3 +66,10 @@
   .adm-side__foot { margin-top:0; flex-direction:row; }
   .adm-main { padding:20px 16px 80px; }
 }
+
+/* FAQ editor */
+.adm-faq {border: 1px solid #d6dae1; border-radius: 10px; padding: 14px 16px; margin: 8px 0 16px; display: grid; gap: 12px;}
+.adm-faq legend {font-weight: 600; padding: 0 6px;}
+.adm-faq__item {border-top: 1px solid #eceff3; padding-top: 12px; display: grid; gap: 8px;}
+.adm-faq__item:first-of-type {border-top: 0; padding-top: 0;}
+
