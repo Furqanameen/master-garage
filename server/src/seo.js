@@ -92,7 +92,8 @@ export function businessLd() {
       closes: '19:00',
     }],
     areaServed: ['Dubai Investment Park', 'DIP 2', 'South Dubai', 'Jebel Ali', 'Dubai South', 'Dubai'],
-    sameAs: [...Object.values(site.social), site.mapUrl],
+    // sameAs = official profiles only. mapUrl is a Maps *search* URL, not a profile (still used for hasMap).
+    sameAs: Object.values(site.social),
   };
 }
 
