@@ -462,7 +462,21 @@ async function pageFallback(page) {
       body += faqHtml(page.faq);
     } else {
       body += `<p>${escapeHtml(c.hero?.sub || '')}</p>`;
-      body += (c.services || []).map((s) => `<h2>${escapeHtml(s.title)}</h2><p>${escapeHtml(s.text)}</p>`).join('');
+      // Mirror what the React home page renders, so the first HTML response carries the same
+      // content, links and FAQ that the FAQPage JSON-LD describes.
+      if (c.why?.items?.length) {
+        body += `<h2>${escapeHtml(c.why.title || 'Why Choose Us')}</h2>`;
+        if (c.why.intro) body += `<p>${escapeHtml(c.why.intro)}</p>`;
+        body += c.why.items.map((i) => `<h3>${escapeHtml(i.title)}</h3><p>${escapeHtml(i.text)}</p>`).join('');
+      }
+      if ((c.services || []).length) {
+        body += `<h2>${escapeHtml(c.servicesTitle || 'Our Services')}</h2>`;
+        body += c.services.map((s) => `<h3><a href="${escapeHtml(encodePath(s.path))}">${escapeHtml(s.title)}</a></h3><p>${escapeHtml(s.text)}</p>`).join('');
+      }
+      if (c.closing) body += `<p>${escapeHtml(c.closing)}</p>`;
+      const rl = (c.related_links || []).filter((l) => l?.href && l?.text);
+      if (rl.length) body += li(rl.map((l) => `<a href="${escapeHtml(encodePath(l.href))}">${escapeHtml(l.text)}</a>`));
+      body += faqHtml(page.faq);
     }
   } else if (page.type === 'services_index') {
     const all = await listPagesByType('service');

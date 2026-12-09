@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import LeadForm from '../components/LeadForm.jsx';
 import { brandHref } from '../brandLinks.js';
+import { Faq } from '../components/Content.jsx';
 
 const Stars = ({ n }) => <span className="stars" aria-label={`${n} out of 5`}>{'★'.repeat(n)}{'☆'.repeat(5 - n)}</span>;
 
@@ -46,6 +47,8 @@ export default function Home({ page }) {
   const services = Array.isArray(c.services) ? c.services : [];
   const testimonials = Array.isArray(c.testimonials) ? c.testimonials : [];
   const brandStrip = Array.isArray(c.brandStrip) ? c.brandStrip : [];
+  const faq = Array.isArray(page?.faq) ? page.faq : [];
+  const relatedLinks = Array.isArray(c.related_links) ? c.related_links.filter((l) => l?.href && l?.text) : [];
   const { hash } = useLocation();
   const navigate = useNavigate();
   useEffect(() => {
@@ -141,6 +144,29 @@ export default function Home({ page }) {
                 </article>
               ))}
             </div>
+          </div>
+        </section>
+      ) : null}
+
+      {(c.closing || relatedLinks.length) ? (
+        <section className="section">
+          <div className="container narrow">
+            {c.closing ? <p className="center lead-p">{c.closing}</p> : null}
+            {relatedLinks.length ? (
+              <ul className="chips-list">
+                {relatedLinks.map((l) => (
+                  <li key={l.href}><Link to={l.href}>{l.text}</Link></li>
+                ))}
+              </ul>
+            ) : null}
+          </div>
+        </section>
+      ) : null}
+
+      {faq.length ? (
+        <section className="section section--alt">
+          <div className="container narrow">
+            <Faq items={faq} title={c.faqTitle || 'Car service questions'} />
           </div>
         </section>
       ) : null}
