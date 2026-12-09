@@ -99,6 +99,8 @@ export const PLAN_REDIRECTS = {
   '/blog/care-tips/how-expert-car-repair-services-improve-vehicle-lifespan/': '/blog/care-tips/common-car-problems-only-an-expert-repair-service-can-fix/',
   '/blog/care-tips/common-car-problems-that-an-auto-workshop-can-solve-efficiently/': '/blog/care-tips/common-car-problems-only-an-expert-repair-service-can-fix/',
   '/blog/care-tips/what-sets-the-best-auto-workshops-apart-from-the-rest/': '/blog/care-tips/common-car-problems-only-an-expert-repair-service-can-fix/',
+  // Briefly live on 10 Dec after an 80-character slug cut; the post keeps its original 82-character URL.
+  '/blog/care-tips/how-often-should-you-get-your-brakes-checked-a-complete-guide-to-brake-maintenan/': '/blog/care-tips/how-often-should-you-get-your-brakes-checked-a-complete-guide-to-brake-maintenance/',
 };
 
 /** Cyrillic WP typos */

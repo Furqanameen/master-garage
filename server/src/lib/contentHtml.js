@@ -28,7 +28,10 @@ export function slugify(s = '') {
     .replace(/[\s_]+/g, '-')
     .replace(/-+/g, '-')
     .replace(/^-|-$/g, '')
-    .slice(0, 80);
+    // 120, not 80: existing WordPress post slugs run up to 82 characters, and cutting them on
+    // save silently changed a live URL (brakes guide, 10 Dec 2026).
+    .slice(0, 120)
+    .replace(/-$/, '');
 }
 
 export function servicePath(slug) {
