@@ -30,7 +30,19 @@ const absPath = (p) => config.siteUrl + encodePath(p);
 const trunc = (s = '', n = 300) => (s.length > n ? s.slice(0, n - 1).trimEnd() + '…' : s);
 const stripTags = (h = '') => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 
-/* ---------- JSON-LD ---------- */
+/* ---------- JSON-LD ----------
+ * Every page carries a small, connected set of nodes linked by @id:
+ *   WebSite (#website) ← WebPage (<url>#webpage) → BreadcrumbList (<url>#breadcrumb)
+ *   AutoRepair (#business) is the publisher / provider everywhere.
+ *   Main entity per page type: Service, BlogPosting, JobPosting, ItemList, FAQPage.
+ * Only facts confirmed by the owner go in here: no ratings, reviews, prices or
+ * certifications (the Google rating shown on the site is display only).
+ */
+
+const BUSINESS_ID = () => `${config.siteUrl}/#business`;
+const WEBSITE_ID = () => `${config.siteUrl}/#website`;
+const ref = (id) => ({ '@id': id });
+const pageUrl = (p) => absPath(p);
 
 function postalAddress() {
   return {
@@ -50,19 +62,25 @@ function geoLd() {
   };
 }
 
+const DUBAI = { '@type': 'City', name: 'Dubai', containedInPlace: { '@type': 'Country', name: 'United Arab Emirates' } };
+
 export function businessLd() {
   return {
     '@context': 'https://schema.org',
     '@type': 'AutoRepair',
-    '@id': `${config.siteUrl}/#business`,
+    '@id': BUSINESS_ID(),
     name: site.name,
+    legalName: site.name,
     alternateName: site.shortName,
     url: config.siteUrl + '/',
-    logo: abs(site.logo),
-    image: abs(site.defaultOgImage),
-    telephone: [site.mobile, site.landline],
+    logo: { '@type': 'ImageObject', url: abs(site.logo) },
+    image: [abs(site.defaultOgImage), abs(site.logo)],
+    description: 'Car service and repair workshop in Dubai Investment Park 2 (DIP 2), Dubai: diagnostics, maintenance, engine, gearbox, AC, electrical, brakes, suspension, denting and painting for German, Japanese, American and Chinese makes, including hybrids and EVs.',
+    // A single main number (Google expects one); the landline stays on its own ContactPoint.
+    telephone: site.mobile,
     email: site.email,
     priceRange: '$$',
+    currenciesAccepted: 'AED',
     address: postalAddress(),
     geo: geoLd(),
     hasMap: site.mapUrl,
@@ -91,41 +109,78 @@ export function businessLd() {
       opens: '09:00',
       closes: '19:00',
     }],
-    areaServed: ['Dubai Investment Park', 'DIP 2', 'South Dubai', 'Jebel Ali', 'Dubai South', 'Dubai'],
+    // Areas with their own page, plus Sharjah and Ajman (inside the confirmed pickup range).
+    areaServed: [
+      { '@type': 'Place', name: 'Dubai Investment Park (DIP 1 and DIP 2)' },
+      { '@type': 'Place', name: 'Jebel Ali' },
+      { '@type': 'Place', name: 'Dubai South' },
+      { '@type': 'Place', name: 'Arabian Ranches' },
+      { '@type': 'Place', name: 'The Green Community' },
+      DUBAI,
+      { '@type': 'City', name: 'Sharjah' },
+      { '@type': 'City', name: 'Ajman' },
+    ],
     // sameAs = official profiles only. mapUrl is a Maps *search* URL, not a profile (still used for hasMap).
     sameAs: Object.values(site.social),
   };
 }
 
+export function websiteLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': WEBSITE_ID(),
+    url: config.siteUrl + '/',
+    name: site.shortName,
+    alternateName: site.name,
+    inLanguage: 'en',
+    publisher: ref(BUSINESS_ID()),
+  };
+}
+
+// Reference to the business with the fields Google wants inline (name, address) for
+// Service.provider / JobPosting.hiringOrganization; @id ties it to the full node.
 function providerRef() {
   return {
     '@type': 'AutoRepair',
-    '@id': `${config.siteUrl}/#business`,
+    '@id': BUSINESS_ID(),
     name: site.name,
     telephone: site.mobile,
-    email: site.email,
     address: postalAddress(),
-    geo: geoLd(),
     url: config.siteUrl + '/',
   };
 }
 
-const faqLd = (faq) =>
+function orgRef() {
+  return {
+    '@type': 'Organization',
+    '@id': BUSINESS_ID(),
+    name: site.name,
+    url: config.siteUrl + '/',
+    logo: { '@type': 'ImageObject', url: abs(site.logo) },
+  };
+}
+
+const faqLd = (faq, path) =>
   faq?.length
     ? {
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
-        mainEntity: faq.map((f) => ({
-          '@type': 'Question',
-          name: f.q || f.question,
-          acceptedAnswer: { '@type': 'Answer', text: f.a || f.answer },
-        })),
+        ...(path ? { '@id': `${pageUrl(path)}#faq`, url: pageUrl(path), isPartOf: ref(WEBSITE_ID()) } : {}),
+        mainEntity: faq
+          .filter((f) => (f.q || f.question) && (f.a || f.answer))
+          .map((f) => ({
+            '@type': 'Question',
+            name: stripTags(f.q || f.question),
+            acceptedAnswer: { '@type': 'Answer', text: f.a || f.answer },
+          })),
       }
     : null;
 
-const breadcrumbLd = (items) => ({
+const breadcrumbLd = (items, path) => ({
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
+  ...(path ? { '@id': `${pageUrl(path)}#breadcrumb` } : {}),
   itemListElement: items.map((it, i) => ({
     '@type': 'ListItem',
     position: i + 1,
@@ -133,6 +188,26 @@ const breadcrumbLd = (items) => ({
     item: it.path ? absPath(it.path) : undefined,
   })),
 });
+
+function webPageLd({ path, type = 'WebPage', name, description, image, hasCrumbs, mainEntity, aboutBusiness = true, extra = {} }) {
+  const url = pageUrl(path);
+  return {
+    '@context': 'https://schema.org',
+    '@type': type,
+    '@id': `${url}#webpage`,
+    url,
+    name,
+    description: description || undefined,
+    inLanguage: 'en',
+    isPartOf: ref(WEBSITE_ID()),
+    ...(aboutBusiness ? { about: ref(BUSINESS_ID()) } : {}),
+    publisher: ref(BUSINESS_ID()),
+    ...(image ? { primaryImageOfPage: { '@type': 'ImageObject', url: abs(image) } } : {}),
+    ...(hasCrumbs ? { breadcrumb: ref(`${url}#breadcrumb`) } : {}),
+    ...(mainEntity ? { mainEntity: ref(mainEntity) } : {}),
+    ...extra,
+  };
+}
 
 const SPEC_HUB = {
   Chinese: { name: 'Chinese cars', path: '/chinese-car-service-dip/' },
@@ -190,89 +265,116 @@ function breadcrumbHtml(items = []) {
   return `<nav aria-label="Breadcrumb"><ol>${parts.join('')}</ol></nav>`;
 }
 
-function pageLd(page) {
-  const out = [];
-  const crumbs = crumbsForPage(page);
-  if (crumbs.length) out.push(breadcrumbLd(crumbs));
+const WEBPAGE_TYPE = {
+  contact: 'ContactPage',
+  about: 'AboutPage',
+  services_index: 'CollectionPage',
+  specializations_index: 'CollectionPage',
+  blog_index: 'CollectionPage',
+  blog_category: 'CollectionPage',
+  gallery: 'CollectionPage',
+  careers_index: 'CollectionPage',
+};
 
-  if (page.type === 'service' || page.type === 'brand' || page.type === 'specialization') {
-    const isSpec = page.type === 'brand' || page.type === 'specialization';
+function itemListLd(path, items = []) {
+  if (!items.length) return null;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    '@id': `${pageUrl(path)}#list`,
+    numberOfItems: items.length,
+    itemListElement: items.map((it, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: it.nav_label || it.h1 || it.title,
+      url: absPath(it.path),
+    })),
+  };
+}
+
+// `lists` (optional): { items: [{path, nav_label, h1, title}] } for index pages.
+function pageLd(page, lists = {}) {
+  const out = [];
+  const path = page.path;
+  const url = pageUrl(path);
+  const crumbs = crumbsForPage(page);
+  const name = page.h1 || page.title;
+  let mainEntity = null;
+  const extra = {};
+
+  if (page.type === 'service' || page.type === 'brand' || page.type === 'specialization' || page.type === 'spare_parts') {
+    const label = page.nav_label || page.h1;
+    const serviceType = page.type === 'spare_parts'
+      ? 'Automotive spare parts supply and fitting'
+      : page.type === 'service' ? label : `${label} service and repair`;
+    mainEntity = `${url}#service`;
     out.push({
       '@context': 'https://schema.org',
       '@type': 'Service',
-      name: page.h1 || page.title,
+      '@id': mainEntity,
+      name,
       description: page.meta_description || undefined,
-      url: absPath(page.path),
-      serviceType: isSpec ? `${page.nav_label || page.h1} specialist` : (page.nav_label || page.h1),
-      category: isSpec ? 'Specialize' : 'Services',
-      areaServed: {
-        '@type': 'Place',
-        name: 'Dubai Investment Park 2, Dubai',
-        address: postalAddress(),
-        geo: geoLd(),
-      },
+      url,
+      serviceType,
       provider: providerRef(),
-      ...(isSpec ? { brand: { '@type': 'Brand', name: page.nav_label || page.h1 } } : {}),
+      areaServed: DUBAI,
+      availableChannel: {
+        '@type': 'ServiceChannel',
+        serviceLocation: { '@type': 'Place', name: site.name, address: postalAddress(), geo: geoLd() },
+        servicePhone: { '@type': 'ContactPoint', telephone: site.mobile, contactType: 'customer service' },
+      },
+      ...(page.hero_image || page.card_image ? { image: abs(page.hero_image || page.card_image) } : {}),
+      // Only a single make gets a Brand; group hubs ("German cars") are not brands.
+      ...(page.type === 'brand' ? { brand: { '@type': 'Brand', name: label } } : {}),
+      mainEntityOfPage: ref(`${url}#webpage`),
     });
   }
   if (page.type === 'location') {
+    mainEntity = `${url}#service`;
     out.push({
       '@context': 'https://schema.org',
       '@type': 'Service',
-      name: page.h1 || page.title,
+      '@id': mainEntity,
+      name,
       description: page.meta_description || undefined,
-      url: absPath(page.path),
-      serviceType: 'Automotive repair and servicing',
-      areaServed: {
-        '@type': 'Place',
-        name: page.nav_label || page.h1,
-      },
+      url,
+      serviceType: 'Car service and repair',
       provider: providerRef(),
+      areaServed: { '@type': 'Place', name: page.nav_label || page.h1, containedInPlace: DUBAI },
+      mainEntityOfPage: ref(`${url}#webpage`),
     });
+  }
+  if (lists.items?.length) {
+    const l = itemListLd(path, lists.items);
+    if (l) { out.push(l); mainEntity = l['@id']; }
   }
   if (page.path === '/booking/' || page.type === 'booking') {
-    out.push({
-      '@context': 'https://schema.org',
-      '@type': 'WebPage',
-      name: page.h1 || page.title,
-      url: absPath(page.path),
-      mainEntity: providerRef(),
-      potentialAction: {
-        '@type': 'ReserveAction',
-        name: 'Book car service',
-        target: absPath(page.path),
-      },
-    });
-  }
-  if (page.type === 'spare_parts') {
-    out.push({
-      '@context': 'https://schema.org',
-      '@type': 'Service',
-      name: page.h1 || page.title,
-      description: page.meta_description || undefined,
-      url: absPath(page.path),
-      serviceType: 'Automotive spare parts supply and fitting',
-      category: 'Spare Parts',
-      areaServed: {
-        '@type': 'Place',
-        name: 'Dubai Investment Park 2, Dubai',
-        address: postalAddress(),
-        geo: geoLd(),
-      },
-      provider: providerRef(),
-    });
+    extra.potentialAction = {
+      '@type': 'ReserveAction',
+      name: 'Book car service',
+      target: { '@type': 'EntryPoint', urlTemplate: url, actionPlatform: ['https://schema.org/DesktopWebPlatform', 'https://schema.org/MobileWebPlatform'] },
+      provider: ref(BUSINESS_ID()),
+    };
   }
   if (page.path === '/contact/' || page.type === 'contact') {
-    out.push({
-      '@context': 'https://schema.org',
-      '@type': 'ContactPage',
-      name: page.h1 || page.title,
-      url: absPath(page.path),
-      mainEntity: providerRef(),
-      significantLink: [site.mapUrl, `https://wa.me/${site.whatsapp}`, `tel:${site.mobile}`, `mailto:${site.email}`],
-    });
+    mainEntity = BUSINESS_ID();
+    extra.significantLink = [site.mapUrl, `https://wa.me/${site.whatsapp}`];
   }
-  const f = faqLd(page.faq);
+  if (page.path === '/') mainEntity = BUSINESS_ID();
+
+  const type = page.path === '/contact/' ? 'ContactPage' : (WEBPAGE_TYPE[page.type] || 'WebPage');
+  out.unshift(webPageLd({
+    path,
+    type,
+    name: page.title || name,
+    description: page.meta_description,
+    image: page.hero_image || page.card_image,
+    hasCrumbs: crumbs.length > 0,
+    mainEntity,
+    extra,
+  }));
+  if (crumbs.length) out.push(breadcrumbLd(crumbs, path));
+  const f = faqLd(page.faq, path);
   if (f) out.push(f);
   return out;
 }
@@ -289,10 +391,10 @@ function jobLd(job) {
     '@context': 'https://schema.org',
     '@type': 'JobPosting',
     title: job.title,
-    description: job.meta_description || job.excerpt || stripTags(job.body_html || ''),
+    description: job.body_html || job.meta_description || job.excerpt || '',
     datePosted: new Date(job.published_at).toISOString().slice(0, 10),
     employmentType: EMPLOYMENT_SCHEMA[job.employment_type] || 'FULL_TIME',
-    hiringOrganization: providerRef(),
+    hiringOrganization: { ...orgRef(), sameAs: Object.values(site.social) },
     jobLocation: {
       '@type': 'Place',
       address: postalAddress(),
@@ -304,30 +406,47 @@ function jobLd(job) {
   };
 }
 
+const wordCount = (h = '') => stripTags(h).split(/\s+/).filter(Boolean).length;
+
 function postLd(post) {
+  const path = postPath(post);
+  const url = pageUrl(path);
+  const image = abs(post.image || site.defaultOgImage);
   const out = [
-    breadcrumbLd(crumbsForPost(post)),
+    webPageLd({
+      path,
+      name: post.seo_title || post.title,
+      description: post.meta_description || post.excerpt,
+      image: post.image || site.defaultOgImage,
+      hasCrumbs: true,
+      aboutBusiness: false,
+      mainEntity: `${url}#article`,
+      extra: {
+        datePublished: new Date(post.published_at).toISOString(),
+        dateModified: new Date(post.updated_at || post.published_at).toISOString(),
+      },
+    }),
+    breadcrumbLd(crumbsForPost(post), path),
     {
       '@context': 'https://schema.org',
       '@type': 'BlogPosting',
-      headline: post.seo_title || post.title,
+      '@id': `${url}#article`,
+      headline: trunc(post.title, 110),
       description: post.meta_description || post.excerpt || undefined,
-      image: post.image ? abs(post.image) : undefined,
+      image: [image],
       datePublished: new Date(post.published_at).toISOString(),
-      dateModified: new Date(post.updated_at).toISOString(),
-      mainEntityOfPage: absPath(postPath(post)),
-      author: { '@type': 'Organization', name: site.name },
-      publisher: {
-        '@type': 'Organization',
-        '@id': `${config.siteUrl}/#business`,
-        name: site.name,
-        logo: { '@type': 'ImageObject', url: abs(site.logo) },
-        telephone: site.mobile,
-        address: postalAddress(),
-      },
+      dateModified: new Date(post.updated_at || post.published_at).toISOString(),
+      url,
+      mainEntityOfPage: ref(`${url}#webpage`),
+      isPartOf: ref(WEBSITE_ID()),
+      inLanguage: 'en',
+      ...(post.category_name ? { articleSection: post.category_name } : {}),
+      ...(post.body_html ? { wordCount: wordCount(post.body_html) } : {}),
+      author: orgRef(),
+      publisher: orgRef(),
     },
   ];
-  const f = faqLd(post.faq);
+  const f = faqLd(post.faq, path);
   if (f) out.push(f);
   return out;
 }
@@ -366,7 +485,7 @@ function headHtml({
     desc ? `<meta name="twitter:description" content="${escapeHtml(desc)}">` : '',
     `<link rel="icon" href="${escapeHtml(site.favicon)}">`,
   ];
-  for (const ld of [businessLd(), ...jsonLd].filter(Boolean)) {
+  for (const ld of [websiteLd(), businessLd(), ...jsonLd].filter(Boolean)) {
     // escape "<" so a stray "</script>" in content can never break out of the tag
     lines.push(`<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`);
   }
@@ -625,6 +744,23 @@ export async function resolveRoute(path) {
   return resolvePage(path);
 }
 
+// Pages an index page links to, for its ItemList (same order as the page shows them).
+async function indexItems(page) {
+  try {
+    if (page.type === 'services_index') return await listPagesByType('service');
+    if (page.type === 'specializations_index') {
+      const [hubs, brands] = await Promise.all([listPagesByType('specialization'), listPagesByType('brand')]);
+      return [...hubs, ...brands];
+    }
+    if (page.type === 'blog_index' || page.type === 'blog_category') {
+      const cat = page.type === 'blog_category' ? (page.path.match(/^\/blog\/category\/([^/]+)\/$/) || [])[1] : undefined;
+      const posts = await listPosts(cat);
+      return posts.map((p) => ({ path: postPath(p), title: p.title }));
+    }
+  } catch { /* structured data must never break a page */ }
+  return [];
+}
+
 async function resolvePage(path) {
   const page = await getPageByPath(path);
   if (!page) return notFound(path);
@@ -633,6 +769,7 @@ async function resolvePage(path) {
     faq = (await listFaqs()).map((f) => ({ q: f.question, a: f.answer }));
   }
   const noindex = !!(page.noindex || shouldNoindexPath(page.path));
+  const lists = { items: await indexItems(page) };
   return {
     status: 200,
     // Same object GET /api/page returns (raw page, not the FAQ-merged copy used for JSON-LD).
@@ -645,7 +782,7 @@ async function resolvePage(path) {
       image: page.hero_image || page.card_image,
       imageAlt: page.og_image_alt || `${page.h1 || page.title} at Master Mechanics Garage DIP 2`,
       noindex,
-      jsonLd: pageLd({ ...page, faq }),
+      jsonLd: pageLd({ ...page, faq }, lists),
     }),
     fallback: await pageFallback(page),
   };
