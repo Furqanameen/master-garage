@@ -279,13 +279,14 @@ function specContent(existing, f) {
   return content;
 }
 
-const SPEC_TYPES = `('brand','specialization')`;
+// Area (location) pages are edited alongside makes and hubs; only 'brand' rows can be created or deleted here.
+const SPEC_TYPES = `('brand','specialization','location')`;
 
 admin.get('/specializations', wrap(async (_req, res) => {
   const { rows } = await query(
     `SELECT id, path, type, nav_label, title, h1, subtitle, card_image, published, sort_order, updated_at
        FROM pages WHERE type IN ${SPEC_TYPES}
-       ORDER BY CASE type WHEN 'specialization' THEN 0 ELSE 1 END, sort_order, id`,
+       ORDER BY CASE type WHEN 'specialization' THEN 0 WHEN 'brand' THEN 1 ELSE 2 END, sort_order, id`,
   );
   res.json(rows);
 }));

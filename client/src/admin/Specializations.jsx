@@ -38,7 +38,7 @@ export function SpecList() {
                   {r.nav_label || r.h1}
                 </Link>
               </td>
-              <td>{r.type === 'specialization' ? 'Hub' : 'Make'}</td>
+              <td>{r.type === 'specialization' ? 'Hub' : r.type === 'location' ? 'Area' : 'Make'}</td>
               <td><code>{r.path}</code></td>
               <td>{r.published ? 'Yes' : 'Draft'}</td>
               <td className="adm-row-actions">
@@ -175,7 +175,9 @@ export function SpecShow() {
         <div className="adm-actions">
           <a className="adm-btn adm-btn--ghost" href={row.path} target="_blank" rel="noreferrer">Open on site</a>
           <Link className="adm-btn" to={`/admin/specializations/${id}/edit`}>Edit</Link>
-          <button type="button" className="adm-btn adm-btn--danger" onClick={remove}>Delete</button>
+          {row.type === 'brand' ? (
+            <button type="button" className="adm-btn adm-btn--danger" onClick={remove}>Delete</button>
+          ) : null}
         </div>
       </div>
       <p className="adm-muted">{row.path} · {row.published ? 'Published' : 'Draft'}</p>
