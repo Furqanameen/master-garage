@@ -83,14 +83,31 @@ export const PLAN_REDIRECTS = {
   '/blog/care-tips/why-ignoring-minor-engine-issues-can-lead-to-major-repairs/': '/engine-repair-service/',
   '/blog/care-tips/why-car-engine-service-should-be-part-of-your-regular-car-care-routine/': '/engine-repair-service/',
   '/blog/care-tips/preventative-car-engine-services-every-driver-should-know/': '/engine-repair-service/',
+  // Blog consolidation approved by the owner on 10 Dec 2026: thin or duplicate posts merge into the
+  // strongest page on the same topic (brand pages were rewritten to 700+ words the same day).
+  '/blog/auto-service/mercedes-car-servicing-in-dubai/': '/mercedes-service-dubai/',
+  '/blog/auto-service/audi-car-servicing-in-dubai/': '/audi-service-dubai/',
+  '/blog/auto-service/bmw-car-servicing-in-dubai-keep-your-bmw-in-top-condition/': '/bmw-service-dubai/',
+  '/blog/category/auto-service/': '/blog/',
+  '/blog/uncategorized/the-hidden-benefits-of-regular-fuel-injector-maintenance/': '/blog/uncategorized/what-is-a-fuel-injector-service-and-why-does-your-car-need-it/',
+  '/blog/care-tips/fuel-injector-calibration-for-peak-engine-performance/': '/blog/uncategorized/what-is-a-fuel-injector-service-and-why-does-your-car-need-it/',
+  '/blog/care-tips/how-a-car-painting-service-can-instantly-boost-your-vehicles-appeal/': '/car-denting-painting-service/',
+  '/blog/care-tips/5-signs-its-time-for-car-denting-and-painting-services/': '/car-denting-painting-service/',
+  '/blog/care-tips/why-car-detailing-increases-your-vehicles-resale-value/': '/blog/care-tips/the-complete-car-detailing-procedure-from-interior-cleaning-to-ceramic-coating/',
+  '/blog/care-tips/why-professional-cooling-system-repair-is-worth-it/': '/blog/uncategorized/what-every-driver-should-know-about-cooling-system-repair/',
+  '/blog/care-tips/essential-services-offered-by-a-professional-car-service-centre/': '/blog/care-tips/common-car-problems-only-an-expert-repair-service-can-fix/',
+  '/blog/care-tips/how-expert-car-repair-services-improve-vehicle-lifespan/': '/blog/care-tips/common-car-problems-only-an-expert-repair-service-can-fix/',
+  '/blog/care-tips/common-car-problems-that-an-auto-workshop-can-solve-efficiently/': '/blog/care-tips/common-car-problems-only-an-expert-repair-service-can-fix/',
+  '/blog/care-tips/what-sets-the-best-auto-workshops-apart-from-the-rest/': '/blog/care-tips/common-car-problems-only-an-expert-repair-service-can-fix/',
 };
 
 /** Cyrillic WP typos */
 export const LEGACY_REDIRECTS = {
-  '/blog/category/аuto-service/': '/blog/category/auto-service/',
-  '/blog/аuto-service/mercedes-car-servicing-in-dubai/': '/blog/auto-service/mercedes-car-servicing-in-dubai/',
-  '/blog/аuto-service/audi-car-servicing-in-dubai/': '/blog/auto-service/audi-car-servicing-in-dubai/',
-  '/blog/аuto-service/bmw-car-servicing-in-dubai-keep-your-bmw-in-top-condition/': '/blog/auto-service/bmw-car-servicing-in-dubai-keep-your-bmw-in-top-condition/',
+  // Point straight at the final pages (no chains) now that the auto-service posts are merged.
+  '/blog/category/аuto-service/': '/blog/',
+  '/blog/аuto-service/mercedes-car-servicing-in-dubai/': '/mercedes-service-dubai/',
+  '/blog/аuto-service/audi-car-servicing-in-dubai/': '/audi-service-dubai/',
+  '/blog/аuto-service/bmw-car-servicing-in-dubai-keep-your-bmw-in-top-condition/': '/bmw-service-dubai/',
 };
 
 export const ALL_REDIRECTS = { ...PLAN_REDIRECTS, ...LEGACY_REDIRECTS };
