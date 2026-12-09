@@ -42,3 +42,17 @@ noindex and removed the canonical (`canonicalPath` undefined), overriding the co
 **Tested (offline):** 11 server tests (real `resolveRoute`/`inject`, fixture DB) + 7 headless-Chromium scenarios with
 `/api/*` blocked: old client reproduces "Page not found"/noindex/no canonical; new client keeps index + canonical + content,
 0 API calls; genuine 404 still noindex. Full `npm run build` + staging check still required.
+
+## 2026-12-09 — Follow-up fixes (same branch)
+- **Internal links past redirects** (`seoPlan.rewriteInternalLinks`, applied in `data.js` to page/post/job `body_html` when served):
+  live crawl of all 91 sitemap URLs found body links to 7 redirecting URLs (`/electrical-repair-service/`, `/repair-service/`,
+  `/repair-service-2/`, `/car-denting-painting-service-2/`, `/spare-parts/`, `/workshop/`, `/engine-repair-service` no slash).
+  Stored HTML / admin editor unchanged. 20 tests.
+- **Breadcrumb mismatch** on `/mini-service-dubai/`: visible "Home > Specialize > Specialize > MINI" vs schema
+  "Home > Specialize > MINI". Hub crumb never repeated (client + server).
+- **AutoRepair `sameAs`**: removed Google Maps *search* URL (not a profile); still `hasMap`.
+- **Legacy 404s from GSC "Not found (404)"** with an exact equivalent now 301: `/home/` → `/`, `/ford/` → `/ford-service-dubai/`,
+  `/care-tips/` → `/blog/category/care-tips/`, `/diagnostic/` → `/check-engine-light-diagnostics/`.
+  Date/tag archives, `/blog/elementor-hf/footer-new/`, `/exhaust-system/` intentionally stay 404.
+- Checked, no change needed: all 91 sitemap URLs 200 + self canonical + index in server HTML, one H1 each, valid JSON-LD,
+  no duplicate titles/descriptions/H1s; GSC manual actions & security: none; Breadcrumbs report: valid.

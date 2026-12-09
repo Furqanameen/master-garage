@@ -49,6 +49,12 @@ export const PLAN_REDIRECTS = {
   '/car-denting-painting-service-2/': '/car-denting-painting-service/',
   '/car-denting-and-painting/': '/car-denting-painting-service/',
   '/repair-service-2/': '/engine-repair-service/',
+  // Legacy WordPress URLs Search Console reports as 404 that have an exact equivalent (GSC, 9 Dec 2026).
+  // Date/tag archives and Elementor templates stay 404 on purpose: no equivalent page.
+  '/home/': '/',
+  '/ford/': '/ford-service-dubai/',
+  '/care-tips/': '/blog/category/care-tips/',
+  '/diagnostic/': '/check-engine-light-diagnostics/',
   // Make specialist pages stay published & listed under /specializations/
   // Areas → hub
   '/car-repair-south-dubai/': '/areas-we-serve/',
