@@ -50,7 +50,8 @@ try {
          meta_description=EXCLUDED.meta_description, h1=EXCLUDED.h1, subtitle=EXCLUDED.subtitle,
          hero_image=EXCLUDED.hero_image, card_image=EXCLUDED.card_image, excerpt=EXCLUDED.excerpt,
          content=EXCLUDED.content, faq=EXCLUDED.faq, noindex=EXCLUDED.noindex, published=EXCLUDED.published,
-         sort_order=EXCLUDED.sort_order, updated_at=now()`,
+         sort_order=EXCLUDED.sort_order, updated_at=now()
+       WHERE NOT pages.admin_edited`,
       [p.path, p.type, p.nav_label, !!p.in_menu, p.title, p.meta_description, p.h1, p.subtitle,
         p.hero_image, p.card_image, p.excerpt, JSON.stringify(p.content), JSON.stringify(p.faq), !!p.noindex,
         p.published !== false, p.sort_order],
@@ -65,7 +66,8 @@ try {
          category_name=EXCLUDED.category_name, title=EXCLUDED.title, seo_title=EXCLUDED.seo_title,
          meta_description=EXCLUDED.meta_description, excerpt=EXCLUDED.excerpt, image=EXCLUDED.image,
          content=EXCLUDED.content, faq=EXCLUDED.faq, body_html=COALESCE(EXCLUDED.body_html, posts.body_html),
-         published_at=EXCLUDED.published_at, updated_at=now()`,
+         published_at=EXCLUDED.published_at, updated_at=now()
+       WHERE NOT posts.admin_edited`,
       [p.category_slug, p.category_name, p.slug, p.title, p.seo_title, p.meta_description, p.excerpt, p.image,
         JSON.stringify(p.content || {}), JSON.stringify(p.faq || []), p.published_at, p.body_html || null],
     );
@@ -78,7 +80,7 @@ try {
   const expandedPaths = Object.keys(expandedByPath);
   if (expandedPaths.length) {
     await client.query(
-      `UPDATE pages SET body_html = NULL, updated_at = now() WHERE path = ANY($1::text[])`,
+      `UPDATE pages SET body_html = NULL, updated_at = now() WHERE path = ANY($1::text[]) AND NOT admin_edited`,
       [expandedPaths],
     );
   }
@@ -92,10 +94,11 @@ try {
     const body = localiseMedia(p.body_html);
     const { rowCount } = await client.query(
       `UPDATE pages SET body_html = $2, updated_at = now()
-        WHERE path = $1 AND type IN ('static','service')`,
+        WHERE path = $1 AND type IN ('static','service') AND NOT admin_edited`,
       [p.path, body],
     );
     if (rowCount) { wpPages++; continue; }
+    // Exists (possibly edited in the admin): never overwrite or duplicate it.
     const { rows } = await client.query('SELECT 1 FROM pages WHERE path = $1', [p.path]);
     if (rows.length) continue;
     await client.query(
@@ -112,10 +115,22 @@ try {
     const { rowCount } = await client.query(
       `UPDATE posts SET body_html=$3, published_at=COALESCE($4, published_at),
               image=COALESCE($5, image), updated_at=now()
-        WHERE slug=$2 AND translate(category_slug, U&'\\0430', 'a') = translate($1, U&'\\0430', 'a')`,
+        WHERE slug=$2 AND translate(category_slug, U&'\\0430', 'a') = translate($1, U&'\\0430', 'a')
+          AND NOT admin_edited`,
       [p.category_slug, p.slug, body, p.published_at, image],
     );
     if (rowCount) { wpPosts++; continue; }
+    // Skip if the post exists but was edited in the admin, or was renamed there
+    // (same category + publish date + an admin-edited row), so a seed never re-creates it.
+    const { rows: existing } = await client.query(
+      `SELECT 1 FROM posts
+        WHERE (slug = $2 AND translate(category_slug, U&'\\0430', 'a') = translate($1, U&'\\0430', 'a'))
+           OR (admin_edited AND translate(category_slug, U&'\\0430', 'a') = translate($1, U&'\\0430', 'a')
+               AND $3::timestamptz IS NOT NULL AND published_at = $3::timestamptz)
+        LIMIT 1`,
+      [p.category_slug, p.slug, p.published_at],
+    );
+    if (existing.length) continue;
     await client.query(
       `INSERT INTO posts (category_slug, category_name, slug, title, seo_title, meta_description, excerpt, image, body_html, published_at)
        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)

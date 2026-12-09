@@ -180,8 +180,8 @@ admin.post('/services', wrap(async (req, res) => {
   const f = serviceFields(req.body || {});
   try {
     const { rows } = await query(
-      `INSERT INTO pages (path, type, nav_label, in_menu, title, meta_description, h1, subtitle, card_image, body_html, published, sort_order, faq)
-       VALUES ($1,'service',$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12::jsonb)
+      `INSERT INTO pages (path, type, nav_label, in_menu, title, meta_description, h1, subtitle, card_image, body_html, published, sort_order, faq, admin_edited)
+       VALUES ($1,'service',$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12::jsonb,true)
        RETURNING id, path, type, nav_label, in_menu, title, meta_description, h1, subtitle, card_image, content, body_html, faq, published, sort_order, updated_at`,
       [f.path, f.nav_label, f.in_menu, f.title, f.meta_description, f.h1, f.subtitle, f.card_image, f.body_html, f.published, f.sort_order, JSON.stringify(f.faq || [])],
     );
@@ -200,7 +200,7 @@ admin.put('/services/:id', wrap(async (req, res) => {
     // Rich-text body is the page source — keep related/keywords, drop seeded intro/sections.
     const { rows } = await query(
       `UPDATE pages SET path=$2, nav_label=$3, in_menu=$4, title=$5, meta_description=$6, h1=$7, subtitle=$8,
-              card_image=$9, body_html=$10, published=$11, sort_order=$12, updated_at=now(),
+              card_image=$9, body_html=$10, published=$11, sort_order=$12, updated_at=now(), admin_edited=true,
               faq = COALESCE($13::jsonb, faq),
               content = CASE
                 WHEN $10::text IS NULL OR btrim($10::text) = '' THEN content
@@ -314,8 +314,8 @@ admin.post('/specializations', wrap(async (req, res) => {
   const content = specContent({}, f);
   try {
     const { rows } = await query(
-      `INSERT INTO pages (path, type, nav_label, in_menu, title, meta_description, h1, subtitle, card_image, body_html, content, published, sort_order)
-       VALUES ($1,'brand',$2,$3,$4,$5,$6,$7,$8,$9,$10::jsonb,$11,$12)
+      `INSERT INTO pages (path, type, nav_label, in_menu, title, meta_description, h1, subtitle, card_image, body_html, content, published, sort_order, admin_edited)
+       VALUES ($1,'brand',$2,$3,$4,$5,$6,$7,$8,$9,$10::jsonb,$11,$12,true)
        RETURNING id, path, type, nav_label, title, meta_description, h1, subtitle, card_image, content, body_html, published, sort_order, updated_at`,
       [f.path, f.nav_label, f.in_menu, f.title, f.meta_description, f.h1, f.subtitle, f.card_image, f.body_html, JSON.stringify(content), f.published, f.sort_order],
     );
@@ -337,7 +337,7 @@ admin.put('/specializations/:id', wrap(async (req, res) => {
   try {
     const { rows } = await query(
       `UPDATE pages SET path=$2, nav_label=$3, title=$4, meta_description=$5, h1=$6, subtitle=$7,
-              card_image=$8, body_html=$9, content=$10::jsonb, published=$11, sort_order=$12, updated_at=now()
+              card_image=$8, body_html=$9, content=$10::jsonb, published=$11, sort_order=$12, updated_at=now(), admin_edited=true
         WHERE id=$1 AND type=$13
         RETURNING id, path, type, nav_label, title, meta_description, h1, subtitle, card_image, content, body_html, published, sort_order, updated_at`,
       [id, f.path, f.nav_label, f.title, f.meta_description, f.h1, f.subtitle, f.card_image, f.body_html, JSON.stringify(content), f.published, f.sort_order, pageType],
@@ -412,8 +412,8 @@ admin.post('/posts', wrap(async (req, res) => {
   if (Number.isNaN(f.published_at.getTime())) return res.status(400).json({ error: 'Invalid publish date.' });
   try {
     const { rows } = await query(
-      `INSERT INTO posts (category_slug, category_name, slug, title, seo_title, meta_description, excerpt, image, body_html, published, published_at)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)
+      `INSERT INTO posts (category_slug, category_name, slug, title, seo_title, meta_description, excerpt, image, body_html, published, published_at, admin_edited)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,true)
        RETURNING id, category_slug, category_name, slug, title, seo_title, meta_description, excerpt, image, content, body_html, published, published_at, updated_at`,
       [f.category_slug, f.category_name, f.slug, f.title, f.seo_title, f.meta_description, f.excerpt, f.image, f.body_html, f.published, f.published_at],
     );
@@ -432,7 +432,7 @@ admin.put('/posts/:id', wrap(async (req, res) => {
   try {
     const { rows } = await query(
       `UPDATE posts SET category_slug=$2, category_name=$3, slug=$4, title=$5, seo_title=$6, meta_description=$7,
-              excerpt=$8, image=$9, body_html=$10, published=$11, published_at=$12, updated_at=now()
+              excerpt=$8, image=$9, body_html=$10, published=$11, published_at=$12, updated_at=now(), admin_edited=true
         WHERE id=$1
         RETURNING id, category_slug, category_name, slug, title, seo_title, meta_description, excerpt, image, content, body_html, published, published_at, updated_at`,
       [id, f.category_slug, f.category_name, f.slug, f.title, f.seo_title, f.meta_description, f.excerpt, f.image, f.body_html, f.published, f.published_at],
