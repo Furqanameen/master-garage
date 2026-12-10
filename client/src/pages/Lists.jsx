@@ -7,6 +7,8 @@ import LeadForm from '../components/LeadForm.jsx';
 import { brandHref, GROUP_HREF } from '../brandLinks.js';
 
 const enc = (p) => encodeURI(p);
+/** Post URL; falls back to /blog/:category/:slug/ if the API row has no `path`. */
+const postHref = (p) => p.path || `/blog/${p.category_slug}/${p.slug}/`;
 const LOGO = '/images/master-mechanics-garage-logo.png';
 
 /** Inline [label](/path/) links for index page body copy. */
@@ -433,13 +435,13 @@ export function BlogIndex({ page }) {
       <div className="container">
         <div className="grid grid--3">
           {(posts || []).map((p) => (
-            <article className="card" key={p.path}>
+            <article className="card" key={postHref(p)}>
               {p.image && <img src={p.image} alt="" loading="lazy" width="640" height="360" />}
               <div className="card__body">
                 <p className="kicker">{p.category_name}</p>
-                <h3><Link to={enc(p.path)}>{p.title}</Link></h3>
+                <h3><Link to={enc(postHref(p))}>{p.title}</Link></h3>
                 <p>{p.excerpt}</p>
-                <Link to={enc(p.path)}>Read more →</Link>
+                <Link to={enc(postHref(p))}>Read more →</Link>
               </div>
             </article>
           ))}

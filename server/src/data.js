@@ -82,7 +82,8 @@ export async function listPosts(category) {
   }
   sql += ' ORDER BY published_at DESC, id DESC';
   const { rows } = await query(sql, params);
-  return rows;
+  // Blog cards and the server-rendered list link to each post by `path`.
+  return rows.map((r) => ({ ...r, path: postPath(r) }));
 }
 
 export async function listFaqs() {
