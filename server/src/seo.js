@@ -292,6 +292,10 @@ function itemListLd(path, items = []) {
   };
 }
 
+// /areas-we-serve/ is the hub that lists the area pages, not an area itself.
+const AREAS_HUB = '/areas-we-serve/';
+const isAreasHub = (page) => page.type === 'location' && page.path === AREAS_HUB;
+
 // `lists` (optional): { items: [{path, nav_label, h1, title}] } for index pages.
 function pageLd(page, lists = {}) {
   const out = [];
@@ -329,7 +333,7 @@ function pageLd(page, lists = {}) {
       mainEntityOfPage: ref(`${url}#webpage`),
     });
   }
-  if (page.type === 'location') {
+  if (page.type === 'location' && !isAreasHub(page)) {
     mainEntity = `${url}#service`;
     out.push({
       '@context': 'https://schema.org',
@@ -362,7 +366,9 @@ function pageLd(page, lists = {}) {
   }
   if (page.path === '/') mainEntity = BUSINESS_ID();
 
-  const type = page.path === '/contact/' ? 'ContactPage' : (WEBPAGE_TYPE[page.type] || 'WebPage');
+  const type = page.path === '/contact/' ? 'ContactPage'
+    : isAreasHub(page) ? 'CollectionPage'
+    : (WEBPAGE_TYPE[page.type] || 'WebPage');
   out.unshift(webPageLd({
     path,
     type,
@@ -748,6 +754,7 @@ export async function resolveRoute(path) {
 async function indexItems(page) {
   try {
     if (page.type === 'services_index') return await listPagesByType('service');
+    if (isAreasHub(page)) return (await listPagesByType('location')).filter((p) => p.path !== AREAS_HUB);
     if (page.type === 'specializations_index') {
       const [hubs, brands] = await Promise.all([listPagesByType('specialization'), listPagesByType('brand')]);
       return [...hubs, ...brands];
