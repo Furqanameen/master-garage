@@ -53,7 +53,7 @@ export default function DynamicPage() {
         <>
           <ServiceHero
             page={page}
-            form={<LeadForm panel title="Contact Us" />}
+            form={<LeadForm panel title="Send your booking request" />}
           />
           <div className="container svc-crumbs">
             <Breadcrumbs items={crumbsForPage(page)} />
@@ -63,7 +63,7 @@ export default function DynamicPage() {
           </div>
           {/* Mobile: contact card under content when hero aside is hidden */}
           <div className="container svc-hero__aside svc-hero__aside--mobile">
-            <LeadForm panel title="Contact Us" />
+            <LeadForm panel title="Send your booking request" />
           </div>
           <GoogleReviews limit={6} />
           <RelatedStrip links={related} title="Related services & specialist makes" />
