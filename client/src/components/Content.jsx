@@ -96,7 +96,7 @@ export const PageHero = ({ h1, subtitle, image, kicker, compact = false, breadcr
 };
 
 /**
- * Service page hero — QS-style split: large H1 + subtitle left, Contact Us form right,
+ * Service page hero — QS-style split: large H1 + subtitle left, booking request form right,
  * over a full-bleed workshop photo. Breadcrumbs sit under the hero.
  */
 export function ServiceHero({ page, form }) {

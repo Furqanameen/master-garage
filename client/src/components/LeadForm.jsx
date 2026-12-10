@@ -105,26 +105,19 @@ export default function LeadForm({
 
   if (compact) return formEl;
 
+  const intro = 'Name, email and phone are required. We’ll confirm your appointment shortly.';
+
   if (panel) {
+    // Same heading, text and fields as the booking page form, in the hero's frosted card.
     return (
       <div className="svc-hero__panel" id="booking-panel">
-        <h2>{title || 'Contact Us'}</h2>
+        <h2>{title || 'Send your booking request'}</h2>
+        <p className="svc-hero__panel-intro">{intro}</p>
         <form onSubmit={submit} className="lead__form lead__form--panel" noValidate>
-          <Field label="Name*" error={errors.name}>
-            <input value={form.name} onChange={set('name')} required autoComplete="name" aria-invalid={!!errors.name} />
-          </Field>
-          <Field label="Email*" error={errors.email}>
-            <input type="email" value={form.email} onChange={set('email')} required autoComplete="email" aria-invalid={!!errors.email} />
-          </Field>
-          <Field label="Phone*" error={errors.phone}>
-            <input value={form.phone} onChange={set('phone')} required inputMode="tel" autoComplete="tel" aria-invalid={!!errors.phone} />
-          </Field>
-          <Field label="Message*">
-            <textarea rows="4" value={form.message} onChange={set('message')} />
-          </Field>
+          {fields}
           <input className="hp" tabIndex="-1" autoComplete="off" aria-hidden="true" value={form.website} onChange={set('website')} name="website" />
           <button className="btn" disabled={status.state === 'sending'}>
-            {status.state === 'sending' ? 'Sending…' : 'Submit'}
+            {status.state === 'sending' ? 'Sending…' : 'Send'}
           </button>
           {status.message && <p className={`form-msg form-msg--${status.state}`} role="status">{status.message}</p>}
         </form>
@@ -137,7 +130,7 @@ export default function LeadForm({
       <section className="lead lead--centered" id="booking">
         <div className="lead__center">
           <h2>{title}</h2>
-          <p>Name, email and phone are required. We’ll confirm your appointment shortly.</p>
+          <p>{intro}</p>
           {formEl}
         </div>
       </section>
