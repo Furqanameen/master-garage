@@ -139,7 +139,7 @@ NODE_ENV=production npm run preflight
 pm2 reload ecosystem.config.cjs --update-env
 ```
 
-Seed overwrites pages/posts that also exist in seed (including admin edits to those rows). **Leads stay.**
+Seed refreshes pages/posts from the seed files, **except rows saved in the admin** (`admin_edited = true`), which it never overwrites, and it never re-creates a post that was renamed in the admin. **Leads stay.** Content edited in the admin is the source of truth — only run the seed when the seed files themselves have changed.
 
 ```bash
 bash deploy/deploy.sh           # code-only update (init + build + pm2)

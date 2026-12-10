@@ -114,3 +114,7 @@ ALTER TABLE posts DROP COLUMN IF EXISTS body_attrs;
 ALTER TABLE posts DROP COLUMN IF EXISTS html_lang;
 ALTER TABLE posts DROP COLUMN IF EXISTS captured_at;
 DROP TABLE IF EXISTS settings;
+
+-- Rows saved in the admin are never overwritten by `npm run db:seed` (see server/seed/index.js).
+ALTER TABLE pages ADD COLUMN IF NOT EXISTS admin_edited boolean NOT NULL DEFAULT false;
+ALTER TABLE posts ADD COLUMN IF NOT EXISTS admin_edited boolean NOT NULL DEFAULT false;
